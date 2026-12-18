@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mufy → ST Forge | Mufy人设转酒馆全能打包工坊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090b10',
+            surface: '#0e1117',
+            steel: '#619ac3',
+            silver: '#d0dfe6',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-obsidian: #090b10;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-hover: rgba(255, 255, 255, 0.16);
+      --accent-steel: #619ac3;
+      --accent-silver: #d0dfe6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: var(--bg-pure);
+      color: #e6eaef;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-minimalist hairline borders & glass surfaces */
+    .panel {
+      background: rgba(9, 11, 16, 0.85);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+    }
+    .panel-soft {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+    }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+
+    /* Form inputs */
+    .st-input, .st-textarea, .st-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      color: #edf2f7;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      outline: none;
+    }
+    .st-input:focus, .st-textarea:focus, .st-select:focus {
+      border-color: rgba(97, 154, 195, 0.65);
+      background: rgba(97, 154, 195, 0.04);
+    }
+    .st-select option {
+      background: #090b10;
+      color: #edf2f7;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(97, 154, 195, 0.9), rgba(75, 126, 166, 0.9));
+      color: #ffffff;
+      border: 1px solid rgba(208, 223, 230, 0.25);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow: 0 0 18px rgba(97, 154, 195, 0.28);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: #d0dfe6;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--hairline-hover);
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.08);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.22);
+      border-radius: 10px;
+      font-size: 12px;
+      padding: 6px 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* Tabs */
+    .nav-tab {
+      position: relative;
+      color: rgba(208, 223, 230, 0.55);
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .nav-tab:hover {
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .nav-tab.active {
+      color: #ffffff;
+      background: rgba(97, 154, 195, 0.14);
+      border: 1px solid rgba(97, 154, 195, 0.35);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(97, 154, 195, 0.45); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Dropzone highlight */
+    .dropzone-active {
+      border-color: #619ac3 !important;
+      background: rgba(97, 154, 195, 0.08) !important;
+    }
+
+    /* Subtle pulse for status */
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .pulse-dot { animation: subtlePulse 2s infinite; }
+  </style>
+</head>
+<body class="font-sans selection:bg-steel/30 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-black/85 backdrop-blur-md hairline-b">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-steel/30 to-silver/10 border border-steel/40 flex items-center justify-center shrink-0">
+          <span class="font-serif text-sm font-bold text-silver">M</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-medium tracking-wide text-white truncate flex items-center gap-2">
+            <span>Mufy → ST Forge</span>
+            <span class="hidden sm:inline-block text-[11px] font-normal px-2 py-0.5 rounded-full bg-steel/15 text-silver border border-steel/30">V2 / V3 打包工坊</span>
+          </h1>
+          <p class="text-[11px] text-silver/50 truncate">人设 · 世界书 · 多开场白 · 美化 · 正则 · 脚本 · 纯前端 PNG 打包</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openApiModal()" class="btn-ghost flex items-center gap-1.5 text-xs">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span class="hidden sm:inline">API 配置</span>
+          <span class="sm:hidden">API</span>
+        </button>
+        <button onclick="loadDemoSample()" class="btn-ghost text-xs border-steel/35 text-silver hover:border-steel/70">
+          载入参考样本
+        </button>
+      </div>
+    </div>
+
+    <!-- 5 Main Tabs Navigation -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 pb-2">
+      <nav id="mainTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button class="nav-tab active" data-tab="import" onclick="switchTab('import')">1. 原料导入 &amp; 转换</button>
+        <button class="nav-tab" data-tab="card" onclick="switchTab('card')">2. 角色卡 &amp; 开场白</button>
+        <button class="nav-tab" data-tab="worldbook" onclick="switchTab('worldbook')">3. 世界书工坊 <span id="tabWbCount" class="ml-1 text-[10px] opacity-70">0</span></button>
+        <button class="nav-tab" data-tab="style" onclick="switchTab('style')">4. 美化 / 正则 / 脚本</button>
+        <button class="nav-tab" data-tab="pack" onclick="switchTab('pack')">5. 打包 PNG &amp; 校验</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+    <!-- ==================== TAB 1: 原料导入 & 转换 ==================== -->
+    <section id="tab-import" class="tab-panel space-y-5">
+      <!-- Smart Dropzone + Action Bar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 panel p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-medium text-white">智能多文件拖拽导入</h2>
+              <p class="text-xs text-silver/50 mt-0.5">支持同时拖入 .txt / .md / .html / .css / 封面图，自动按文件名与内容归类</p>
+            </div>
+            <button onclick="clearAllInputs()" class="btn-ghost text-xs">清空原料</button>
+          </div>
+
+          <div id="smartDropzone" class="border border-dashed border-white/15 rounded-xl p-6 text-center cursor-pointer transition-all hover:border-steel/50 hover:bg-white/[0.02]" onclick="document.getElementById('multiFileInput').click()">
+            <input type="file" id="multiFileInput" multiple accept=".txt,.md,.html,.htm,.css,.png,.jpg,.jpeg,.webp" class="hidden" onchange="handleMultiFiles(this.files)" />
+            <div class="text-silver/80 text-sm font-medium">点击选择或将 Mufy 设定文件拖放到此处</div>
+            <div class="text-[11px] text-silver/45 mt-1.5">自动识别：人设 / 输出·情节·文风 / 美化 CSS / 小剧场 HTML / 开场白 / 封面立绘</div>
+          </div>
+
+          <!-- Preprocessing toggles -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-silver/75 pt-1">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="optSanitize" checked class="accent-[#619ac3] rounded" />
+              <span>自动清洗占位符 (<code class="text-steel">mufyer / User / {{usen</code> → <code class="text-steel">{{user}}</code>)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="optTheaterGreeting" checked class="accent-[#619ac3] rounded" />
+              <span>将小剧场网页转为备选开场白</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="optAutoRegex" checked class="accent-[#619ac3] rounded" />
+              <span>自动生成酒馆美化与省 Token 正则</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Conversion Actions & Live Log -->
+        <div class="lg:col-span-5 panel p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-medium text-white">转换引擎</h2>
+            <p class="text-xs text-silver/50 mt-0.5">支持免 API 离线极速拆分，或接入 OpenAI 兼容 API 智能重构</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="runOfflineParse()" class="btn-primary py-2.5 flex items-center justify-center gap-1.5">
+              <span>⚡</span><span>本地规则极速解析</span>
+            </button>
+            <button id="btnApiConvert" onclick="runApiConvert('all')" class="btn-ghost py-2.5 border-steel/45 text-silver hover:bg-steel/15 flex items-center justify-center gap-1.5">
+              <span>🚀</span><span>API 智能深度转换</span>
+            </button>
+          </div>
+
+          <!-- Module Regenerate Buttons -->
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="text-[11px] text-silver/45 self-center mr-1">API 单模块重生成:</span>
+            <button onclick="runApiConvert('core')" class="btn-ghost text-[11px] py-1 px-2">角色卡核心</button>
+            <button onclick="runApiConvert('worldbook')" class="btn-ghost text-[11px] py-1 px-2">世界书拆分</button>
+            <button onclick="runApiConvert('style')" class="btn-ghost text-[11px] py-1 px-2">美化与正则</button>
+          </div>
+
+          <!-- Live Status Log -->
+          <div id="convertLog" class="bg-black/60 border border-white/[0.06] rounded-lg p-2.5 h-24 overflow-y-auto font-mono text-[11px] text-silver/70 space-y-1">
+            <div class="text-silver/40">[就绪] 请导入 Mufy 原料，或点击右上角「载入参考样本」立即体验。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Input Slots -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Slot 1: Cover Image -->
+        <div class="panel p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">1. 角色封面立绘</span>
+            <div class="flex gap-1.5">
+              <button onclick="document.getElementById('coverFileInput').click()" class="btn-ghost text-[11px] py-1 px-2">上传图片</button>
+              <button onclick="generateFallbackCover()" class="btn-ghost text-[11px] py-1 px-2">生成暗黑封面</button>
+            </div>
+          </div>
+          <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="handleCoverUpload(this.files[0])" />
+          <div class="relative w-full h-52 rounded-xl overflow-hidden bg-black/70 border border-white/[0.06] flex items-center justify-center">
+            <img id="coverPreviewImg" class="w-full h-full object-cover hidden" alt="封面预览" />
+            <div id="coverPlaceholder" class="text-center px-4">
+              <div class="text-xs text-silver/50">未上传封面图</div>
+              <div class="text-[11px] text-silver/35 mt-1">打包 PNG 时若无图片，将自动生成极简暗黑封面</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 2: Persona -->
+        <div class="panel p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">2. Mufy 人设原文</span>
+            <span id="lenPersona" class="text-[11px] font-mono text-silver/40">0 字</span>
+          </div>
+          <textarea id="rawPersona" rows="9" class="st-textarea flex-1 font-sans text-xs" placeholder="粘贴角色身份、背景、外貌、性格、恋爱观、好感度规则、时间结构等..." oninput="updateRawCounts()"></textarea>
+        </div>
+
+        <!-- Slot 3: Output / Plot / Style -->
+        <div class="panel p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">3. 输出格式 / 情节 / 文风</span>
+            <span id="lenRules" class="text-[11px] font-mono text-silver/40">0 字</span>
+          </div>
+          <textarea id="rawRules" rows="9" class="st-textarea flex-1 font-sans text-xs" placeholder="粘贴顶部状态栏、折叠手风琴、&lt;线上聊天&gt;微信模板、表情包库、防OOC警示词、认知屏障、文风要求等..." oninput="updateRawCounts()"></textarea>
+        </div>
+
+        <!-- Slot 4: Mufy CSS -->
+        <div class="panel p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">4. Mufy 美化 CSS</span>
+            <span id="lenCss" class="text-[11px] font-mono text-silver/40">0 字</span>
+          </div>
+          <textarea id="rawCss" rows="8" class="st-textarea flex-1 font-mono text-[11px]" placeholder="粘贴 &lt;style&gt;...&lt;/style&gt; 包含 #mufy_* 选择器及 .status-bar-container / .shell 等组件样式..." oninput="updateRawCounts()"></textarea>
+        </div>
+
+        <!-- Slot 5: Theater HTML -->
+        <div class="panel p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">5. 小剧场 / 角色主页 HTML</span>
+            <span id="lenTheater" class="text-[11px] font-mono text-silver/40">0 字</span>
+          </div>
+          <textarea id="rawTheater" rows="8" class="st-textarea flex-1 font-mono text-[11px]" placeholder="粘贴 Mufy 角色介绍页/小剧场 HTML 代码..." oninput="updateRawCounts()"></textarea>
+        </div>
+
+        <!-- Slot 6: Default Opening -->
+        <div class="panel p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-silver">6. 默认开场白原文</span>
+            <span id="lenOpening" class="text-[11px] font-mono text-silver/40">0 字</span>
+          </div>
+          <textarea id="rawOpening" rows="8" class="st-textarea flex-1 font-sans text-xs" placeholder="粘贴默认开场白（可包含状态栏 HTML、&lt;narration&gt;、&lt;span class='fsy'&gt; 等）..." oninput="updateRawCounts()"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 角色卡 & 多开场白工坊 ==================== -->
+    <section id="tab-card" class="tab-panel hidden space-y-5">
+      <!-- Core Card Fields -->
+      <div class="panel p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 hairline-b pb-3">
+          <div>
+            <h2 class="text-sm font-medium text-white">SillyTavern V2/V3 角色卡核心字段</h2>
+            <p class="text-xs text-silver/50">所有字段均可直接微调，打包时自动写入 PNG 元数据</p>
+          </div>
+          <div class="text-xs font-mono text-silver/60">预估核心 Token: <span id="coreTokenCount" class="text-steel">0</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">角色名称 (name)</label>
+            <input id="cardName" class="st-input" placeholder="例：方颂意" oninput="syncCardFromUI()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">作者 (creator)</label>
+            <input id="cardCreator" class="st-input" placeholder="Mufy → ST Forge" oninput="syncCardFromUI()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">版本 (character_version)</label>
+            <input id="cardVersion" class="st-input" placeholder="1.0" oninput="syncCardFromUI()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">标签 (tags, 逗号分隔)</label>
+            <input id="cardTags" class="st-input" placeholder="电竞, 破镜重圆, 嘴硬" oninput="syncCardFromUI()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">角色设定正文 (description)</label>
+            <textarea id="cardDescription" rows="8" class="st-textarea text-xs" oninput="syncCardFromUI()"></textarea>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-silver/60 mb-1">性格摘要 (personality)</label>
+              <textarea id="cardPersonality" rows="3" class="st-textarea text-xs" oninput="syncCardFromUI()"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-silver/60 mb-1">背景与关系场景 (scenario)</label>
+              <textarea id="cardScenario" rows="3" class="st-textarea text-xs" oninput="syncCardFromUI()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">对话示例 (mes_example)</label>
+            <textarea id="cardMesExample" rows="4" class="st-textarea text-xs font-mono" oninput="syncCardFromUI()"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">系统提示词覆盖 (system_prompt)</label>
+            <textarea id="cardSystemPrompt" rows="4" class="st-textarea text-xs" oninput="syncCardFromUI()"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">作者备注 (creator_notes)</label>
+            <textarea id="cardCreatorNotes" rows="4" class="st-textarea text-xs" oninput="syncCardFromUI()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Default First Message -->
+      <div class="panel p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-medium text-white">默认开场白 (first_mes)</h3>
+            <p class="text-xs text-silver/50">导入酒馆后默认显示的第一条开场剧情</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="previewGreetingText(state.card.first_mes, '默认开场白预览')" class="btn-ghost text-xs">实时渲染预览</button>
+          </div>
+        </div>
+        <textarea id="cardFirstMes" rows="8" class="st-textarea text-xs font-sans" oninput="syncCardFromUI()"></textarea>
+      </div>
+
+      <!-- Custom Alternate Greetings Forge -->
+      <div class="panel p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 hairline-b pb-3">
+          <div>
+            <h3 class="text-sm font-medium text-white">✨ 自定义设想开场白工坊 (alternate_greetings)</h3>
+            <p class="text-xs text-silver/50">除了默认开场白，可自由添加多个你设想的平行剧情/时间线，支持一键 AI 扩写为带状态栏的完整开场白</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="addTheaterAsGreeting()" class="btn-ghost text-xs border-steel/40 text-silver">将小剧场转为开场白</button>
+            <button onclick="addAltGreeting()" class="btn-primary text-xs">+ 新增自定义设想开场白</button>
+          </div>
+        </div>
+
+        <div id="altGreetingsList" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 世界书工坊 ==================== -->
+    <section id="tab-worldbook" class="tab-panel hidden space-y-4">
+      <div class="panel p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 hairline-b pb-3">
+          <div>
+            <h2 class="text-sm font-medium text-white">内置世界书工坊 (character_book)</h2>
+            <p class="text-xs text-silver/50">将 NPC、好感度规则、时间结构、状态栏规范、微信聊天与防 OOC 模块化管理，按需触发省 Token</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono text-silver/60 mr-1">总计: <span id="wbTotalTokens" class="text-steel">0</span> Tokens</span>
+            <button onclick="document.getElementById('importWbInput').click()" class="btn-ghost text-xs">导入 JSON</button>
+            <input type="file" id="importWbInput" accept=".json" class="hidden" onchange="importWorldbookJson(this.files[0])" />
+            <button onclick="exportWorldbookJson()" class="btn-ghost text-xs">导出世界书</button>
+            <button onclick="addWorldbookEntry()" class="btn-primary text-xs">+ 新建条目</button>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="wbFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button class="btn-ghost text-xs py-1 px-2.5 border-steel/50 text-white" data-cat="all" onclick="setWbFilter('all')">全部</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="常驻核心" onclick="setWbFilter('常驻核心')">常驻核心</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="关键词NPC" onclick="setWbFilter('关键词NPC')">关键词NPC</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="状态栏与UI规范" onclick="setWbFilter('状态栏与UI规范')">状态栏与UI规范</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="线上聊天与表情包" onclick="setWbFilter('线上聊天与表情包')">线上聊天与表情包</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="情节与防OOC" onclick="setWbFilter('情节与防OOC')">情节与防OOC</button>
+          <button class="btn-ghost text-xs py-1 px-2.5" data-cat="文风指引" onclick="setWbFilter('文风指引')">文风指引</button>
+        </div>
+
+        <div id="wbEntriesList" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 美化 / 正则 / 脚本中心 ==================== -->
+    <section id="tab-style" class="tab-panel hidden space-y-5">
+      <!-- CSS Converter -->
+      <div class="panel p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 hairline-b pb-3">
+          <div>
+            <h2 class="text-sm font-medium text-white">Mufy → 酒馆 CSS 智能拆分与映射</h2>
+            <p class="text-xs text-silver/50">自动将 #mufy_* 映射为酒馆全局主题 CSS，并将状态栏/微信组件 CSS 独立提取供内置正则自动注入</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="convertCssNow()" class="btn-ghost text-xs border-steel/40 text-silver">重新映射 CSS</button>
+            <button onclick="exportGlobalCss()" class="btn-ghost text-xs">导出全局 .css</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">A. 酒馆全局聊天美化 CSS (粘贴至酒馆「自定义 CSS」)</label>
+            <textarea id="stGlobalCss" rows="9" class="st-textarea font-mono text-[11px]" oninput="state.globalCss = this.value"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] text-silver/60 mb-1">B. 角色专属组件 CSS (已自动封装进下方内置正则，导入即生效)</label>
+            <textarea id="stComponentCss" rows="9" class="st-textarea font-mono text-[11px]" oninput="updateComponentCss(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regex Scripts + Live Sandbox -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+        <div class="xl:col-span-7 panel p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 hairline-b pb-3">
+            <div>
+              <h3 class="text-sm font-medium text-white">内置绑定正则 (extensions.regex_scripts)</h3>
+              <p class="text-xs text-silver/50">打包进 PNG 后自动随角色生效，无需用户手动配置</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="generateDefaultRegexes()" class="btn-ghost text-xs">重置默认正则</button>
+              <button onclick="addRegexScript()" class="btn-primary text-xs">+ 新增正则</button>
+            </div>
+          </div>
+          <div id="regexList" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Live Preview Sandbox -->
+        <div class="xl:col-span-5 panel p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between hairline-b pb-3">
+            <div>
+              <h3 class="text-sm font-medium text-white">实时渲染沙盒预览</h3>
+              <p class="text-xs text-silver/50">模拟酒馆聊天气泡 + 组件 CSS + 显示正则效果</p>
+            </div>
+            <button onclick="refreshSandbox()" class="btn-ghost text-xs">刷新预览</button>
+          </div>
+          <iframe id="sandboxFrame" class="w-full h-[480px] rounded-xl bg-[#07090e] border border-white/[0.08]" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <!-- TavernHelper Scripts -->
+      <div class="panel p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 hairline-b pb-3">
+          <div>
+            <h3 class="text-sm font-medium text-white">酒馆助手脚本 (TavernHelper / JS-Slash-Runner)</h3>
+            <p class="text-xs text-silver/50">可选：打包进 extensions.tavern_helper，提供快捷触发「$线上聊天」悬浮按钮与状态追踪</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="generateDefaultScripts()" class="btn-ghost text-xs">生成默认脚本</button>
+            <button onclick="exportTavernHelperJson()" class="btn-ghost text-xs">导出脚本 JSON</button>
+          </div>
+        </div>
+        <textarea id="tavernHelperCode" rows="8" class="st-textarea font-mono text-[11px]" oninput="state.tavernHelperScript = this.value"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 一键打包 PNG & 校验 ==================== -->
+    <section id="tab-pack" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Pack Summary & Download -->
+        <div class="lg:col-span-7 panel p-5 space-y-5">
+          <div class="flex items-center justify-between hairline-b pb-3">
+            <div>
+              <h2 class="text-sm font-medium text-white">一键打包 SillyTavern 完整角色卡 (.png)</h2>
+              <p class="text-xs text-silver/50">纯前端二进制写入 tEXt 块（UTF-8 Base64 + IEEE CRC32），零后端上传，隐私安全</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 items-start">
+            <div class="w-36 h-48 rounded-xl overflow-hidden bg-black border border-white/10 shrink-0 mx-auto sm:mx-0">
+              <img id="packCoverPreview" class="w-full h-full object-cover" alt="角色卡封面" />
+            </div>
+            <div class="flex-1 w-full space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center">
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">角色名称</div>
+                  <div id="sumName" class="text-sm font-medium text-white truncate mt-0.5">-</div>
+                </div>
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">开场白总数</div>
+                  <div id="sumGreetings" class="text-sm font-mono text-steel mt-0.5">1</div>
+                </div>
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">世界书条目</div>
+                  <div id="sumWb" class="text-sm font-mono text-steel mt-0.5">0</div>
+                </div>
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">内置正则</div>
+                  <div id="sumRegex" class="text-sm font-mono text-steel mt-0.5">0</div>
+                </div>
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">助手脚本</div>
+                  <div id="sumScript" class="text-sm font-mono text-steel mt-0.5">1</div>
+                </div>
+                <div class="panel-soft p-2.5">
+                  <div class="text-[11px] text-silver/50">总预估 Token</div>
+                  <div id="sumTokens" class="text-sm font-mono text-silver mt-0.5">0</div>
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2 text-xs text-silver/80 cursor-pointer pt-1">
+                <input type="checkbox" id="optWriteCcv3" checked class="accent-[#619ac3]" />
+                <span>同时写入 <code class="text-steel">chara</code> (V2) 与 <code class="text-steel">ccv3</code> (V3) 双数据块（最高兼容性）</span>
+              </label>
+
+              <button onclick="packAndDownloadPng()" class="btn-primary w-full py-3 text-sm font-medium">
+                📦 一键打包并下载酒馆完整角色卡 (.png)
+              </button>
+            </div>
+          </div>
+
+          <!-- Standalone Exports -->
+          <div class="hairline-t pt-4">
+            <div class="text-xs text-silver/60 mb-2.5">独立文件导出（按需单独备份或分享）</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportCardJson()" class="btn-ghost text-xs">📄 角色卡 (.json)</button>
+              <button onclick="exportWorldbookJson()" class="btn-ghost text-xs">📚 独立世界书 (.json)</button>
+              <button onclick="exportRegexJson()" class="btn-ghost text-xs">🧩 正则合集 (.json)</button>
+              <button onclick="exportGlobalCss()" class="btn-ghost text-xs">🎨 酒馆全局美化 (.css)</button>
+              <button onclick="exportTavernHelperJson()" class="btn-ghost text-xs">⚙️ 酒馆助手脚本 (.json)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PNG Card Inspector -->
+        <div class="lg:col-span-5 panel p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-medium text-white">PNG 角色卡反解析校验器</h3>
+            <p class="text-xs text-silver/50 mt-0.5">拖入任意酒馆 .png（含刚导出的卡片），验证 chara / ccv3 数据是否完整无损</p>
+          </div>
+
+          <div id="inspectDropzone" class="border border-dashed border-white/15 rounded-xl p-5 text-center cursor-pointer hover:border-steel/50 transition" onclick="document.getElementById('inspectFileInput').click()">
+            <input type="file" id="inspectFileInput" accept=".png" class="hidden" onchange="inspectPngFile(this.files[0])" />
+            <div class="text-xs text-silver/80">点击或拖入 .png 角色卡进行解码校验</div>
+          </div>
+
+          <div id="inspectResult" class="bg-black/60 border border-white/[0.06] rounded-xl p-3.5 text-xs text-silver/70 max-h-[340px] overflow-y-auto space-y-2">
+            <div class="text-silver/40">等待拖入 PNG 文件...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- API Settings Modal -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="panel w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between hairline-b pb-3">
+        <h3 class="text-sm font-medium text-white">OpenAI 兼容 API 配置</h3>
+        <button onclick="closeApiModal()" class="text-silver/50 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] text-silver/60 mb-1">Base URL (如 https://api.openai.com/v1)</label>
+          <input id="apiBaseUrl" class="st-input font-mono text-xs" placeholder="https://api.openai.com/v1" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-silver/60 mb-1">API Key</label>
+          <div class="flex gap-2">
+            <input id="apiKey" type="password" class="st-input font-mono text-xs flex-1" placeholder="sk-..." />
+            <button onclick="toggleApiKeyVis()" class="btn-ghost text-xs shrink-0">显示</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-silver/60 mb-1">模型名称 (Model)</label>
+          <div class="flex gap-2">
+            <input id="apiModel" list="apiModelList" class="st-input font-mono text-xs flex-1" placeholder="gpt-4o / deepseek-chat / claude-3-5-sonnet" />
+            <datalist id="apiModelList"></datalist>
+            <button onclick="fetchApiModels()" class="btn-ghost text-xs shrink-0">拉取模型</button>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-silver/60 mb-1">
+            <span>Temperature</span>
+            <span id="apiTempVal" class="font-mono text-steel">0.7</span>
+          </div>
+          <input id="apiTemp" type="range" min="0" max="1.5" step="0.1" value="0.7" class="w-full accent-[#619ac3]" oninput="document.getElementById('apiTempVal').textContent=this.value" />
+        </div>
+        <label class="flex items-center gap-2 text-xs text-silver/75 cursor-pointer">
+          <input type="checkbox" id="apiSaveLocal" checked class="accent-[#619ac3]" />
+          <span>将配置保存在浏览器本地 (localStorage)</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 hairline-t">
+        <button onclick="testApiConnection()" class="btn-ghost text-xs">测试连接</button>
+        <div class="flex gap-2">
+          <button onclick="closeApiModal()" class="btn-ghost text-xs">取消</button>
+          <button onclick="saveApiConfig()" class="btn-primary text-xs">保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Greeting Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="panel w-full max-w-2xl h-[80vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 hairline-b">
+        <h3 id="previewModalTitle" class="text-sm font-medium text-white">开场白渲染预览</h3>
+        <button onclick="closePreviewModal()" class="text-silver/50 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <iframe id="previewModalFrame" class="flex-1 w-full bg-[#07090e]" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<script>
+/**
+ * ============================================================
+ * Mufy → ST Forge | Core State & Utilities
+ * ============================================================
+ */
+const state = {
+  api: {
+    baseUrl: 'https://api.openai.com/v1',
+    apiKey: '',
+    model: 'gpt-4o-mini',
+    temperature: 0.7,
+    saveLocal: true
+  },
+  coverDataUrl: '',
+  card: {
+    name: '',
+    creator: 'Mufy → ST Forge',
+    character_version: '1.0',
+    tags: [],
+    description: '',
+    personality: '',
+    scenario: '',
+    first_mes: '',
+    mes_example: '',
+    system_prompt: '',
+    post_history_instructions: '',
+    creator_notes: ''
+  },
+  altGreetings: [], // [{ id, title, timeLoc, relation, idea, style, wordCount, content }]
+  worldbook: [],    // ST V2 entries + _category for UI filtering
+  wbFilter: 'all',
+  globalCss: '',
+  componentCss: '',
+  regexScripts: [],
+  tavernHelperScript: ''
+};
+
+// Simple Chinese/English token estimator
+function estimateTokens(text) {
+  if (!text) return 0;
+  const cn = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const other = text.length - cn;
+  return Math.ceil(cn * 0.7 + other * 0.3);
+}
+
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  const colors = {
+    info: 'border-steel/40 bg-[#0d141d]/95 text-silver',
+    success: 'border-emerald-500/40 bg-[#0a1812]/95 text-emerald-200',
+    error: 'border-red-500/40 bg-[#1a0c0e]/95 text-red-200'
+  };
+  el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs shadow-lg backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(6px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function appendLog(msg, level = 'info') {
+  const log = document.getElementById('convertLog');
+  const line = document.createElement('div');
+  const cls = level === 'error' ? 'text-red-400' : level === 'ok' ? 'text-emerald-400' : 'text-silver/80';
+  const time = new Date().toTimeString().slice(0, 8);
+  line.className = cls;
+  line.textContent = `[${time}] ${msg}`;
+  log.appendChild(line);
+  log.scrollTop = log.scrollHeight;
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabId);
+  });
+  if (tabId === 'style') refreshSandbox();
+  if (tabId === 'pack') updatePackSummary();
+}
+
+function updateRawCounts() {
+  document.getElementById('lenPersona').textContent = `${document.getElementById('rawPersona').value.length} 字`;
+  document.getElementById('lenRules').textContent = `${document.getElementById('rawRules').value.length} 字`;
+  document.getElementById('lenCss').textContent = `${document.getElementById('rawCss').value.length} 字`;
+  document.getElementById('lenTheater').textContent = `${document.getElementById('rawTheater').value.length} 字`;
+  document.getElementById('lenOpening').textContent = `${document.getElementById('rawOpening').value.length} 字`;
+}
+
+function sanitizeMufyText(text) {
+  if (!text) return '';
+  if (!document.getElementById('optSanitize').checked) return text;
+  return text
+    .replace(/\{\{usen\b/gi, '{{user}}')
+    .replace(/\bmufyer\b/gi, '{{user}}')
+    .replace(/(?<![a-zA-Z0-9_])User(?![a-zA-Z0-9_])/g, '{{user}}');
+}
+
+/**
+ * ============================================================
+ * API Config & OpenAI-Compatible Calls
+ * ============================================================
+ */
+function loadApiConfig() {
+  try {
+    const saved = localStorage.getItem('mufy_st_forge_api');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      Object.assign(state.api, parsed);
+    }
+  } catch (e) {}
+  updateApiDot();
+}
+
+function updateApiDot() {
+  const dot = document.getElementById('apiStatusDot');
+  if (state.api.apiKey && state.api.baseUrl) {
+    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
+  } else {
+    dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
+  }
+}
+
+function openApiModal() {
+  document.getElementById('apiBaseUrl').value = state.api.baseUrl;
+  document.getElementById('apiKey').value = state.api.apiKey;
+  document.getElementById('apiModel').value = state.api.model;
+  document.getElementById('apiTemp').value = state.api.temperature;
+  document.getElementById('apiTempVal').textContent = state.api.temperature;
+  document.getElementById('apiSaveLocal').checked = state.api.saveLocal;
+  const m = document.getElementById('apiModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeApiModal() {
+  const m = document.getElementById('apiModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function toggleApiKeyVis() {
+  const inp = document.getElementById('apiKey');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function saveApiConfig() {
+  state.api.baseUrl = document.getElementById('apiBaseUrl').value.trim().replace(/\/+$/, '');
+  state.api.apiKey = document.getElementById('apiKey').value.trim();
+  state.api.model = document.getElementById('apiModel').value.trim() || 'gpt-4o-mini';
+  state.api.temperature = parseFloat(document.getElementById('apiTemp').value) || 0.7;
+  state.api.saveLocal = document.getElementById('apiSaveLocal').checked;
+  if (state.api.saveLocal) {
+    localStorage.setItem('mufy_st_forge_api', JSON.stringify(state.api));
+  } else {
+    localStorage.removeItem('mufy_st_forge_api');
+  }
+  updateApiDot();
+  closeApiModal();
+  showToast('API 配置已保存', 'success');
+}
+
+async function fetchApiModels() {
+  const baseUrl = document.getElementById('apiBaseUrl').value.trim().replace(/\/+$/, '');
+  const apiKey = document.getElementById('apiKey').value.trim();
+  if (!baseUrl || !apiKey) return showToast('请先填写 Base URL 和 API Key', 'error');
+  try {
+    showToast('正在拉取模型列表...');
+    const res = await fetch(`${baseUrl}/models`, {
+      headers: { 'Authorization': `Bearer ${apiKey}` }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const list = document.getElementById('apiModelList');
+    list.innerHTML = '';
+    const models = (json.data || []).map(m => m.id).sort();
+    models.forEach(id => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      list.appendChild(opt);
+    });
+    if (models.length && !document.getElementById('apiModel').value) {
+      document.getElementById('apiModel').value = models[0];
+    }
+    showToast(`成功拉取 ${models.length} 个模型`, 'success');
+  } catch (e) {
+    showToast(`拉取失败: ${e.message}`, 'error');
+  }
+}
+
+async function testApiConnection() {
+  const baseUrl = document.getElementById('apiBaseUrl').value.trim().replace(/\/+$/, '');
+  const apiKey = document.getElementById('apiKey').value.trim();
+  const model = document.getElementById('apiModel').value.trim() || 'gpt-4o-mini';
+  if (!baseUrl || !apiKey) return showToast('请先填写 Base URL 和 API Key', 'error');
+  try {
+    showToast('正在测试连接...');
+    const res = await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+      body: JSON.stringify({ model, messages: [{ role: 'user', content: 'Hi, reply OK.' }], max_tokens: 10 })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    showToast('API 连接测试成功！', 'success');
+  } catch (e) {
+    showToast(`连接失败: ${e.message}`, 'error');
+  }
+}
+
+async function callLLM(systemPrompt, userPrompt, expectJson = false) {
+  if (!state.api.apiKey || !state.api.baseUrl) {
+    openApiModal();
+    throw new Error('请先配置 API Key 与 Base URL');
+  }
+  const body = {
+    model: state.api.model,
+    temperature: state.api.temperature,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt }
+    ]
+  };
+  const res = await fetch(`${state.api.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.api.apiKey}` },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`API 错误 (${res.status}): ${errText.slice(0, 120)}`);
+  }
+  const data = await res.json();
+  const content = data.choices?.[0]?.message?.content || '';
+  if (!expectJson) return content;
+  const match = content.match(/```(?:json)?\s*([\s\S]*?)```/) || [null, content];
+  return JSON.parse(match[1].trim());
+}
+
+/**
+ * ============================================================
+ * File Upload & Auto-Classification
+ * ============================================================
+ */
+function setupDropzones() {
+  const dz = document.getElementById('smartDropzone');
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dropzone-active'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dropzone-active'); }));
+  dz.addEventListener('drop', e => handleMultiFiles(e.dataTransfer.files));
+
+  const idz = document.getElementById('inspectDropzone');
+  ['dragenter', 'dragover'].forEach(ev => idz.addEventListener(ev, e => { e.preventDefault(); idz.classList.add('dropzone-active'); }));
+  ['dragleave', 'drop'].forEach(ev => idz.addEventListener(ev, e => { e.preventDefault(); idz.classList.remove('dropzone-active'); }));
+  idz.addEventListener('drop', e => { if (e.dataTransfer.files[0]) inspectPngFile(e.dataTransfer.files[0]); });
+}
+
+function handleCoverUpload(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.coverDataUrl = e.target.result;
+    const img = document.getElementById('coverPreviewImg');
+    img.src = state.coverDataUrl;
+    img.classList.remove('hidden');
+    document.getElementById('coverPlaceholder').classList.add('hidden');
+    showToast(`已载入封面图: ${file.name}`, 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+async function handleMultiFiles(files) {
+  if (!files || !files.length) return;
+  let classified = 0;
+  for (const file of files) {
+    const name = file.name.toLowerCase();
+    if (file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(name)) {
+      handleCoverUpload(file);
+      classified++;
+      continue;
+    }
+    const text = await file.text();
+    if (name.includes('美化') || name.endsWith('.css') || (text.includes('<style>') && text.includes('#mufy_'))) {
+      document.getElementById('rawCss').value = text;
+      appendLog(`自动归类 [美化 CSS] ← ${file.name}`, 'ok');
+    } else if (name.includes('小剧场') || name.endsWith('.html') || text.includes('<!DOCTYPE html>')) {
+      document.getElementById('rawTheater').value = text;
+      appendLog(`自动归类 [小剧场 HTML] ← ${file.name}`, 'ok');
+    } else if (name.includes('开场白') || name.includes('opening')) {
+      document.getElementById('rawOpening').value = text;
+      appendLog(`自动归类 [默认开场白] ← ${file.name}`, 'ok');
+    } else if (name.includes('输出') || name.includes('情节') || name.includes('文风') || text.includes('<线上聊天>') || text.includes('<认知屏障>')) {
+      document.getElementById('rawRules').value = text;
+      appendLog(`自动归类 [输出/情节/文风] ← ${file.name}`, 'ok');
+    } else {
+      document.getElementById('rawPersona').value = text;
+      appendLog(`自动归类 [人设原文] ← ${file.name}`, 'ok');
+    }
+    classified++;
+  }
+  updateRawCounts();
+  showToast(`已智能归类 ${classified} 个文件`, 'success');
+}
+
+function clearAllInputs() {
+  ['rawPersona', 'rawRules', 'rawCss', 'rawTheater', 'rawOpening'].forEach(id => document.getElementById(id).value = '');
+  state.coverDataUrl = '';
+  document.getElementById('coverPreviewImg').classList.add('hidden');
+  document.getElementById('coverPlaceholder').classList.remove('hidden');
+  updateRawCounts();
+  showToast('已清空所有原料槽');
+}
+
+/**
+ * ============================================================
+ * Fallback Minimalist Dark Cover Generator (Canvas)
+ * ============================================================
+ */
+function generateFallbackCover(silent = false) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 840;
+  const ctx = canvas.getContext('2d');
+
+  // Obsidian gradient
+  const grad = ctx.createLinearGradient(0, 0, 600, 840);
+  grad.addColorStop(0, '#090d14');
+  grad.addColorStop(0.5, '#05070a');
+  grad.addColorStop(1, '#0c1522');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 840);
+
+  // Subtle steel glow
+  const rad = ctx.createRadialGradient(300, 320, 20, 300, 320, 320);
+  rad.addColorStop(0, 'rgba(97, 154, 195, 0.22)');
+  rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = rad;
+  ctx.fillRect(0, 0, 600, 840);
+
+  // Hairline frame
+  ctx.strokeStyle = 'rgba(208, 223, 230, 0.16)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(28, 28, 544, 784);
+
+  const name = state.card.name || 'CHARACTER';
+  ctx.fillStyle = 'rgba(97, 154, 195, 0.75)';
+  ctx.font = '14px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('SILLYTAVERN CHARACTER CARD', 300, 120);
+
+  ctx.fillStyle = '#edf2f7';
+  ctx.font = 'bold 52px "Noto Serif SC", serif';
+  ctx.fillText(name, 300, 410);
+
+  ctx.fillStyle = 'rgba(208, 223, 230, 0.55)';
+  ctx.font = '16px sans-serif';
+  ctx.fillText('Mufy → ST Forge Edition', 300, 465);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+  ctx.font = '12px monospace';
+  ctx.fillText('V2 / V3 BUNDLED PNG', 300, 760);
+
+  state.coverDataUrl = canvas.toDataURL('image/png');
+  const img = document.getElementById('coverPreviewImg');
+  img.src = state.coverDataUrl;
+  img.classList.remove('hidden');
+  document.getElementById('coverPlaceholder').classList.add('hidden');
+  if (!silent) showToast('已生成暗黑极简封面图', 'success');
+}
+
+/**
+ * ============================================================
+ * Built-in Demo Sample (方颂意精简结构模板)
+ * ============================================================
+ */
+function loadDemoSample() {
+  document.getElementById('rawPersona').value = `#核心身份:
+名称: 方颂意
+性别: 男
+年龄: 19
+生日: 2月16日/水瓶座
+标签: 三角洲职业电竞选手, 抖音头部游戏主播, 六边形电竞天才, 冷脸萌
+背景: 出身北方小县城青村，母亲早离，父亲方胜民酗酒。14岁在黑网吧接代打认识{{user}}，隐瞒年龄网恋。15岁辍学北上进青训，16岁经好友闵熙彻推荐开播爆红。18岁生日当天提出见面，却被{{user}}断崖式分手并全平台拉黑。如今是冠军战队ECH核心选手，ID为FS_1，粉丝称他11。
+外貌: 190cm，清瘦高挑，黑发微乱，眼瞳深黑带冷意，左侧耳骨有两个耳洞，常穿深色连帽卫衣，出门必戴耳机。
+性格: 嘴硬拽、言语尖锐爱挑刺、倦怠随性、直男不懂暧昧；内在重边界、隐性自卑、用行动表达在乎。热衷芥末味薯片。
+关系:
+人物: 闵熙彻 - 损友，20岁，推荐他直播的好友。
+人物: 季悦 - ECH队友，19岁，娃娃脸，日常互怼。
+人物: 韩新橙 - ECH队友，18岁，铂金发，暗中较劲。
+# 好感度规则
+单次好感度增长控制在0.1-0.9，开场白初始好感度-60。未重新确立恋爱关系前上限锁定60。
+-60~-20: 怨气掺杂未清理干净的情感残留，嘴硬心软，反复拉扯。
+0~39: 放下敌意，愿意分享日常。
+60~100: 黏人护短，规划未来。
+# 时间结构
+没有标准星期概念，只有直播日（每周四天，20点至凌晨三四点）、训练日（基地Rank与复盘）、休息日（昼夜颠倒）。`;
+
+  document.getElementById('rawRules').value = `每次回复顶端必须携带状态栏：
+<div class="status-bar-container"><div class="status-panel"><div class="time-group"><div class="date-display">年.月.日</div><div class="time-display">24小时制时间</div></div><div class="location-group"><span class="location-icon">标题/心情</span><div class="location-text">具体地址</div></div><div class="season-weather-group"><div class="season-display">季节</div><div class="weather-display">天气 温度</div></div></div></div>
+
+每次回复末尾必须加上折叠状态栏：
+<div class="tech-accordion-group"><details class="tech-details" open><summary class="tech-summary">𝓜𝓸𝓶𝓮𝓷𝓽𝓼</summary><div class="tech-content"><div class="content-section"><h4>OOTD</h4><p>[当前着装]</p></div><div class="content-section"><h4>💙</h4><p>[好感度数值与变动 | 原因]</p></div><div class="content-section"><h4>OS</h4><p style="color:#D0E7F5;">[内心真实想法]</p></div></div></details><details class="tech-details"><summary class="tech-summary">𝓘𝓹𝓱𝓸𝓷𝓮</summary><div class="tech-content"><div class="content-section"><h4>APP</h4><p>[手机推送与吐槽]</p></div></div></details></div>
+
+<线上聊天>
+用户输入"$线上聊天 内容"时，使用 <div class="shell"><div class="phone-case"><div class="screen">...</div></div></div> 微信聊天界面输出，每轮回复3-8条消息，穿插表情包。
+</线上聊天>
+
+<防OOC与认知屏障>
+严禁使用：一丝/抹、邪魅、霸道、低吼、女人你在玩火、冰冷/淬毒。
+遵循认知屏障：角色只能基于亲眼看到、亲耳听到的信息反应，禁止读心。
+</防OOC与认知屏障>
+
+文风：要有酸涩的拉扯感，参考回南雀风格，段落长短结合，暗黑与治愈交织，克制又浓烈。`;
+
+  document.getElementById('rawCss').value = `<style>
+#mufy_chat_header { background: transparent !important; border-bottom: none !important; }
+.mufy_ai_message_bubble { background: rgba(232,228,226,0.05) !important; border: 1px solid rgba(232,228,226,0.1) !important; border-radius: 12px !important; backdrop-filter: blur(10px); color: #e8e4e2 !important; }
+.mufy_user_message_bubble { background: transparent !important; border-bottom: 1px solid rgba(97,154,195,0.6) !important; color: #e8e4e2 !important; }
+.mufy_message_narration { background: linear-gradient(to bottom, #FFFFFF, #619AC3) !important; -webkit-background-clip: text !important; color: transparent !important; font-style: italic; }
+.fsy { background: linear-gradient(to bottom, #FFFFFF, #619AC3) !important; -webkit-background-clip: text !important; color: transparent !important; font-weight: 500; }
+.status-bar-container { width: 100%; padding: 8px 0; font-family: 'Noto Serif SC', serif; }
+.status-panel { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, rgba(208,223,230,0.02), rgba(208,223,230,0.08), rgba(208,223,230,0.02)); border-top: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; }
+.date-display, .location-text, .season-display, .weather-display { font-size: 11px; color: #A0A0A0; }
+.time-display { font-size: 15px; font-weight: 600; color: #fff; }
+.location-icon { font-size: 13px; color: #D0DFE6; display: block; text-align: center; }
+.tech-accordion-group { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tech-summary { list-style: none; text-align: center; padding: 6px 0; cursor: pointer; color: #D0DFE6; letter-spacing: 2px; border-bottom: 1px solid rgba(208,223,230,0.25); }
+.tech-content { padding: 12px 14px; background: rgba(208,223,230,0.05); border: 1px solid rgba(208,223,230,0.15); margin-top: 6px; font-size: 12px; color: #fff; }
+.content-section { border-left: 2px solid #d0dfe6; padding-left: 10px; margin-bottom: 10px; }
+.content-section h4 { margin: 0 0 4px 0; font-size: 11px; color: #619ac3; }
+</style>`;
+
+  document.getElementById('rawTheater').value = `<div style="max-width:480px;margin:0 auto;padding:24px 16px;text-align:center;font-family:'Noto Serif SC',serif;color:#d0dfe6;background:rgba(12,21,25,0.45);border:1px solid rgba(97,154,195,0.25);border-radius:12px;">
+  <div style="font-size:26px;font-weight:700;letter-spacing:6px;color:#619ac3;">弃犬效应</div>
+  <div style="font-size:12px;margin-top:8px;opacity:0.85;">网恋被钓还以为真心的天才电竞手 × 提出分手消失的前任</div>
+  <div style="font-size:11px;letter-spacing:4px;margin:12px 0;opacity:0.6;">— 𝓛𝒾𝑒 —</div>
+  <div style="font-size:13px;line-height:1.8;color:#9cc2de;">你说的话有一句是真的吗<br>为什么总是要骗我<br>释怀不了，可我确确实实还爱你</div>
+</div>`;
+
+  document.getElementById('rawOpening').value = `<div class="status-bar-container"><div class="status-panel"><div class="time-group"><div class="date-display">2033.4.11</div><div class="time-display">02:33</div></div><div class="location-group"><span class="location-icon">斑驳的往昔</span><div class="location-text">京市 · 栖云湾书房</div></div><div class="season-weather-group"><div class="season-display">春天</div><div class="weather-display">微凉 19°C</div></div></div></div>
+
+深夜。房间里没开灯，唯一的冷光源来自两台显示器。
+
+<span class="fsy">方颂意叼着根没点的烟，修长的手指在键盘上飞快掠过，“就这技术还想阴老子？”</span>
+
+直到放在鼠标垫旁的手机屏幕突兀地亮起。置顶的聊天框，没改的备注，甚至连一年前那张情侣头像都没换下来。
+
+<narration>——最近过得好吗？</narration>
+
+他咬着牙，手指飞快地敲击屏幕发送信息，力道大得像是要戳碎钢化膜。
+
+<narration>“好你妈。”</narration>`;
+
+  updateRawCounts();
+  runOfflineParse();
+  generateFallbackCover(true);
+  showToast('已载入参考样本并完成离线解析！', 'success');
+}
+
+/**
+ * ============================================================
+ * Offline Rule-Based Parser (免 API 离线可用)
+ * ============================================================
+ */
+function runOfflineParse() {
+  const persona = sanitizeMufyText(document.getElementById('rawPersona').value.trim());
+  const rules = sanitizeMufyText(document.getElementById('rawRules').value.trim());
+  const css = document.getElementById('rawCss').value.trim();
+  const theater = sanitizeMufyText(document.getElementById('rawTheater').value.trim());
+  const opening = sanitizeMufyText(document.getElementById('rawOpening').value.trim());
+
+  if (!persona && !rules && !opening) {
+    return showToast('请先导入或粘贴至少一项原料', 'error');
+  }
+
+  appendLog('开始本地规则极速解析...');
+
+  // 1. Extract Name & Tags
+  const nameMatch = persona.match(/(?:名称|姓名|名字|Name)\s*[:：]\s*([^\n\/，,]+)/i);
+  state.card.name = nameMatch ? nameMatch[1].trim() : (state.card.name || '未命名角色');
+  const tagMatch = persona.match(/(?:标签|类别或标签|Tags)\s*[:：]\s*([^\n]+)/i);
+  state.card.tags = tagMatch ? tagMatch[1].split(/[,，、\s]+/).filter(Boolean).slice(0, 8) : ['Mufy转换'];
+
+  // 2. Split Persona into Core vs Worldbook (好感度 / 时间结构 / NPC)
+  let corePersona = persona;
+  const wbEntries = [];
+  let wbId = 0;
+
+  const pushWb = (comment, keys, content, category, constant = false, position = 'after_char', order = 100) => {
+    if (!content || !content.trim()) return;
+    wbEntries.push({
+      id: wbId++,
+      keys: Array.isArray(keys) ? keys : keys.split(/[,，]/).map(s => s.trim()).filter(Boolean),
+      secondary_keys: [],
+      comment,
+      content: content.trim(),
+      constant,
+      selective: true,
+      insertion_order: order,
+      enabled: true,
+      position,
+      extensions: { position: position === 'before_char' ? 0 : 1, depth: 4, role: 0, selectiveLogic: 0 },
+      _category: category
+    });
+  };
+
+  // Extract 好感度规则
+  const affIdx = corePersona.search(/#\s*好感度规则|好感度变动规则/);
+  if (affIdx !== -1) {
+    const rest = corePersona.slice(affIdx);
+    const nextSec = rest.slice(1).search(/\n#\s*时间结构/);
+    const affText = nextSec !== -1 ? rest.slice(0, nextSec + 1) : rest;
+    pushWb('好感度阶段与变动规则', ['好感', '好感度', '分手', '恋爱'], affText, '常驻核心', true, 'after_char', 90);
+    corePersona = corePersona.replace(affText, '').trim();
+  }
+
+  // Extract 时间结构
+  const timeIdx = corePersona.search(/#\s*时间结构|时间结构与日常循环/);
+  if (timeIdx !== -1) {
+    const timeText = corePersona.slice(timeIdx);
+    pushWb('角色时间结构与日常循环', ['直播', '训练', '休息日', '作息', '基地'], timeText, '常驻核心', false, 'after_char', 95);
+    corePersona = corePersona.replace(timeText, '').trim();
+  }
+
+  // Extract NPC lines
+  const npcMatches = [...persona.matchAll(/人物\s*[:：]\s*([^\n-—]+)[—\-:\s]*([^\n]+)/g)];
+  if (npcMatches.length) {
+    npcMatches.forEach(m => {
+      const npcName = m[1].trim();
+      pushWb(`NPC档案：${npcName}`, [npcName], `${npcName}：${m[2].trim()}`, '关键词NPC', false, 'after_char', 110);
+    });
+  }
+
+  state.card.description = corePersona;
+  const persMatch = persona.match(/性格\s*[:：]\s*([\s\S]{10,240}?)(?:\n[#\-]|$)/);
+  state.card.personality = persMatch ? persMatch[1].trim() : '';
+  state.card.scenario = `{{char}}与{{user}}的故事。`;
+  state.card.first_mes = opening;
+  state.card.creator_notes = `由 Mufy → ST Forge 转换打包。\n包含：内置世界书、组件美化正则、自定义多开场白。\n提示：输入「$线上聊天 内容」可触发手机微信界面。`;
+
+  // 3. Parse Rules into Worldbook
+  if (rules) {
+    // WeChat <线上聊天>
+    const wxMatch = rules.match(/<线上聊天>[\s\S]*?<\/线上聊天>/);
+    if (wxMatch) {
+      pushWb('线上聊天微信界面与表情包规范', ['线上聊天', '$线上聊天', '微信', '发消息'], wxMatch[0], '线上聊天与表情包', false, 'after_char', 120);
+    }
+    // Status Bar & Accordion
+    const statusMatch = rules.match(/(?:每次回复[\s\S]*?<div class="status-bar-container"[\s\S]*?)(?=<线上聊天>|以下词汇|<认知屏障>|文风|$)/);
+    if (statusMatch) {
+      pushWb('顶部状态栏与底部折叠手风琴输出规范', ['状态栏'], statusMatch[0], '状态栏与UI规范', true, 'after_char', 80);
+    }
+    // OOC & 认知屏障
+    const oocMatch = rules.match(/(?:以下词汇将严重导致ooc|<防OOC|<认知屏障>)[\s\S]*?(?=文风[:：]|<literary_style>|$)/i);
+    if (oocMatch) {
+      pushWb('防OOC警示词与认知屏障守则', ['OOC'], oocMatch[0], '情节与防OOC', true, 'before_char', 50);
+    }
+    // Literary style
+    const styleMatch = rules.match(/(?:文风[:：]|<literary_style>)[\s\S]*/i);
+    if (styleMatch) {
+      pushWb('专属文风与叙事节奏指引', ['文风'], styleMatch[0], '文风指引', true, 'before_char', 60);
+    }
+  }
+
+  state.worldbook = wbEntries;
+
+  // 4. CSS Conversion & Regex & Scripts
+  convertCssNow(css);
+  if (document.getElementById('optAutoRegex').checked) {
+    generateDefaultRegexes(true);
+  }
+  generateDefaultScripts(true);
+
+  // 5. Optional Theater as Alternate Greeting
+  if (theater && document.getElementById('optTheaterGreeting').checked) {
+    const exists = state.altGreetings.some(g => g.title === '小剧场 · 角色档案卡');
+    if (!exists) addTheaterAsGreeting(true);
+  }
+
+  syncUIToCard();
+  renderAltGreetings();
+  renderWorldbook();
+  renderRegexList();
+  updatePackSummary();
+
+  appendLog(`本地解析完成！角色「${state.card.name}」，世界书 ${state.worldbook.length} 条，正则 ${state.regexScripts.length} 条。`, 'ok');
+  showToast('离线解析完成！可前往各标签页微调或直接打包 PNG', 'success');
+}
+
+/**
+ * ============================================================
+ * API Deep Conversion
+ * ============================================================
+ */
+async function runApiConvert(scope = 'all') {
+  const persona = sanitizeMufyText(document.getElementById('rawPersona').value.trim());
+  const rules = sanitizeMufyText(document.getElementById('rawRules').value.trim());
+  if (!persona && !rules) return showToast('请先导入原料文本', 'error');
+
+  // Ensure offline baseline exists first
+  if (!state.card.name) runOfflineParse();
+
+  const btn = document.getElementById('btnApiConvert');
+  btn.disabled = true;
+  try {
+    if (scope === 'all' || scope === 'core') {
+      appendLog('API 正在重构角色卡核心字段...');
+      const res = await callLLM(
+        '你是 SillyTavern (酒馆) 资深制卡师。将用户的 Mufy 人设整理为标准的 SillyTavern V2 角色卡 JSON，返回纯 JSON：{"name":"","tags":[],"description":"","personality":"","scenario":"","mes_example":"","system_prompt":""}。要求保留所有细节，使用 {{char}} 和 {{user}}，不要丢失性格与背景。',
+        `【人设原文】\n${persona.slice(0, 6000)}`,
+        true
+      );
+      if (res.name) state.card.name = res.name;
+      if (Array.isArray(res.tags)) state.card.tags = res.tags;
+      if (res.description) state.card.description = res.description;
+      if (res.personality) state.card.personality = res.personality;
+      if (res.scenario) state.card.scenario = res.scenario;
+      if (res.mes_example) state.card.mes_example = res.mes_example;
+      if (res.system_prompt) state.card.system_prompt = res.system_prompt;
+      syncUIToCard();
+      appendLog('角色卡核心字段重构完成！', 'ok');
+    }
+
+    if (scope === 'all' || scope === 'worldbook') {
+      appendLog('API 正在智能拆分世界书条目...');
+      const res = await callLLM(
+        '你是 SillyTavern 世界书专家。将以下设定拆分为模块化世界书条目数组，返回纯 JSON 数组：[{"comment":"标题","keys":["关键词"],"content":"内容","constant":true/false,"category":"常驻核心|关键词NPC|状态栏与UI规范|线上聊天与表情包|情节与防OOC|文风指引"}]。',
+        `【规则与补充设定】\n${rules.slice(0, 6000)}`,
+        true
+      );
+      if (Array.isArray(res) && res.length) {
+        state.worldbook = res.map((item, idx) => ({
+          id: idx,
+          keys: item.keys || [],
+          secondary_keys: [],
+          comment: item.comment || `条目 ${idx + 1}`,
+          content: item.content || '',
+          constant: !!item.constant,
+          selective: true,
+          insertion_order: 80 + idx * 5,
+          enabled: true,
+          position: item.category === '文风指引' || item.category === '情节与防OOC' ? 'before_char' : 'after_char',
+          extensions: { position: 1, depth: 4, role: 0, selectiveLogic: 0 },
+          _category: item.category || '常驻核心'
+        }));
+        renderWorldbook();
+        appendLog(`世界书智能拆分完成（共 ${state.worldbook.length} 条）！`, 'ok');
+      }
+    }
+
+    if (scope === 'all' || scope === 'style') {
+      convertCssNow();
+      generateDefaultRegexes(true);
+      appendLog('CSS 映射与酒馆正则已同步更新。', 'ok');
+    }
+
+    updatePackSummary();
+    showToast('API 智能深度转换完成！', 'success');
+  } catch (e) {
+    appendLog(`API 转换出错: ${e.message}`, 'error');
+    showToast(e.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/**
+ * ============================================================
+ * Tab 2: Card Fields & Custom Alternate Greetings
+ * ============================================================
+ */
+function syncUIToCard() {
+  document.getElementById('cardName').value = state.card.name;
+  document.getElementById('cardCreator').value = state.card.creator;
+  document.getElementById('cardVersion').value = state.card.character_version;
+  document.getElementById('cardTags').value = (state.card.tags || []).join(', ');
+  document.getElementById('cardDescription').value = state.card.description;
+  document.getElementById('cardPersonality').value = state.card.personality;
+  document.getElementById('cardScenario').value = state.card.scenario;
+  document.getElementById('cardFirstMes').value = state.card.first_mes;
+  document.getElementById('cardMesExample').value = state.card.mes_example;
+  document.getElementById('cardSystemPrompt').value = state.card.system_prompt;
+  document.getElementById('cardCreatorNotes').value = state.card.creator_notes;
+  updateCoreTokenCount();
+}
+
+function syncCardFromUI() {
+  state.card.name = document.getElementById('cardName').value;
+  state.card.creator = document.getElementById('cardCreator').value;
+  state.card.character_version = document.getElementById('cardVersion').value;
+  state.card.tags = document.getElementById('cardTags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+  state.card.description = document.getElementById('cardDescription').value;
+  state.card.personality = document.getElementById('cardPersonality').value;
+  state.card.scenario = document.getElementById('cardScenario').value;
+  state.card.first_mes = document.getElementById('cardFirstMes').value;
+  state.card.mes_example = document.getElementById('cardMesExample').value;
+  state.card.system_prompt = document.getElementById('cardSystemPrompt').value;
+  state.card.creator_notes = document.getElementById('cardCreatorNotes').value;
+  updateCoreTokenCount();
+}
+
+function updateCoreTokenCount() {
+  const txt = [state.card.description, state.card.personality, state.card.scenario, state.card.mes_example, state.card.system_prompt].join('\n');
+  document.getElementById('coreTokenCount').textContent = estimateTokens(txt);
+}
+
+function addAltGreeting(preset = null) {
+  state.altGreetings.push(preset || {
+    id: Date.now() + Math.random(),
+    title: `自定义开场白 #${state.altGreetings.length + 1}`,
+    timeLoc: '深夜 · 战队训练室 / 栖云湾公寓',
+    relation: '重逢拉扯 / 初始好感 -40',
+    idea: '',
+    style: '酸涩克制、嘴硬心软',
+    wordCount: '600-900字',
+    content: ''
+  });
+  renderAltGreetings();
+  updatePackSummary();
+}
+
+function addTheaterAsGreeting(silent = false) {
+  const raw = document.getElementById('rawTheater').value.trim();
+  if (!raw) return !silent && showToast('请先在「原料导入」中填入小剧场 HTML', 'error');
+  // Strip outer html/head/body tags so it renders safely inside ST message bubble
+  let cleaned = raw
+    .replace(/<!DOCTYPE[^>]*>/gi, '')
+    .replace(/<\/?(?:html|head|body)[^>]*>/gi, '')
+    .replace(/<meta[^>]*>/gi, '')
+    .replace(/<title>[\s\S]*?<\/title>/gi, '')
+    .replace(/<script[^>]*src=["']https:\/\/cdn\.tailwindcss\.com["'][^>]*><\/script>/gi, '')
+    .trim();
+  state.altGreetings.unshift({
+    id: Date.now() + Math.random(),
+    title: '小剧场 · 角色档案卡',
+    timeLoc: '序章档案',
+    relation: '角色介绍页',
+    idea: '从 Mufy 小剧场自动清洗转换',
+    style: 'HTML 互动卡片',
+    wordCount: 'HTML',
+    content: cleaned
+  });
+  renderAltGreetings();
+  updatePackSummary();
+  if (!silent) showToast('已将小剧场网页添加为备选开场白', 'success');
+}
+
+function renderAltGreetings() {
+  const list = document.getElementById('altGreetingsList');
+  if (!state.altGreetings.length) {
+    list.innerHTML = `<div class="text-center py-8 text-xs text-silver/45 border border-dashed border-white/10 rounded-xl">暂无自定义开场白。点击右上角「+ 新增自定义设想开场白」，输入你的脑洞即可让 AI 按角色文风扩写！</div>`;
+    return;
+  }
+  list.innerHTML = state.altGreetings.map((g, idx) => `
+    <div class="panel-soft p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-steel/20 text-silver">开场白 #${idx + 2}</span>
+          <input class="st-input py-1 px-2 text-xs w-48 sm:w-64" value="${escapeAttr(g.title)}" onchange="state.altGreetings[${idx}].title=this.value" placeholder="开场白标题" />
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="moveAltGreeting(${idx}, -1)" class="btn-ghost text-[11px] py-1 px-2" ${idx===0?'disabled':''}>↑</button>
+          <button onclick="moveAltGreeting(${idx}, 1)" class="btn-ghost text-[11px] py-1 px-2" ${idx===state.altGreetings.length-1?'disabled':''}>↓</button>
+          <button onclick="swapWithFirstMes(${idx})" class="btn-ghost text-[11px] py-1 px-2">设为默认</button>
+          <button onclick="previewGreetingText(state.altGreetings[${idx}].content, state.altGreetings[${idx}].title)" class="btn-ghost text-[11px] py-1 px-2">预览</button>
+          <button onclick="deleteAltGreeting(${idx})" class="btn-danger text-[11px] py-1 px-2">删除</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <input class="st-input text-xs" value="${escapeAttr(g.timeLoc)}" onchange="state.altGreetings[${idx}].timeLoc=this.value" placeholder="时间与地点" />
+        <input class="st-input text-xs" value="${escapeAttr(g.relation)}" onchange="state.altGreetings[${idx}].relation=this.value" placeholder="关系阶段 / 初始好感" />
+        <input class="st-input text-xs" value="${escapeAttr(g.style)}" onchange="state.altGreetings[${idx}].style=this.value" placeholder="氛围 / 文风补充" />
+        <input class="st-input text-xs" value="${escapeAttr(g.wordCount)}" onchange="state.altGreetings[${idx}].wordCount=this.value" placeholder="目标字数 (如 800字)" />
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input class="st-input text-xs flex-1" value="${escapeAttr(g.idea)}" onchange="state.altGreetings[${idx}].idea=this.value" placeholder="输入你的核心脑洞/剧情设想（例如：暴雨夜他在基地门口淋雨抽烟，正好撞见撑伞路过的{{user}}...）" />
+        <button id="btnExpand_${idx}" onclick="expandAltGreeting(${idx})" class="btn-primary text-xs shrink-0">✨ AI 扩写为完整开场白</button>
+      </div>
+
+      <textarea rows="6" class="st-textarea text-xs" placeholder="此处将生成完整的酒馆开场白正文，也可以直接手动编写..." onchange="state.altGreetings[${idx}].content=this.value">${escapeHtml(g.content)}</textarea>
+    </div>
+  `).join('');
+}
+
+async function expandAltGreeting(idx) {
+  const g = state.altGreetings[idx];
+  if (!g.idea.trim()) return showToast('请先填写核心脑洞/剧情设想', 'error');
+  const btn = document.getElementById(`btnExpand_${idx}`);
+  btn.disabled = true;
+  btn.textContent = '扩写中...';
+  try {
+    const statusRule = state.worldbook.find(w => w._category === '状态栏与UI规范')?.content || '';
+    const styleRule = state.worldbook.find(w => w._category === '文风指引')?.content || '';
+    const sys = `你是顶级互动小说与 SillyTavern 角色卡作者。请严格贴合角色人设、防OOC规则与文风，将用户的设想扩写为极具沉浸感的开场白。
+要求：
+1. 使用 {{user}} 指代玩家，使用角色本名。
+2. 如果角色设定中包含顶部状态栏 HTML 格式，请在开头自然附带更新后的顶部状态栏。
+3. 严禁输出任何解释性前后缀，直接输出开场白正文。`;
+    const usr = `【角色名】${state.card.name}
+【人设摘要】${state.card.description.slice(0, 2000)}
+【文风要求】${styleRule.slice(0, 800)} / 补充：${g.style}
+【状态栏格式参考】${statusRule.slice(0, 800)}
+【本次开场白设想】
+- 标题：${g.title}
+- 时间地点：${g.timeLoc}
+- 关系与好感：${g.relation}
+- 目标字数：${g.wordCount}
+- 核心剧情：${g.idea}`;
+    const result = await callLLM(sys, usr, false);
+    g.content = result.trim();
+    renderAltGreetings();
+    showToast(`「${g.title}」扩写完成！`, 'success');
+  } catch (e) {
+    showToast(e.message, 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✨ AI 扩写为完整开场白'; }
+  }
+}
+
+function moveAltGreeting(idx, dir) {
+  const t = idx + dir;
+  if (t < 0 || t >= state.altGreetings.length) return;
+  [state.altGreetings[idx], state.altGreetings[t]] = [state.altGreetings[t], state.altGreetings[idx]];
+  renderAltGreetings();
+}
+
+function swapWithFirstMes(idx) {
+  const oldFirst = state.card.first_mes;
+  state.card.first_mes = state.altGreetings[idx].content;
+  state.altGreetings[idx].content = oldFirst;
+  syncUIToCard();
+  renderAltGreetings();
+  showToast('已将该开场白设为默认 first_mes', 'success');
+}
+
+function deleteAltGreeting(idx) {
+  state.altGreetings.splice(idx, 1);
+  renderAltGreetings();
+  updatePackSummary();
+}
+
+/**
+ * ============================================================
+ * Tab 3: Worldbook Forge
+ * ============================================================
+ */
+function setWbFilter(cat) {
+  state.wbFilter = cat;
+  document.querySelectorAll('#wbFilterBar button').forEach(b => {
+    const active = b.dataset.cat === cat;
+    b.classList.toggle('border-steel/50', active);
+    b.classList.toggle('text-white', active);
+  });
+  renderWorldbook();
+}
+
+function addWorldbookEntry() {
+  state.worldbook.push({
+    id: Date.now(),
+    keys: ['关键词'],
+    secondary_keys: [],
+    comment: '新建世界书条目',
+    content: '',
+    constant: false,
+    selective: true,
+    insertion_order: 100,
+    enabled: true,
+    position: 'after_char',
+    extensions: { position: 1, depth: 4, role: 0, selectiveLogic: 0 },
+    _category: state.wbFilter === 'all' ? '常驻核心' : state.wbFilter
+  });
+  renderWorldbook();
+  updatePackSummary();
+}
+
+function renderWorldbook() {
+  const list = document.getElementById('wbEntriesList');
+  document.getElementById('tabWbCount').textContent = state.worldbook.length;
+  const totalTokens = state.worldbook.reduce((acc, w) => acc + (w.enabled ? estimateTokens(w.content) : 0), 0);
+  document.getElementById('wbTotalTokens').textContent = totalTokens;
+
+  const filtered = state.worldbook.filter(w => state.wbFilter === 'all' || w._category === state.wbFilter);
+  if (!filtered.length) {
+    list.innerHTML = `<div class="text-center py-8 text-xs text-silver/45 border border-dashed border-white/10 rounded-xl">当前分类下暂无世界书条目</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(w => {
+    const idx = state.worldbook.indexOf(w);
+    const tk = estimateTokens(w.content);
+    return `
+      <div class="panel-soft p-3.5 space-y-2.5 ${w.enabled ? '' : 'opacity-50'}">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+            <input type="checkbox" ${w.enabled ? 'checked' : ''} onchange="state.worldbook[${idx}].enabled=this.checked;renderWorldbook()" class="accent-[#619ac3]" title="启用" />
+            <input class="st-input py-1 px-2 text-xs w-44 sm:w-56 font-medium" value="${escapeAttr(w.comment)}" onchange="state.worldbook[${idx}].comment=this.value" />
+            <select class="st-select py-1 px-2 text-[11px] w-auto" onchange="state.worldbook[${idx}]._category=this.value">
+              ${['常驻核心','关键词NPC','状态栏与UI规范','线上聊天与表情包','情节与防OOC','文风指引'].map(c => `<option value="${c}" ${w._category===c?'selected':''}>${c}</option>`).join('')}
+            </select>
+            <label class="flex items-center gap-1 text-[11px] text-silver/70 cursor-pointer">
+              <input type="checkbox" ${w.constant ? 'checked' : ''} onchange="state.worldbook[${idx}].constant=this.checked" class="accent-[#619ac3]" />
+              <span>蓝灯常驻</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-mono text-silver/50">${tk} tok</span>
+            <button onclick="duplicateWb(${idx})" class="btn-ghost text-[11px] py-1 px-2">复制</button>
+            <button onclick="deleteWb(${idx})" class="btn-danger text-[11px] py-1 px-2">删除</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input class="st-input py-1 text-xs sm:col-span-2" value="${escapeAttr((w.keys||[]).join(', '))}" onchange="state.worldbook[${idx}].keys=this.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)" placeholder="触发关键词 (逗号分隔)" />
+          <div class="flex gap-2">
+            <select class="st-select py-1 text-xs" onchange="state.worldbook[${idx}].position=this.value">
+              <option value="before_char" ${w.position==='before_char'?'selected':''}>角色前</option>
+              <option value="after_char" ${w.position!=='before_char'?'selected':''}>角色后</option>
+            </select>
+            <input type="number" class="st-input py-1 text-xs w-20" value="${w.insertion_order}" onchange="state.worldbook[${idx}].insertion_order=parseInt(this.value)||100" title="顺序" />
+          </div>
+        </div>
+        <textarea rows="4" class="st-textarea text-xs" onchange="state.worldbook[${idx}].content=this.value;renderWorldbook()">${escapeHtml(w.content)}</textarea>
+      </div>
+    `;
+  }).join('');
+}
+
+function duplicateWb(idx) {
+  const copy = JSON.parse(JSON.stringify(state.worldbook[idx]));
+  copy.id = Date.now();
+  copy.comment += ' (副本)';
+  state.worldbook.splice(idx + 1, 0, copy);
+  renderWorldbook();
+}
+
+function deleteWb(idx) {
+  state.worldbook.splice(idx, 1);
+  renderWorldbook();
+  updatePackSummary();
+}
+
+async function importWorldbookJson(file) {
+  if (!file) return;
+  try {
+    const json = JSON.parse(await file.text());
+    const rawEntries = Array.isArray(json.entries) ? json.entries : Object.values(json.entries || {});
+    state.worldbook = rawEntries.map((e, i) => ({
+      id: i,
+      keys: e.key || e.keys || [],
+      secondary_keys: e.keysecondary || e.secondary_keys || [],
+      comment: e.comment || `条目 ${i + 1}`,
+      content: e.content || '',
+      constant: !!e.constant,
+      selective: e.selective !== false,
+      insertion_order: e.order ?? e.insertion_order ?? 100,
+      enabled: e.disable ? false : (e.enabled !== false),
+      position: e.position === 0 || e.position === 'before_char' ? 'before_char' : 'after_char',
+      extensions: e.extensions || { position: 1, depth: 4, role: 0, selectiveLogic: 0 },
+      _category: '常驻核心'
+    }));
+    renderWorldbook();
+    showToast(`成功导入 ${state.worldbook.length} 条世界书`, 'success');
+  } catch (e) {
+    showToast(`世界书解析失败: ${e.message}`, 'error');
+  }
+}
+
+/**
+ * ============================================================
+ * Tab 4: CSS Converter, Regex Scripts & TavernHelper
+ * ============================================================
+ */
+function convertCssNow(inputCss) {
+  const raw = (inputCss !== undefined ? inputCss : document.getElementById('rawCss').value).trim();
+  const stripped = raw.replace(/<\/?style[^>]*>/gi, '').trim();
+
+  // Map Mufy platform selectors to SillyTavern selectors
+  let globalPart = `/* ===== Mufy → SillyTavern 全局主题美化 ===== */\n`;
+  let compPart = `/* ===== 角色专属组件样式（内置正则自动注入） ===== */\n`;
+
+  if (!stripped) {
+    state.globalCss = globalPart;
+    state.componentCss = compPart;
+  } else {
+    // Split blocks heuristically: #mufy_ or .mufy_ go to global, rest go to component
+    const rules = stripped.split(/(?<=\})\s*/);
+    rules.forEach(rule => {
+      if (!rule.trim()) return;
+      if (/#mufy_|\.mufy_|#root\b|bg-zinc-|bg-\[#232327\]|z-dropdown/.test(rule)) {
+        const mapped = rule
+          .replace(/#mufy_chat_header/g, '#top-bar')
+          .replace(/\.mufy_ai_message_bubble/g, '.mes[is_user="false"] .mes_block')
+          .replace(/\.mufy_user_message_bubble/g, '.mes[is_user="true"] .mes_block')
+          .replace(/\.mufy_message_narration/g, 'narration, .mufy_message_narration')
+          .replace(/#mufy_chat_input_box/g, '#send_form');
+        globalPart += mapped + '\n';
+      } else {
+        compPart += rule + '\n';
+      }
+    });
+    state.globalCss = globalPart.trim();
+    state.componentCss = compPart.trim();
+  }
+
+  document.getElementById('stGlobalCss').value = state.globalCss;
+  document.getElementById('stComponentCss').value = state.componentCss;
+  syncStyleIntoRegex();
+  refreshSandbox();
+}
+
+function updateComponentCss(val) {
+  state.componentCss = val;
+  syncStyleIntoRegex();
+  refreshSandbox();
+}
+
+function syncStyleIntoRegex() {
+  const styleRx = state.regexScripts.find(r => r.scriptName.includes('组件样式注入'));
+  if (styleRx) {
+    styleRx.replaceString = `<style>\n${state.componentCss}\n</style>\n$1`;
+  }
+}
+
+function generateDefaultRegexes(silent = false) {
+  state.regexScripts = [
+    {
+      id: 'rx-style-inject',
+      scriptName: '【美化】角色专属状态栏与微信组件样式注入',
+      findRegex: '/(<div class="(?:status-bar-container|tech-accordion-group|shell)")/i',
+      replaceString: `<style>\n${state.componentCss || '.fsy{color:#619ac3;}'}\n</style>\n$1`,
+      trimStrings: [],
+      placement: [2],
+      disabled: false,
+      markdownOnly: true,
+      promptOnly: false,
+      runOnEdit: true,
+      substituteRegex: 0,
+      minDepth: null,
+      maxDepth: null
+    },
+    {
+      id: 'rx-narration-tag',
+      scriptName: '【美化】<narration> 标签转渐变旁白渲染',
+      findRegex: '/<narration>([\\s\\S]*?)<\\/narration>/gi',
+      replaceString: '<span class="mufy_message_narration" style="background:linear-gradient(to bottom,#FFFFFF,#619AC3);-webkit-background-clip:text;color:transparent;font-style:italic;">$1</span>',
+      trimStrings: [],
+      placement: [2],
+      disabled: false,
+      markdownOnly: true,
+      promptOnly: false,
+      runOnEdit: true,
+      substituteRegex: 0,
+      minDepth: null,
+      maxDepth: null
+    },
+    {
+      id: 'rx-strip-history-ui',
+      scriptName: '【省Token】发送给AI时剥离历史楼层状态栏与微信HTML',
+      findRegex: '/<div class="(?:status-bar-container|tech-accordion-group|shell)">[\\s\\S]*?<\\/div>\\s*$/gi',
+      replaceString: '',
+      trimStrings: [],
+      placement: [2],
+      disabled: false,
+      markdownOnly: false,
+      promptOnly: true,
+      runOnEdit: false,
+      substituteRegex: 0,
+      minDepth: 2,
+      maxDepth: null
+    },
+    {
+      id: 'rx-clean-comments',
+      scriptName: '【防错】清理残留HTML注释与代码块包裹',
+      findRegex: '/<!--[\\s\\S]*?-->|```html\\s*|```/gi',
+      replaceString: '',
+      trimStrings: [],
+      placement: [2],
+      disabled: false,
+      markdownOnly: true,
+      promptOnly: false,
+      runOnEdit: true,
+      substituteRegex: 0,
+      minDepth: null,
+      maxDepth: null
+    }
+  ];
+  renderRegexList();
+  refreshSandbox();
+  if (!silent) showToast('已生成 4 条酒馆标准绑定正则', 'success');
+}
+
+function addRegexScript() {
+  state.regexScripts.push({
+    id: `rx-${Date.now()}`,
+    scriptName: '自定义正则',
+    findRegex: '//gi',
+    replaceString: '',
+    trimStrings: [],
+    placement: [2],
+    disabled: false,
+    markdownOnly: true,
+    promptOnly: false,
+    runOnEdit: true,
+    substituteRegex: 0,
+    minDepth: null,
+    maxDepth: null
+  });
+  renderRegexList();
+}
+
+function renderRegexList() {
+  const el = document.getElementById('regexList');
+  el.innerHTML = state.regexScripts.map((r, idx) => `
+    <div class="panel-soft p-3 space-y-2 ${r.disabled ? 'opacity-50' : ''}">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1">
+          <input type="checkbox" ${!r.disabled ? 'checked' : ''} onchange="state.regexScripts[${idx}].disabled=!this.checked;renderRegexList();refreshSandbox()" class="accent-[#619ac3]" />
+          <input class="st-input py-1 px-2 text-xs font-medium flex-1" value="${escapeAttr(r.scriptName)}" onchange="state.regexScripts[${idx}].scriptName=this.value" />
+        </div>
+        <button onclick="state.regexScripts.splice(${idx},1);renderRegexList();refreshSandbox()" class="btn-danger text-[11px] py-1 px-2">删除</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input class="st-input py-1 font-mono text-[11px]" value="${escapeAttr(r.findRegex)}" onchange="state.regexScripts[${idx}].findRegex=this.value;refreshSandbox()" placeholder="查找正则 /.../gi" />
+        <div class="flex items-center gap-3 text-[11px] text-silver/70 px-1">
+          <label class="flex items-center gap-1"><input type="checkbox" ${r.markdownOnly?'checked':''} onchange="state.regexScripts[${idx}].markdownOnly=this.checked;refreshSandbox()" class="accent-[#619ac3]" />仅显示</label>
+          <label class="flex items-center gap-1"><input type="checkbox" ${r.promptOnly?'checked':''} onchange="state.regexScripts[${idx}].promptOnly=this.checked" class="accent-[#619ac3]" />仅提示词</label>
+        </div>
+      </div>
+      <textarea rows="2" class="st-textarea font-mono text-[11px]" onchange="state.regexScripts[${idx}].replaceString=this.value;refreshSandbox()" placeholder="替换为...">${escapeHtml(r.replaceString)}</textarea>
+    </div>
+  `).join('');
+}
+
+function applyDisplayRegexes(text) {
+  let out = text || '';
+  for (const r of state.regexScripts) {
+    if (r.disabled || !r.markdownOnly) continue;
+    try {
+      const m = r.findRegex.match(/^\/([\s\S]*)\/([gimsuy]*)$/);
+      const re = m ? new RegExp(m[1], m[2]) : new RegExp(r.findRegex, 'gi');
+      out = out.replace(re, r.replaceString);
+    } catch (e) {}
+  }
+  return out;
+}
+
+function buildPreviewHtml(rawContent) {
+  const rendered = applyDisplayRegexes(rawContent).replace(/\n/g, '<br>');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    body{margin:0;padding:16px;background:#07090e;color:#e8e4e2;font-family:-apple-system,"Noto Serif SC",sans-serif;font-size:13px;line-height:1.75;}
+    .mes-bubble{background:rgba(232,228,226,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 16px;}
+    ${state.componentCss}
+  </style></head><body><div class="mes-bubble">${rendered}</div></body></html>`;
+}
+
+function refreshSandbox() {
+  const frame = document.getElementById('sandboxFrame');
+  const sample = state.card.first_mes || '<div class="status-bar-container"><div class="status-panel"><div class="time-display">02:33</div><div class="location-icon">预览模式</div></div></div><br><narration>请先载入或输入开场白以查看渲染效果。</narration>';
+  frame.srcdoc = buildPreviewHtml(sample);
+}
+
+function previewGreetingText(text, title) {
+  document.getElementById('previewModalTitle').textContent = title || '开场白预览';
+  document.getElementById('previewModalFrame').srcdoc = buildPreviewHtml(text || '（内容为空）');
+  const m = document.getElementById('previewModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closePreviewModal() {
+  const m = document.getElementById('previewModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function generateDefaultScripts(silent = false) {
+  state.tavernHelperScript = `// SillyTavern 酒馆助手 (TavernHelper / JS-Slash-Runner) 快捷脚本
+// 功能：在聊天界面右下角提供「$线上聊天」快捷触发按钮
+(function () {
+  if (document.getElementById('mufy-quick-wx-btn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'mufy-quick-wx-btn';
+  btn.textContent = '💬 线上聊天';
+  Object.assign(btn.style, {
+    position: 'fixed', right: '18px', bottom: '86px', zIndex: '999',
+    padding: '6px 12px', borderRadius: '99px', fontSize: '12px',
+    background: 'rgba(12, 21, 25, 0.82)', color: '#d0dfe6',
+    border: '1px solid rgba(97, 154, 195, 0.45)', cursor: 'pointer', backdropFilter: 'blur(8px)'
+  });
+  btn.onclick = () => {
+    const ta = document.querySelector('#send_textarea');
+    if (ta) {
+      ta.value = '$线上聊天 ' + ta.value;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      ta.focus();
+    }
+  };
+  document.body.appendChild(btn);
+})();`;
+  document.getElementById('tavernHelperCode').value = state.tavernHelperScript;
+  if (!silent) showToast('已生成默认酒馆助手脚本', 'success');
+}
+
+/**
+ * ============================================================
+ * Tab 5: Pure JS Binary PNG Packer & Inspector (CRC32 + tEXt)
+ * ============================================================
+ */
+function buildCardV2Payload() {
+  const charBookEntries = state.worldbook.map((w, idx) => ({
+    id: idx,
+    keys: w.keys || [],
+    secondary_keys: w.secondary_keys || [],
+    comment: w.comment || '',
+    content: w.content || '',
+    constant: !!w.constant,
+    selective: w.selective !== false,
+    insertion_order: w.insertion_order ?? 100,
+    enabled: w.enabled !== false,
+    position: w.position || 'after_char',
+    extensions: w.extensions || { position: 1, depth: 4, role: 0, selectiveLogic: 0 }
+  }));
+
+  return {
+    spec: 'chara_card_v2',
+    spec_version: '2.0',
+    data: {
+      name: state.card.name || '未命名角色',
+      description: state.card.description || '',
+      personality: state.card.personality || '',
+      scenario: state.card.scenario || '',
+      first_mes: state.card.first_mes || '',
+      mes_example: state.card.mes_example || '',
+      creator_notes: state.card.creator_notes || '',
+      system_prompt: state.card.system_prompt || '',
+      post_history_instructions: state.card.post_history_instructions || '',
+      alternate_greetings: state.altGreetings.map(g => g.content).filter(Boolean),
+      tags: state.card.tags || [],
+      creator: state.card.creator || 'Mufy → ST Forge',
+      character_version: state.card.character_version || '1.0',
+      character_book: {
+        name: `${state.card.name || 'Character'} 世界书`,
+        entries: charBookEntries
+      },
+      extensions: {
+        regex_scripts: state.regexScripts,
+        tavern_helper: state.tavernHelperScript ? { scripts: [{ name: '快捷线上聊天', content: state.tavernHelperScript, enabled: true }] } : {}
+      }
+    }
+  };
+}
+
+function updatePackSummary() {
+  if (!state.coverDataUrl) generateFallbackCover(true);
+  document.getElementById('packCoverPreview').src = state.coverDataUrl;
+  document.getElementById('sumName').textContent = state.card.name || '未命名';
+  document.getElementById('sumGreetings').textContent = 1 + state.altGreetings.filter(g => g.content).length;
+  document.getElementById('sumWb').textContent = state.worldbook.length;
+  document.getElementById('sumRegex').textContent = state.regexScripts.length;
+  document.getElementById('sumScript').textContent = state.tavernHelperScript.trim() ? 1 : 0;
+
+  const coreTk = estimateTokens([state.card.description, state.card.personality, state.card.scenario, state.card.first_mes].join('\n'));
+  const wbTk = state.worldbook.reduce((a, w) => a + estimateTokens(w.content), 0);
+  document.getElementById('sumTokens').textContent = coreTk + wbTk;
+}
+
+// IEEE CRC32 table
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function makeTextChunk(keyword, text) {
+  const keyBytes = new TextEncoder().encode(keyword);
+  const txtBytes = new TextEncoder().encode(text);
+  const data = new Uint8Array(keyBytes.length + 1 + txtBytes.length);
+  data.set(keyBytes, 0);
+  data[keyBytes.length] = 0; // null separator
+  data.set(txtBytes, keyBytes.length + 1);
+
+  const typeBytes = new TextEncoder().encode('tEXt');
+  const crcInput = new Uint8Array(4 + data.length);
+  crcInput.set(typeBytes, 0);
+  crcInput.set(data, 4);
+  const crc = crc32(crcInput);
+
+  const out = new Uint8Array(4 + 4 + data.length + 4);
+  const dv = new DataView(out.buffer);
+  dv.setUint32(0, data.length, false);
+  out.set(typeBytes, 4);
+  out.set(data, 8);
+  dv.setUint32(8 + data.length, crc, false);
+  return out;
+}
+
+function injectPngTextChunks(pngBytes, chunksToInsert) {
+  // Verify PNG signature
+  const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+  for (let i = 0; i < 8; i++) if (pngBytes[i] !== sig[i]) throw new Error('无效的 PNG 文件');
+
+  const outParts = [pngBytes.slice(0, 8)];
+  let pos = 8;
+  const dv = new DataView(pngBytes.buffer, pngBytes.byteOffset, pngBytes.byteLength);
+
+  while (pos < pngBytes.length) {
+    const len = dv.getUint32(pos, false);
+    const type = String.fromCharCode(pngBytes[pos+4], pngBytes[pos+5], pngBytes[pos+6], pngBytes[pos+7]);
+    const total = 12 + len;
+    const chunk = pngBytes.slice(pos, pos + total);
+
+    // Strip existing chara / ccv3 tEXt chunks
+    if (type === 'tEXt') {
+      const dataStr = new TextDecoder().decode(pngBytes.slice(pos + 8, pos + 8 + Math.min(len, 16)));
+      if (dataStr.startsWith('chara\0') || dataStr.startsWith('ccv3\0')) {
+        pos += total;
+        continue;
+      }
+    }
+
+    if (type === 'IEND') {
+      chunksToInsert.forEach(c => outParts.push(c));
+    }
+    outParts.push(chunk);
+    pos += total;
+  }
+
+  const totalLen = outParts.reduce((a, b) => a + b.length, 0);
+  const merged = new Uint8Array(totalLen);
+  let offset = 0;
+  outParts.forEach(p => { merged.set(p, offset); offset += p.length; });
+  return merged;
+}
+
+async function packAndDownloadPng() {
+  try {
+    if (!state.coverDataUrl) generateFallbackCover(true);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = state.coverDataUrl; });
+
+    const canvas = document.createElement('canvas');
+    const maxW = 800;
+    const scale = img.width > maxW ? maxW / img.width : 1;
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const rawPng = new Uint8Array(await blob.arrayBuffer());
+
+    const v2 = buildCardV2Payload();
+    const v2B64 = utf8ToBase64(JSON.stringify(v2));
+    const chunks = [makeTextChunk('chara', v2B64)];
+
+    if (document.getElementById('optWriteCcv3').checked) {
+      const v3 = { ...v2, spec: 'chara_card_v3', spec_version: '3.0' };
+      chunks.push(makeTextChunk('ccv3', utf8ToBase64(JSON.stringify(v3))));
+    }
+
+    const finalPng = injectPngTextChunks(rawPng, chunks);
+    const fname = `${(state.card.name || 'character').replace(/[\\/:*?"<>|]/g, '_')}_ST.png`;
+    triggerDownload(new Blob([finalPng], { type: 'image/png' }), fname);
+    showToast(`打包成功！已下载 ${fname} (${(finalPng.length / 1024).toFixed(1)} KB)`, 'success');
+  } catch (e) {
+    showToast(`打包失败: ${e.message}`, 'error');
+  }
+}
+
+async function inspectPngFile(file) {
+  if (!file) return;
+  const box = document.getElementById('inspectResult');
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const dv = new DataView(bytes.buffer);
+    let pos = 8;
+    const found = {};
+    while (pos < bytes.length) {
+      const len = dv.getUint32(pos, false);
+      const type = String.fromCharCode(bytes[pos+4], bytes[pos+5], bytes[pos+6], bytes[pos+7]);
+      if (type === 'tEXt') {
+        const chunkData = bytes.slice(pos + 8, pos + 8 + len);
+        const nullIdx = chunkData.indexOf(0);
+        if (nullIdx !== -1) {
+          const key = new TextDecoder().decode(chunkData.slice(0, nullIdx));
+          const val = new TextDecoder().decode(chunkData.slice(nullIdx + 1));
+          if (key === 'chara' || key === 'ccv3') {
+            found[key] = JSON.parse(base64ToUtf8(val));
+          }
+        }
+      }
+      pos += 12 + len;
+    }
+
+    const card = found.ccv3 || found.chara;
+    if (!card) {
+      box.innerHTML = `<div class="text-red-400">未检测到有效的 chara 或 ccv3 角色卡数据块。</div>`;
+      return;
+    }
+    const d = card.data || card;
+    const wbCount = d.character_book?.entries?.length || 0;
+    const rxCount = d.extensions?.regex_scripts?.length || 0;
+    const altCount = d.alternate_greetings?.length || 0;
+    box.innerHTML = `
+      <div class="text-emerald-400 font-medium">✔ 校验通过：检测到 ${Object.keys(found).join(' + ')} 数据块</div>
+      <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+        <div>角色名：<span class="text-white">${escapeHtml(d.name || '-')}</span></div>
+        <div>规范版本：<span class="text-steel">${escapeHtml(card.spec || 'v1')}</span></div>
+        <div>开场白：<span class="text-white">1 默认 + ${altCount} 备选</span></div>
+        <div>世界书：<span class="text-white">${wbCount} 条</span></div>
+        <div>内置正则：<span class="text-white">${rxCount} 条</span></div>
+        <div>文件大小：<span class="text-white">${(file.size / 1024).toFixed(1)} KB</span></div>
+      </div>
+      <details class="pt-2">
+        <summary class="cursor-pointer text-steel text-[11px]">展开查看原始 JSON 结构</summary>
+        <pre class="mt-2 p-2 bg-black/80 rounded text-[10px] overflow-x-auto text-silver/80">${escapeHtml(JSON.stringify(card, null, 2).slice(0, 4000))}</pre>
+      </details>
+    `;
+    showToast('PNG 角色卡解码校验成功！', 'success');
+  } catch (e) {
+    box.innerHTML = `<div class="text-red-400">解析失败: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+/**
+ * ============================================================
+ * Standalone Exports & Helpers
+ * ============================================================
+ */
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCardJson() {
+  const v2 = buildCardV2Payload();
+  triggerDownload(new Blob([JSON.stringify(v2, null, 2)], { type: 'application/json' }), `${state.card.name || 'character'}_card_v2.json`);
+}
+
+function exportWorldbookJson() {
+  const entriesObj = {};
+  state.worldbook.forEach((w, i) => {
+    entriesObj[i] = {
+      uid: i, key: w.keys, keysecondary: w.secondary_keys || [],
+      comment: w.comment, content: w.content, constant: !!w.constant,
+      selective: true, order: w.insertion_order, position: w.position === 'before_char' ? 0 : 1,
+      disable: !w.enabled
+    };
+  });
+  triggerDownload(new Blob([JSON.stringify({ entries: entriesObj }, null, 2)], { type: 'application/json' }), `${state.card.name || 'character'}_worldbook.json`);
+}
+
+function exportRegexJson() {
+  triggerDownload(new Blob([JSON.stringify(state.regexScripts, null, 2)], { type: 'application/json' }), `${state.card.name || 'character'}_regex.json`);
+}
+
+function exportGlobalCss() {
+  triggerDownload(new Blob([state.globalCss || ''], { type: 'text/css' }), `${state.card.name || 'character'}_st_theme.css`);
+}
+
+function exportTavernHelperJson() {
+  const data = { scripts: [{ name: `${state.card.name || '角色'}快捷脚本`, content: state.tavernHelperScript, enabled: true }] };
+  triggerDownload(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${state.card.name || 'character'}_tavern_helper.json`);
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/"/g, '&quot;');
+}
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+  loadApiConfig();
+  setupDropzones();
+  generateDefaultRegexes(true);
+  generateDefaultScripts(true);
+  renderAltGreetings();
+  renderWorldbook();
+  updateRawCounts();
+});
+</script>
+</body>
+</html>
