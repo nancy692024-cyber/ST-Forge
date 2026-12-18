@@ -220,7 +220,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-[15px] font-medium text-white truncate tracking-wide">Mufy → ST Forge <span class="text-[11px] font-mono text-[#619ac3]">v2.0</span></h1>
+            <h1 class="text-sm sm:text-[15px] font-medium text-white truncate tracking-wide">Mufy → ST Forge <span class="text-[11px] font-mono text-[#619ac3]">v2.0.1</span></h1>
             <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full border border-white/10 text-silver/70">无记忆区 · 无小手机 · 可跳转首页</span>
           </div>
           <p class="text-[11px] text-silver/45 truncate">纯前端单文件 · GitHub Pages 即传即用 · V2 PNG 二进制直包</p>
@@ -837,8 +837,8 @@
     coverDataUrl: '',
     card: {
       name: '',
-      creator: 'Mufy → ST Forge v2.0',
-      character_version: '2.0',
+      creator: 'Mufy → ST Forge v2.0.1',
+      character_version: '2.0.1',
       tags: [],
       description: '',
       personality: '',
@@ -846,7 +846,7 @@
       creator_notes: ''
     },
     worldbook: [],
-    greetings: [], // [{ id, title, tag, desc, content }]
+    greetings: [],
     home: {
       title: '弃犬效应',
       watermark: "You've been lying to me",
@@ -862,7 +862,7 @@
         past: '',
         family: ''
       },
-      friends: [] // [{ name, role, quote, desc, avatar }]
+      friends: []
     },
     design: {
       accent: '#619ac3',
@@ -919,7 +919,7 @@
     const box = document.getElementById('genProgressBox');
     box.classList.remove('hidden');
     document.getElementById('genProgressBar').style.width = `${pct}%`;
-    document.getElementById('genProgressPct').textContent = `${pct}%`;
+    document.getElementById('genStepPct').textContent = `${pct}%`;
     document.getElementById('genStepLabel').textContent = label;
   }
 
@@ -928,7 +928,6 @@
     let s = String(raw || '').trim();
     const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fence) s = fence[1].trim();
-    // Remove trailing commas before } or ]
     s = s.replace(/,\s*([}\]])/g, '$1');
     try { return JSON.parse(s); } catch (_) {
       const startObj = s.indexOf('{');
@@ -1105,8 +1104,8 @@
       setApiDiag('error', '错误：Base URL 不能为空，请先点击预设或填写地址。');
       return;
     }
-    if (location.protocol === 'https:' && /^http:\/\//i.test(base)) {
-      setApiDiag('error', 'Mixed Content 拦截：当前页面为 HTTPS，浏览器禁止请求 HTTP 本地接口（如 http://localhost:11434）。\n请改用 HTTPS 接口，或在本地以 http:// 方式打开此 HTML。');
+    if (location.protocol === 'https:' && /^http:\/\//i.test(base) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(base)) {
+      setApiDiag('error', 'Mixed Content 拦截：当前页面为 HTTPS，浏览器禁止请求非本机 HTTP 接口。\n请改用 HTTPS 接口，或在本地以 http:// 方式打开此 HTML。');
       return;
     }
 
@@ -1254,7 +1253,6 @@
     let memCount = 0;
     let phoneCount = 0;
 
-    // Strip memory / diary summary blocks
     const memPatterns = [
       /<details[^>]*class="[^"]*memory-section[^"]*"[^>]*>[\s\S]*?<\/details>/gi,
       /<summary[^>]*>.*?𝓓𝓲𝓪𝓻𝔂.*?<\/summary>[\s\S]*?<\/details>/gi,
@@ -1266,7 +1264,6 @@
       out = out.replace(re, () => { memCount++; return ''; });
     });
 
-    // Strip small phone / WeChat HTML & sticker libraries
     const phonePatterns = [
       /<线上聊天>[\s\S]*?<\/线上聊天>/gi,
       /<div[^>]*class="[^"]*(?:shell|phone-case)[^"]*"[^>]*>[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
@@ -1280,7 +1277,6 @@
       out = out.replace(re, () => { phoneCount++; return ''; });
     });
 
-    // Normalize user placeholder
     out = out.replace(/\{\{usen\b/gi, '{{user}}').replace(/\bmufyer\b/gi, '{{user}}');
     return { cleaned: out.trim(), memCount, phoneCount };
   }
@@ -1338,7 +1334,7 @@
     reader.readAsDataURL(file);
   }
 
-  /* -------------------- Built-in Clean Demo: 方颂意 (NO memory, NO phone UI) -------------------- */
+  /* -------------------- Built-in Clean Demo: 方颂意 -------------------- */
   function loadFangSongyiDemo() {
     document.getElementById('rawPersona').value = `#核心身份:
 名称: 方颂意
@@ -1435,7 +1431,6 @@
     state.card.personality = '嘴硬心软、边界清晰、独立自我、酸涩拉扯感。';
     state.card.scenario = '{{char}}与{{user}}的故事。';
 
-    // Build Classic 8-9 Module Worldbook
     state.worldbook = [
       makeWbEntry('核心人设与三层成因', [], true, 'before_char', 10, `<character_core>\n${pClean.cleaned}\n</character_core>`),
       makeWbEntry('角色扮演与防OOC规范', [], true, 'before_char', 20, `<roleplay_rules>\n- 认知屏障：只能基于亲眼看到、亲耳听到的信息反应，严禁读心。\n- 人格统一：情绪有诱因、有缓冲、有余波，禁止身份标签自我解释。\n- 禁用油腻词：一丝/抹、邪魅、霸道、低吼、冰冷/淬毒、小妖精、女人你在玩火。\n- 保持独立主体性与职业优先级。\n</roleplay_rules>`),
@@ -1448,7 +1443,6 @@
       makeWbEntry('NSFW设定（选开）', ['亲密', '吻', '床', 'nsfw', '色情'], false, 'after_char', 90, `<nsfw_profile>\n# 默认关闭，按需在酒馆中开启。\n仅根据原设定克制描写亲密张力与情绪反差。\n</nsfw_profile>`, false)
     ];
 
-    // Greetings
     state.greetings = [];
     if (document.getElementById('optKeepDefault').checked && oClean.cleaned) {
       state.greetings.push({
@@ -1489,7 +1483,6 @@
   async function startFullAIGeneration() {
     if (!state.api.baseUrl) { openApiModal(); return toast('请先配置 API', 'error'); }
     const persona = stripMemoryAndPhone(document.getElementById('rawPersona').value).cleaned;
-    const rules = stripMemoryAndPhone(document.getElementById('rawRules').value).cleaned;
     if (!persona) return toast('请先导入或填写人设原文', 'error');
 
     const btn = document.getElementById('btnRunAllAI');
@@ -1717,7 +1710,6 @@
 .stf-open-cta{font-size:10.5px;color:var(--stf-accent);margin-top:5px;text-align:right;}
 .stf-footer{text-align:center;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.42);margin-top:16px;}
 .stf-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(10,16,24,.92);border:1px solid var(--stf-accent);color:#fff;font-size:11px;padding:6px 12px;border-radius:99px;display:none;z-index:99;}
-/* Scene Bar & Char Status */
 .stf-scene-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,transparent,rgba(97,154,195,.1),transparent);font-size:11px;color:#d0dfe6;}
 .stf-scene-mid{font-weight:600;color:#fff;letter-spacing:1px;}
 .stf-status-fold{margin-top:14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03);overflow:hidden;}
@@ -1870,7 +1862,6 @@ window.stfJumpToGreeting=function(idx,title){
   function renderSandboxStatusDemo() {
     document.getElementById('sandboxPageBadge').textContent = '状态栏演示';
     const demo = `<scene_bar>2033.4.11 | 02:33 | 斑驳的往昔 | 京市 · 栖云湾书房 | 春天 · 微凉 19°C</scene_bar>\n\n正文演示段落……\n\n<char_status>\n[标题|表面冷脸实则破防]\n[着装|黑色连帽卫衣 · 灰色运动裤 · 挂颈耳机]\n[动作|盯着手机屏幕，指节泛白]\n[好感|-59.5|+0.5|久别重逢的试探让他动摇]\n[OS|(눈_눈) 好个屁，一年多了现在发这个什么意思？]\n[随身|半盒芥末薯片 · 旧手机]\n[备忘|明天还有训练赛，睡不着。]\n</char_status>`;
-    const old = state.greetings[0];
     state.greetings.unshift({ id: -1, title: '状态栏演示', desc: '', content: demo });
     renderSandboxPage(1);
     state.greetings.shift();
@@ -2040,9 +2031,9 @@ window.stfJumpToGreeting=function(idx,title){
         mes_example: '',
         alternate_greetings: state.greetings.map(g => g.content),
         tags: state.card.tags || [],
-        creator: state.card.creator || 'Mufy → ST Forge v2.0',
-        character_version: state.card.character_version || '2.0',
-        creator_notes: `由 Mufy → ST Forge v2.0 重构打包。\n不含记忆区与小手机代码，内置【开场主页】与状态栏正则。`,
+        creator: state.card.creator || 'Mufy → ST Forge v2.0.1',
+        character_version: state.card.character_version || '2.0.1',
+        creator_notes: `由 Mufy → ST Forge v2.0.1 重构打包。\n不含记忆区与小手机代码，内置【开场主页】与状态栏正则。`,
         character_book: {
           name: `${state.card.name || 'Character'} 世界书`,
           entries: state.worldbook.map((w, i) => ({
@@ -2083,7 +2074,7 @@ window.stfJumpToGreeting=function(idx,title){
     ctx.fillStyle = rg; ctx.fillRect(0, 0, 600, 840);
     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.strokeRect(26, 26, 548, 788);
     ctx.fillStyle = a; ctx.font = '14px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('MUFY → ST FORGE V2.0', 300, 110);
+    ctx.fillText('MUFY → ST FORGE V2.0.1', 300, 110);
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 54px "Noto Serif SC",serif';
     ctx.fillText(state.card.name || 'CHARACTER', 300, 410);
     ctx.fillStyle = 'rgba(208,223,230,0.6)'; ctx.font = '16px sans-serif';
@@ -2093,7 +2084,6 @@ window.stfJumpToGreeting=function(idx,title){
     if (!silent) toast('已生成默认封面', 'ok');
   }
 
-  // IEEE CRC32 + PNG tEXt Chunk
   const CRC_T = (() => {
     const t = new Uint32Array(256);
     for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
@@ -2153,7 +2143,7 @@ window.stfJumpToGreeting=function(idx,title){
       downloadBlob(new Blob([finalBytes], { type: 'image/png' }), fname);
       toast(`打包成功：${fname}`, 'ok');
     } catch (e) {
-      toast(`封装异常，已自动切换安全封面重试`, 'info');
+      toast('封装异常，已自动切换安全封面重试', 'info');
       generateDefaultCover(true);
     }
   }
@@ -2220,7 +2210,6 @@ window.stfJumpToGreeting=function(idx,title){
   function exportRegexJson() { downloadBlob(new Blob([JSON.stringify(state.regexScripts, null, 2)], { type: 'application/json' }), `${state.card.name||'card'}_regex.json`); }
   function exportHomeSnapshot() { downloadBlob(new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="background:#050507;">${buildScopedCss()}${buildHomeHtml()}${buildHomeScript()}</body></html>`], { type: 'text/html' }), `${state.card.name||'card'}_home.html`); }
 
-  // Public API
   window.STF = {
     state, switchTab, toggleMobilePreview, toggleTheme, setRandCount, updateRawStats, clearRawInputs,
     openApiModal, closeApiModal, applyApiPreset, toggleApiKeyVis, clearApiKey, saveApiConfig,
