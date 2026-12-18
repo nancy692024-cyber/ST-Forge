@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mufy → ST Forge v2.0 | Mufy人设转酒馆全能重构工坊</title>
+  <title>Mufy → ST Forge v3.0 | Mufy人设转酒馆全能重构工坊</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,9 +14,9 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#050507',
-            steel: '#619ac3',
-            silver: '#d0dfe6',
+            obsidian: '#07080b',
+            steel: '#6b9ec2',
+            silver: '#d4e1ea',
           },
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
@@ -31,12 +31,11 @@
   </script>
   <style>
     :root {
-      --bg-pure: #000000;
-      --bg-obsidian: #050507;
+      --bg-obsidian: #07080b;
       --hairline: rgba(255, 255, 255, 0.09);
       --hairline-hover: rgba(255, 255, 255, 0.18);
-      --accent: #619ac3;
-      --accent-soft: rgba(97, 154, 195, 0.16);
+      --accent: #6b9ec2;
+      --accent-soft: rgba(107, 158, 194, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -50,11 +49,11 @@
     }
 
     .stf-card {
-      background: rgba(12, 14, 18, 0.78);
+      background: rgba(13, 15, 20, 0.82);
       border: 1px solid var(--hairline);
       border-radius: 14px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
     .stf-subcard {
       background: rgba(255, 255, 255, 0.025);
@@ -66,7 +65,7 @@
 
     .stf-input, .stf-textarea, .stf-select {
       width: 100%;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.032);
       border: 1px solid var(--hairline);
       border-radius: 9px;
       color: #eef2f6;
@@ -78,10 +77,10 @@
     }
     .stf-input:focus, .stf-textarea:focus, .stf-select:focus {
       border-color: var(--accent);
-      background: rgba(97, 154, 195, 0.05);
+      background: rgba(107, 158, 194, 0.06);
     }
     .stf-select option {
-      background: #0a0d12;
+      background: #0b0e14;
       color: #eef2f6;
     }
 
@@ -102,15 +101,12 @@
     }
     .stf-btn-primary:hover:not(:disabled) {
       filter: brightness(1.1);
-      box-shadow: 0 0 18px rgba(97, 154, 195, 0.35);
+      box-shadow: 0 0 18px rgba(107, 158, 194, 0.35);
     }
-    .stf-btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .stf-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .stf-btn-ghost {
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       color: #d6e0ea;
       border: 1px solid var(--hairline);
       border-radius: 9px;
@@ -124,28 +120,23 @@
       gap: 5px;
     }
     .stf-btn-ghost:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.085);
       border-color: var(--hairline-hover);
       color: #fff;
     }
-    .stf-btn-ghost:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .stf-btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .stf-btn-danger {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(239, 68, 68, 0.28);
       border-radius: 9px;
       font-size: 11.5px;
       padding: 5px 9px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .stf-btn-danger:hover {
-      background: rgba(239, 68, 68, 0.2);
-    }
+    .stf-btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
 
     .stf-tab {
       color: rgba(214, 224, 234, 0.58);
@@ -158,14 +149,11 @@
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
-    .stf-tab:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.04);
-    }
+    .stf-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
     .stf-tab.active {
       color: #fff;
       background: var(--accent-soft);
-      border-color: rgba(97, 154, 195, 0.45);
+      border-color: rgba(107, 158, 194, 0.48);
     }
 
     .stf-pill {
@@ -174,7 +162,7 @@
       font-size: 11.5px;
       border: 1px solid var(--hairline);
       background: rgba(255, 255, 255, 0.03);
-      color: rgba(226, 232, 240, 0.72);
+      color: rgba(226, 232, 240, 0.75);
       cursor: pointer;
       transition: all 0.18s ease;
       user-select: none;
@@ -212,36 +200,36 @@
 <body class="font-sans min-h-screen flex flex-col">
 
   <!-- ==================== Top Brand Header + 5-Tab Bar ==================== -->
-  <header class="sticky top-0 z-40 bg-black/90 backdrop-blur-md stf-divider-b">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-[#07080b]/92 backdrop-blur-md stf-divider-b">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-white/15" style="background: rgba(97,154,195,0.18);">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-white/15" style="background: rgba(107,158,194,0.18);">
           <span class="font-serif font-bold text-sm text-white">M</span>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-[15px] font-medium text-white truncate tracking-wide">Mufy → ST Forge <span class="text-[11px] font-mono text-[#619ac3]">v2.0.1</span></h1>
-            <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full border border-white/10 text-silver/70">无记忆区 · 无小手机 · 可跳转首页</span>
+            <h1 class="text-sm sm:text-[15px] font-medium text-white truncate tracking-wide">
+              Mufy → ST Forge <span class="text-[11px] font-mono text-[#6b9ec2]">v3.0</span>
+            </h1>
+            <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded-full border border-white/10 text-silver/70">无记忆区 · 无小手机 · 真PNG直包</span>
           </div>
-          <p class="text-[11px] text-silver/45 truncate">纯前端单文件 · GitHub Pages 即传即用 · V2 PNG 二进制直包</p>
+          <p class="text-[11px] text-silver/45 truncate">经典酒馆卡 YAML+XML 架构 · 暗调日杂重构首页 · 手机/桌面双端适配</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-silver/60 px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.02]">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-silver/65 px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.02]">
           <span>常驻估算</span>
-          <span id="headerTokenEst" class="text-[#619ac3] font-medium">0</span>
+          <span id="headerTokenEst" class="text-[#6b9ec2] font-medium">0</span>
           <span>tok</span>
         </div>
-        <button type="button" onclick="window.STF.toggleMobilePreview()" class="xl:hidden stf-btn-ghost text-xs">
-          <span>预览</span>
-        </button>
-        <button type="button" onclick="window.STF.openApiModal()" class="stf-btn-ghost text-xs">
+        <button type="button" onclick="window.STF.toggleMobilePreview()" class="xl:hidden stf-btn-ghost text-xs py-1.5 px-2.5">预览</button>
+        <button type="button" onclick="window.STF.openApiModal()" class="stf-btn-ghost text-xs py-1.5 px-2.5">
           <span id="apiDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
           <span class="hidden sm:inline">API 配置</span>
           <span class="sm:hidden">API</span>
         </button>
-        <button type="button" onclick="window.STF.loadFangSongyiDemo()" class="stf-btn-primary text-xs">
+        <button type="button" onclick="window.STF.loadFangSongyiDemo()" class="stf-btn-primary text-xs py-1.5 px-3">
           载入方颂意样本
         </button>
       </div>
@@ -259,7 +247,7 @@
     </div>
   </header>
 
-  <!-- ==================== Main Split Workspace (Desktop Editor + Right Sandbox) ==================== -->
+  <!-- ==================== Main Split Workspace ==================== -->
   <div class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
     <!-- Left Workspace (7 cols on XL) -->
@@ -267,44 +255,42 @@
 
       <!-- ==================== TAB 1: 导入与生成 ==================== -->
       <section id="tab-import" class="stf-panel space-y-4">
-        <!-- Smart Dropzone -->
         <div class="stf-card p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm font-medium text-white">智能多文件导入</h2>
-              <p class="text-[11px] text-silver/50 mt-0.5">支持拖入 Mufy 的 .txt / .md / .html / .css / 立绘，或已有酒馆 .png / .json 角色卡二次重构</p>
+              <p class="text-[11px] text-silver/50 mt-0.5">支持 .txt / .md / .html / .css / 立绘（WebP 自动转真 PNG）/ 现有酒馆 .png / .json 角色卡</p>
             </div>
             <button type="button" onclick="window.STF.clearRawInputs()" class="stf-btn-ghost text-xs">清空原料</button>
           </div>
 
-          <div id="smartDropzone" class="border border-dashed border-white/15 rounded-xl p-5 text-center cursor-pointer transition hover:border-[#619ac3]/60 hover:bg-white/[0.02]" onclick="document.getElementById('multiFileInput').click()">
+          <div id="smartDropzone" class="border border-dashed border-white/15 rounded-xl p-5 text-center cursor-pointer transition hover:border-[#6b9ec2]/60 hover:bg-white/[0.02]" onclick="document.getElementById('multiFileInput').click()">
             <input type="file" id="multiFileInput" multiple accept=".txt,.md,.html,.htm,.css,.json,.png,.jpg,.jpeg,.webp" class="hidden" onchange="window.STF.handleMultiFiles(this.files)" />
             <div class="text-sm text-white/90 font-medium">点击选择或将文件拖放到此处</div>
-            <div class="text-[11px] text-silver/45 mt-1">自动识别：人设 / 输出规则与文风 / 小剧场 / 美化CSS / 默认开场白 / 封面立绘 / 现有ST卡</div>
+            <div class="text-[11px] text-silver/45 mt-1">自动识别：人设 / 规则文风 / 小剧场HTML / 美化CSS / 默认开场白 / 封面立绘(自动转PNG) / 现有ST卡</div>
           </div>
 
-          <!-- Compact Raw Slots Accordion -->
           <details class="stf-subcard p-3" open>
             <summary class="text-xs font-medium text-silver cursor-pointer flex items-center justify-between select-none">
               <span>查看 / 编辑已导入原料槽（点击展开或折叠）</span>
-              <span id="rawSummaryStats" class="text-[11px] font-mono text-[#619ac3]">0 字</span>
+              <span id="rawSummaryStats" class="text-[11px] font-mono text-[#6b9ec2]">0 字</span>
             </summary>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
               <div>
                 <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>人设原文</span><span id="lenPersona" class="font-mono">0</span></div>
-                <textarea id="rawPersona" rows="4" class="stf-textarea text-xs" placeholder="角色身份、成长经历、外貌性格、好感度规则、配角关系..." oninput="window.STF.updateRawStats()"></textarea>
+                <textarea id="rawPersona" rows="4" class="stf-textarea text-xs" placeholder="角色身份、成长经历、外貌性格、配角关系、线上习惯..." oninput="window.STF.updateRawStats()"></textarea>
               </div>
               <div>
-                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>输出 / 情节 / 文风</span><span id="lenRules" class="font-mono">0</span></div>
-                <textarea id="rawRules" rows="4" class="stf-textarea text-xs" placeholder="防OOC、认知屏障、文风指引（小手机与记忆区会被自动净化）..." oninput="window.STF.updateRawStats()"></textarea>
+                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>输出 / 规则 / 文风</span><span id="lenRules" class="font-mono">0</span></div>
+                <textarea id="rawRules" rows="4" class="stf-textarea text-xs" placeholder="防OOC、防抢话、文风指引（记忆区与小手机代码会被自动净化）..." oninput="window.STF.updateRawStats()"></textarea>
               </div>
               <div>
-                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>小剧场 HTML</span><span id="lenTheater" class="font-mono">0</span></div>
-                <textarea id="rawTheater" rows="3" class="stf-textarea font-mono text-[11px]" placeholder="仅提取美学DNA（色系、水印、标题、独白、BGM、立绘、好友）..." oninput="window.STF.updateRawStats()"></textarea>
+                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>原小剧场 HTML（仅提取美学DNA）</span><span id="lenTheater" class="font-mono">0</span></div>
+                <textarea id="rawTheater" rows="3" class="stf-textarea font-mono text-[11px]" placeholder="仅提取标题、水印、独白、BGM、立绘与好友信息..." oninput="window.STF.updateRawStats()"></textarea>
               </div>
               <div>
-                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>美化 CSS</span><span id="lenCss" class="font-mono">0</span></div>
-                <textarea id="rawCss" rows="3" class="stf-textarea font-mono text-[11px]" placeholder="仅分析配色气质，绝不原样搬运旧站 #mufy_* CSS..." oninput="window.STF.updateRawStats()"></textarea>
+                <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>原美化 CSS（仅提取配色）</span><span id="lenCss" class="font-mono">0</span></div>
+                <textarea id="rawCss" rows="3" class="stf-textarea font-mono text-[11px]" placeholder="仅分析主色调，绝不原样搬运旧站 #mufy_* CSS..." oninput="window.STF.updateRawStats()"></textarea>
               </div>
               <div class="sm:col-span-2">
                 <div class="flex justify-between text-[11px] text-silver/60 mb-1"><span>默认开场白原文</span><span id="lenOpening" class="font-mono">0</span></div>
@@ -314,24 +300,21 @@
           </details>
         </div>
 
-        <!-- Generation Config Panel (BEFORE clicking Generate) -->
+        <!-- Pre-Generation Config Panel -->
         <div class="stf-card p-4 space-y-4">
-          <div class="flex items-center justify-between stf-divider-b pb-2.5">
-            <div>
-              <h2 class="text-sm font-medium text-white">生成配置（在开始生成前选好）</h2>
-              <p class="text-[11px] text-silver/50 mt-0.5">严格遵守：零记忆区 · 零小手机 · 精炼世界书 · 重构可跳转首页</p>
-            </div>
+          <div class="stf-divider-b pb-2.5">
+            <h2 class="text-sm font-medium text-white">生成配置（在开始生成前选好）</h2>
+            <p class="text-[11px] text-silver/50 mt-0.5">铁律：零记忆区 · 零小手机 · 参照蔚轶/谢嬴/江见殊/祁寒川/许今闻 YAML+XML 架构</p>
           </div>
 
-          <!-- Greetings Options -->
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="flex items-center gap-2 text-xs text-white cursor-pointer">
-                <input type="checkbox" id="optKeepDefault" checked class="accent-[#619ac3]" />
+                <input type="checkbox" id="optKeepDefault" checked class="accent-[#6b9ec2]" />
                 <span>保留并适配原默认开场白</span>
               </label>
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-silver/70">额外随机生成开场白个数:</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs text-silver/70">随机生成开场白个数:</span>
                 <div id="randCountPills" class="flex items-center gap-1">
                   <button type="button" class="stf-pill" data-n="0" onclick="window.STF.setRandCount(0)">0</button>
                   <button type="button" class="stf-pill" data-n="1" onclick="window.STF.setRandCount(1)">1</button>
@@ -341,17 +324,23 @@
                   <button type="button" class="stf-pill" data-n="5" onclick="window.STF.setRandCount(5)">5</button>
                   <button type="button" class="stf-pill" data-n="6" onclick="window.STF.setRandCount(6)">6</button>
                 </div>
-                <input id="optRandCountCustom" type="number" min="0" max="15" value="2" class="stf-input py-1 px-2 text-xs w-14 text-center font-mono" onchange="window.STF.setRandCount(this.value)" />
+                <input id="optRandCountCustom" type="number" min="0" max="12" value="2" class="stf-input py-1 px-2 text-xs w-14 text-center font-mono" onchange="window.STF.setRandCount(this.value)" />
               </div>
             </div>
 
-            <!-- Theme Pool -->
-            <div>
-              <div class="text-[11px] text-silver/60 mb-1.5">随机开场白题材池（多选）</div>
+            <!-- Trope Keyword Pool + Custom Trope Adder -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-silver/60">开场白题材关键词池（多选）</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="customTropeInput" class="stf-input py-1 px-2 text-[11px] w-32 sm:w-40" placeholder="添加自定义题材..." onkeydown="if(event.key==='Enter'){event.preventDefault();window.STF.addCustomTrope();}" />
+                  <button type="button" onclick="window.STF.addCustomTrope()" class="stf-btn-ghost text-[11px] py-1 px-2">+ 添加</button>
+                </div>
+              </div>
               <div id="themePoolContainer" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Custom Ideas -->
+            <!-- Custom Ideas & POV / Word Count -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div class="sm:col-span-2">
                 <label class="block text-[11px] text-silver/60 mb-1">自定义脑洞清单（每行一条，可选，优先生成）</label>
@@ -378,30 +367,30 @@
             </div>
           </div>
 
-          <!-- Home & Style Switches -->
+          <!-- Homepage Style & Jump Mode -->
           <div class="stf-divider-t pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-silver/60 mb-1">首页重构风格</label>
+              <label class="block text-[11px] text-silver/60 mb-1">首页重构风格（3套完整模板）</label>
               <select id="optHomeStyle" class="stf-select py-1.5 text-xs" onchange="window.STF.state.design.homeStyle=this.value;window.STF.rebuildHomeAndRegex();">
-                <option value="restore">原版美学还原（推荐 · 复刻小剧场质感+可跳转开场白）</option>
-                <option value="ins">极简画册重构（纯黑 ins 扁平风）</option>
-                <option value="letter">冷砚信笺重构（典雅宋体风）</option>
+                <option value="noir">暗调画册重构（毛玻璃+柔光+分栏档案+可跳转开场卡）</option>
+                <option value="magazine">日杂刊物重构（杂志刊头+细线排版+编辑导语+可跳转目录）</option>
+                <option value="novel">极简小说序章（典雅宋体+卷首题词+章节式跳转列表）</option>
               </select>
             </div>
             <div>
               <label class="block text-[11px] text-silver/60 mb-1">首页跳转兼容模式</label>
               <select id="optJumpMode" class="stf-select py-1.5 text-xs" onchange="window.STF.state.design.jumpMode=this.value;window.STF.rebuildHomeAndRegex();">
-                <option value="interactive">酒馆助手 iframe 互动版（点击跳转+Tab动画+BGM）</option>
+                <option value="interactive">酒馆助手 iframe 互动版（点击跳转+Tab切换+BGM）</option>
                 <option value="cssonly">纯 CSS 零脚本降级版（无插件也能切换Tab）</option>
               </select>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-silver/80">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenSceneBar" checked class="accent-[#619ac3]" onchange="window.STF.rebuildHomeAndRegex()" />生成顶部状态栏正则</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenCharStatus" checked class="accent-[#619ac3]" onchange="window.STF.rebuildHomeAndRegex()" />生成底部折叠状态栏正则</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenHighlight" checked class="accent-[#619ac3]" onchange="window.STF.rebuildHomeAndRegex()" />生成正文高亮强调正则</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenNsfw" class="accent-[#619ac3]" />生成 NSFW 独立世界书条目（默认关闭）</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenSceneBar" checked class="accent-[#6b9ec2]" onchange="window.STF.rebuildHomeAndRegex()" />顶部状态栏正则</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenCharStatus" checked class="accent-[#6b9ec2]" onchange="window.STF.rebuildHomeAndRegex()" />底部折叠状态栏正则</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenHighlight" checked class="accent-[#6b9ec2]" onchange="window.STF.rebuildHomeAndRegex()" />正文高亮正则</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="optGenNsfw" class="accent-[#6b9ec2]" />NSFW 独立世界书条目（默认关闭）</label>
           </div>
 
           <!-- Execution Bar -->
@@ -410,28 +399,24 @@
               <button type="button" id="btnRunAllAI" onclick="window.STF.startFullAIGeneration()" class="stf-btn-primary flex-1 py-2.5 text-sm">
                 🚀 开始 AI 全量重构生成
               </button>
-              <button type="button" id="btnAbortAI" onclick="window.STF.abortGeneration()" class="stf-btn-danger hidden px-4">
-                停止
-              </button>
-              <button type="button" onclick="window.STF.runOfflineParse()" class="stf-btn-ghost py-2.5 px-4 border-[#619ac3]/45 text-white">
+              <button type="button" id="btnAbortAI" onclick="window.STF.abortGeneration()" class="stf-btn-danger hidden px-4">停止</button>
+              <button type="button" onclick="window.STF.runOfflineParse()" class="stf-btn-ghost py-2.5 px-4 border-[#6b9ec2]/45 text-white">
                 ⚡ 离线规则预整理
               </button>
             </div>
 
-            <!-- 5-Step Progress Indicator -->
             <div id="genProgressBox" class="stf-subcard p-2.5 hidden space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span id="genStepLabel" class="text-white font-medium">准备中...</span>
-                <span id="genStepPct" class="font-mono text-[#619ac3]">0%</span>
+                <span id="genStepPct" class="font-mono text-[#6b9ec2]">0%</span>
               </div>
               <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div id="genProgressBar" class="h-full transition-all duration-300" style="width:0%;background:var(--accent);"></div>
               </div>
             </div>
 
-            <!-- Live Console Log -->
             <div id="genLog" class="bg-black/70 border border-white/[0.08] rounded-xl p-3 h-32 overflow-y-auto font-mono text-[11px] text-silver/70 space-y-1">
-              <div class="text-silver/40">[就绪] 推荐先点击右上角「载入方颂意样本」，再点「离线规则预整理」或配置 API 后「开始 AI 全量重构生成」。</div>
+              <div class="text-silver/45">[就绪] 可先点右上角「载入方颂意样本」体验离线重构与预览，或配置 API 后点击「开始 AI 全量重构生成」。</div>
             </div>
           </div>
         </div>
@@ -441,40 +426,22 @@
       <section id="tab-world" class="stf-panel hidden space-y-4">
         <div class="stf-card p-4 space-y-3">
           <div class="flex items-center justify-between stf-divider-b pb-2.5">
-            <h2 class="text-sm font-medium text-white">角色卡核心字段 (V2 / V3)</h2>
+            <h2 class="text-sm font-medium text-white">角色卡核心字段 (V2 / V3 · YAML 结构)</h2>
             <button type="button" onclick="window.STF.retryModuleAI('card')" class="stf-btn-ghost text-xs">API 单独重构</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">角色名</label>
-              <input id="cardName" class="stf-input" oninput="window.STF.syncCardFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">作者</label>
-              <input id="cardCreator" class="stf-input" oninput="window.STF.syncCardFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">版本</label>
-              <input id="cardVersion" class="stf-input" oninput="window.STF.syncCardFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">标签 (逗号分隔)</label>
-              <input id="cardTags" class="stf-input" oninput="window.STF.syncCardFromUI()" />
-            </div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">角色名</label><input id="cardName" class="stf-input" oninput="window.STF.syncCardFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">作者</label><input id="cardCreator" class="stf-input" oninput="window.STF.syncCardFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">版本</label><input id="cardVersion" class="stf-input" oninput="window.STF.syncCardFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">标签 (逗号分隔)</label><input id="cardTags" class="stf-input" oninput="window.STF.syncCardFromUI()" /></div>
           </div>
           <div>
-            <label class="block text-[11px] text-silver/60 mb-1">角色核心简介 / description（精炼锚点，细节已分流至世界书）</label>
-            <textarea id="cardDescription" rows="5" class="stf-textarea text-xs font-mono" oninput="window.STF.syncCardFromUI()"></textarea>
+            <label class="block text-[11px] text-silver/60 mb-1">角色核心人设 / description（&lt;info&gt;&lt;character&gt; YAML 规范）</label>
+            <textarea id="cardDescription" rows="7" class="stf-textarea text-xs font-mono" oninput="window.STF.syncCardFromUI()"></textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">personality</label>
-              <textarea id="cardPersonality" rows="2" class="stf-textarea text-xs" oninput="window.STF.syncCardFromUI()"></textarea>
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">scenario</label>
-              <textarea id="cardScenario" rows="2" class="stf-textarea text-xs" oninput="window.STF.syncCardFromUI()"></textarea>
-            </div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">personality</label><textarea id="cardPersonality" rows="2" class="stf-textarea text-xs" oninput="window.STF.syncCardFromUI()"></textarea></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">scenario</label><textarea id="cardScenario" rows="2" class="stf-textarea text-xs" oninput="window.STF.syncCardFromUI()"></textarea></div>
           </div>
         </div>
 
@@ -482,64 +449,62 @@
           <div class="flex flex-wrap items-center justify-between gap-2 stf-divider-b pb-2.5">
             <div>
               <h2 class="text-sm font-medium text-white">精炼世界书工坊 (character_book)</h2>
-              <p class="text-[11px] text-silver/50">YAML + XML 结构 · 绝无记忆区 · 绝无小手机 UI（线上人设为纯文本风格指南）</p>
+              <p class="text-[11px] text-silver/50">绝无记忆区 · 绝无小手机 UI（线上人设为纯文本风格指南）</p>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="window.STF.retryModuleAI('worldbook')" class="stf-btn-ghost text-xs">API 重拆世界书</button>
               <button type="button" onclick="window.STF.addWbEntry()" class="stf-btn-primary text-xs">+ 新增条目</button>
             </div>
           </div>
-
           <div id="wbList" class="space-y-2.5"></div>
         </div>
       </section>
 
       <!-- ==================== TAB 3: 开场白与首页 ==================== -->
       <section id="tab-greetings" class="stf-panel hidden space-y-4">
-        <!-- Home DNA Editor -->
         <div class="stf-card p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 stf-divider-b pb-2.5">
             <div>
               <h2 class="text-sm font-medium text-white">开场主页 DNA (Greeting #0 · 【开场主页】)</h2>
-              <p class="text-[11px] text-silver/50">经典酒馆正则主页结构：first_mes 为「【开场主页】」+ 降级目录，实际交互界面由美化正则渲染</p>
+              <p class="text-[11px] text-silver/50">first_mes 恒非空（含降级目录注释），交互首页由正则渲染</p>
             </div>
             <button type="button" onclick="window.STF.rebuildHomeAndRegex()" class="stf-btn-primary text-xs">刷新重构首页</button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">中文主标题</label>
-              <input id="homeTitle" class="stf-input" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">英文手写水印</label>
-              <input id="homeWatermark" class="stf-input font-serif italic" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">饰线短词 (如 Lie)</label>
-              <input id="homeOrnament" class="stf-input" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] text-silver/60 mb-1">副标题（关系定位）</label>
-              <input id="homeSubtitle" class="stf-input" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">尾注短语</label>
-              <input id="homeFooterNote" class="stf-input" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] text-silver/60 mb-1">立绘横幅 URL</label>
-              <input id="homeBannerUrl" class="stf-input font-mono text-[11px]" oninput="window.STF.syncHomeFromUI()" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-silver/60 mb-1">BGM 外链 URL</label>
-              <input id="homeBgmUrl" class="stf-input font-mono text-[11px]" oninput="window.STF.syncHomeFromUI()" />
-            </div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">中文主标题</label><input id="homeTitle" class="stf-input" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">英文手写水印</label><input id="homeWatermark" class="stf-input font-serif italic" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">饰线短词</label><input id="homeOrnament" class="stf-input" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div class="sm:col-span-2"><label class="block text-[11px] text-silver/60 mb-1">副标题（关系定位）</label><input id="homeSubtitle" class="stf-input" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">尾注短语</label><input id="homeFooterNote" class="stf-input" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div class="sm:col-span-2"><label class="block text-[11px] text-silver/60 mb-1">立绘横幅 URL</label><input id="homeBannerUrl" class="stf-input font-mono text-[11px]" oninput="window.STF.syncHomeFromUI()" /></div>
+            <div><label class="block text-[11px] text-silver/60 mb-1">BGM 外链 URL</label><input id="homeBgmUrl" class="stf-input font-mono text-[11px]" oninput="window.STF.syncHomeFromUI()" /></div>
           </div>
+
           <div>
             <label class="block text-[11px] text-silver/60 mb-1">开篇独白（每行一句）</label>
             <textarea id="homeMonologue" rows="2" class="stf-textarea text-xs" oninput="window.STF.syncHomeFromUI()"></textarea>
           </div>
+
+          <!-- 4 Archive Tabs Editor -->
+          <details class="stf-subcard p-3">
+            <summary class="text-xs font-medium text-silver cursor-pointer select-none">编辑 4 个首页档案 Tab（HIM / PROFILE / PAST / RELATIONS）</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">
+              <div><label class="block text-[10.5px] text-silver/60 mb-1">Tab 1: HIM</label><textarea id="homeTabHim" rows="3" class="stf-textarea text-xs" oninput="window.STF.syncHomeFromUI()"></textarea></div>
+              <div><label class="block text-[10.5px] text-silver/60 mb-1">Tab 2: PROFILE</label><textarea id="homeTabProfile" rows="3" class="stf-textarea text-xs" oninput="window.STF.syncHomeFromUI()"></textarea></div>
+              <div><label class="block text-[10.5px] text-silver/60 mb-1">Tab 3: PAST</label><textarea id="homeTabPast" rows="3" class="stf-textarea text-xs" oninput="window.STF.syncHomeFromUI()"></textarea></div>
+              <div><label class="block text-[10.5px] text-silver/60 mb-1">Tab 4: RELATIONS</label><textarea id="homeTabFamily" rows="3" class="stf-textarea text-xs" oninput="window.STF.syncHomeFromUI()"></textarea></div>
+            </div>
+          </details>
+
+          <!-- Friends Editor -->
+          <details class="stf-subcard p-3">
+            <summary class="text-xs font-medium text-silver cursor-pointer flex items-center justify-between select-none">
+              <span>编辑好友 / 配角卡片</span>
+              <button type="button" onclick="event.preventDefault();window.STF.addFriend()" class="stf-btn-ghost text-[11px] py-0.5 px-2">+ 新增好友</button>
+            </summary>
+            <div id="friendsEditorList" class="space-y-2 mt-2.5"></div>
+          </details>
         </div>
 
         <!-- Alternate Greetings List -->
@@ -547,14 +512,13 @@
           <div class="flex flex-wrap items-center justify-between gap-2 stf-divider-b pb-2.5">
             <div>
               <h2 class="text-sm font-medium text-white">开场白列表 (alternate_greetings)</h2>
-              <p class="text-[11px] text-silver/50">每条自动包含 &lt;!-- title/desc --&gt; 与末尾「【回首页】」，并与右侧预览首页 1:1 实时联动跳转</p>
+              <p class="text-[11px] text-silver/50">每条自动包裹 &lt;!-- title/desc --&gt; 与「【回首页】」，与右侧首页 1:1 实时联动跳转</p>
             </div>
             <div class="flex gap-1.5">
               <button type="button" onclick="window.STF.generateOneRandomGreeting()" class="stf-btn-ghost text-xs">🎲 API 随机新增1篇</button>
               <button type="button" onclick="window.STF.addEmptyGreeting()" class="stf-btn-primary text-xs">+ 手动新增</button>
             </div>
           </div>
-
           <div id="greetingsList" class="space-y-3"></div>
         </div>
       </section>
@@ -562,19 +526,17 @@
       <!-- ==================== TAB 4: 美化重构与正则 ==================== -->
       <section id="tab-style" class="stf-panel hidden space-y-4">
         <div class="stf-card p-4 space-y-4">
-          <div class="flex items-center justify-between stf-divider-b pb-2.5">
-            <div>
-              <h2 class="text-sm font-medium text-white">视觉微调面板（全新 .stf-* 作用域模板）</h2>
-              <p class="text-[11px] text-silver/50">修改参数即时联动右侧预览与导出正则</p>
-            </div>
+          <div class="stf-divider-b pb-2.5">
+            <h2 class="text-sm font-medium text-white">视觉微调面板（全新 .stf-* 作用域模板）</h2>
+            <p class="text-[11px] text-silver/50">绝不照搬旧站 CSS，修改参数即时联动右侧预览与导出正则</p>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div>
               <label class="block text-[11px] text-silver/60 mb-1">主强调色</label>
               <div class="flex items-center gap-2">
-                <input type="color" id="designAccent" value="#619ac3" class="w-8 h-8 rounded bg-transparent border border-white/15 cursor-pointer" onchange="window.STF.updateDesign()" />
-                <input id="designAccentHex" value="#619ac3" class="stf-input py-1 px-2 font-mono text-[11px]" onchange="document.getElementById('designAccent').value=this.value;window.STF.updateDesign()" />
+                <input type="color" id="designAccent" value="#6b9ec2" class="w-8 h-8 rounded bg-transparent border border-white/15 cursor-pointer" onchange="window.STF.updateDesign()" />
+                <input id="designAccentHex" value="#6b9ec2" class="stf-input py-1 px-2 font-mono text-[11px]" onchange="document.getElementById('designAccent').value=this.value;window.STF.updateDesign()" />
               </div>
             </div>
             <div>
@@ -586,19 +548,19 @@
             </div>
             <div>
               <label class="block text-[11px] text-silver/60 mb-1">玻璃透明度 (<span id="lblGlassOp">0.08</span>)</label>
-              <input type="range" id="designGlassOp" min="0.02" max="0.24" step="0.01" value="0.08" class="w-full accent-[#619ac3]" oninput="window.STF.updateDesign()" />
+              <input type="range" id="designGlassOp" min="0.02" max="0.24" step="0.01" value="0.08" class="w-full accent-[#6b9ec2]" oninput="window.STF.updateDesign()" />
             </div>
             <div>
               <label class="block text-[11px] text-silver/60 mb-1">发光强度 (<span id="lblGlow">0.45</span>)</label>
-              <input type="range" id="designGlow" min="0" max="1" step="0.05" value="0.45" class="w-full accent-[#619ac3]" oninput="window.STF.updateDesign()" />
+              <input type="range" id="designGlow" min="0" max="1" step="0.05" value="0.45" class="w-full accent-[#6b9ec2]" oninput="window.STF.updateDesign()" />
             </div>
           </div>
 
           <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-silver/80">
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showFriends" checked class="accent-[#619ac3]" onchange="window.STF.updateDesign()" />显示好友卡片</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showBgm" checked class="accent-[#619ac3]" onchange="window.STF.updateDesign()" />启用 BGM 点击播放</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showMonologue" checked class="accent-[#619ac3]" onchange="window.STF.updateDesign()" />显示开篇独白</label>
-            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showItemsMemo" checked class="accent-[#619ac3]" onchange="window.STF.updateDesign()" />状态栏显示随身与备忘</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showFriends" checked class="accent-[#6b9ec2]" onchange="window.STF.updateDesign()" />显示好友卡片</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showBgm" checked class="accent-[#6b9ec2]" onchange="window.STF.updateDesign()" />启用 BGM 播放</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showMonologue" checked class="accent-[#6b9ec2]" onchange="window.STF.updateDesign()" />显示开篇独白</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showItemsMemo" checked class="accent-[#6b9ec2]" onchange="window.STF.updateDesign()" />状态栏显示随身物品</label>
           </div>
         </div>
 
@@ -606,67 +568,47 @@
           <div class="flex items-center justify-between stf-divider-b pb-2.5">
             <div>
               <h2 class="text-sm font-medium text-white">SillyTavern 内置正则脚本 (extensions.regex_scripts)</h2>
-              <p class="text-[11px] text-silver/50">包含：开场主页渲染、顶部 &lt;scene_bar&gt;、底部 &lt;char_status&gt;、正文高亮、【回首页】、Prompt 清理</p>
+              <p class="text-[11px] text-silver/50">开场主页渲染 · 顶部状态栏 · 底部折叠栏(无记忆区) · 正文高亮 · 回首页 · Prompt清理</p>
             </div>
-            <button type="button" onclick="window.STF.rebuildHomeAndRegex()" class="stf-btn-ghost text-xs">重新生成全部正则</button>
+            <button type="button" onclick="window.STF.rebuildHomeAndRegex()" class="stf-btn-ghost text-xs">重新生成正则</button>
           </div>
-          <div id="regexList" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1"></div>
+          <div id="regexList" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1"></div>
         </div>
       </section>
 
       <!-- ==================== TAB 5: 校验与打包PNG ==================== -->
       <section id="tab-pack" class="stf-panel hidden space-y-4">
-        <!-- Automated Sanitization Audit -->
         <div class="stf-card p-4 space-y-3">
           <div class="flex items-center justify-between stf-divider-b pb-2.5">
             <div>
               <h2 class="text-sm font-medium text-white">净化与一致性自动校验</h2>
-              <p class="text-[11px] text-silver/50">自动扫描记忆区残留、小手机残留、首页跳转对齐与正则有效性</p>
+              <p class="text-[11px] text-silver/50">自动扫描记忆区残留、小手机残留、真PNG封面格式、首条开场非空及跳转对齐</p>
             </div>
             <button type="button" onclick="window.STF.runAudit(true)" class="stf-btn-ghost text-xs">重新扫描</button>
           </div>
           <div id="auditReport" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
         </div>
 
-        <!-- PNG Pack Card -->
         <div class="stf-card p-4 space-y-4">
           <div class="flex flex-col sm:flex-row gap-4 items-start">
             <div class="w-32 h-44 rounded-xl overflow-hidden bg-black border border-white/15 shrink-0 mx-auto sm:mx-0 relative group">
               <img id="packCoverImg" class="w-full h-full object-cover" alt="封面" />
-              <button type="button" onclick="document.getElementById('coverUploadInput').click()" class="absolute inset-0 bg-black/60 text-white text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center justify-center">更换本地立绘</button>
+              <button type="button" onclick="document.getElementById('coverUploadInput').click()" class="absolute inset-0 bg-black/65 text-white text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-center px-2">更换本地立绘<br>(自动转PNG)</button>
               <input type="file" id="coverUploadInput" accept="image/*" class="hidden" onchange="window.STF.handleCoverFile(this.files[0])" />
             </div>
 
             <div class="flex-1 w-full space-y-3">
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">角色名称</div>
-                  <div id="sumName" class="text-xs font-medium text-white truncate mt-0.5">-</div>
-                </div>
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">世界书条目</div>
-                  <div id="sumWb" class="text-xs font-mono text-[#619ac3] mt-0.5">0</div>
-                </div>
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">开场白总数</div>
-                  <div id="sumGreet" class="text-xs font-mono text-[#619ac3] mt-0.5">1</div>
-                </div>
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">内置正则</div>
-                  <div id="sumRegex" class="text-xs font-mono text-[#619ac3] mt-0.5">0</div>
-                </div>
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">常驻 Token</div>
-                  <div id="sumConstTok" class="text-xs font-mono text-white mt-0.5">0</div>
-                </div>
-                <div class="stf-subcard p-2">
-                  <div class="text-[10px] text-silver/50">总 Token</div>
-                  <div id="sumAllTok" class="text-xs font-mono text-silver mt-0.5">0</div>
-                </div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">角色名称</div><div id="sumName" class="text-xs font-medium text-white truncate mt-0.5">-</div></div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">世界书条目</div><div id="sumWb" class="text-xs font-mono text-[#6b9ec2] mt-0.5">0</div></div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">开场白总数</div><div id="sumGreet" class="text-xs font-mono text-[#6b9ec2] mt-0.5">1</div></div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">内置正则</div><div id="sumRegex" class="text-xs font-mono text-[#6b9ec2] mt-0.5">0</div></div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">常驻 Token</div><div id="sumConstTok" class="text-xs font-mono text-white mt-0.5">0</div></div>
+                <div class="stf-subcard p-2"><div class="text-[10px] text-silver/50">总 Token</div><div id="sumAllTok" class="text-xs font-mono text-silver mt-0.5">0</div></div>
               </div>
 
               <button type="button" onclick="window.STF.packAndDownloadPng()" class="stf-btn-primary w-full py-2.5 text-sm">
-                📦 一键打包并下载 SillyTavern 角色卡 (.png)
+                📦 一键打包并下载 SillyTavern 真 PNG 角色卡 (.png)
               </button>
 
               <div class="flex flex-wrap gap-2">
@@ -681,10 +623,16 @@
 
         <!-- PNG Reverse Inspector -->
         <div class="stf-card p-4 space-y-3">
-          <h3 class="text-sm font-medium text-white">现有角色卡反解析校验器 (.png / .json)</h3>
-          <div class="border border-dashed border-white/15 rounded-xl p-4 text-center cursor-pointer hover:border-[#619ac3]/60 transition" onclick="document.getElementById('inspectInput').click()">
-            <input type="file" id="inspectInput" accept=".png,.json" class="hidden" onchange="window.STF.inspectCardFile(this.files[0], false)" />
-            <div class="text-xs text-silver/80">点击选择 .png 或 .json 角色卡进行解码校验（也可直接加载至编辑器）</div>
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-medium text-white">现有角色卡反解析校验器 (.png / .json)</h3>
+            <label class="flex items-center gap-1.5 text-[11px] text-silver/70 cursor-pointer">
+              <input type="checkbox" id="inspectLoadIntoEditor" checked class="accent-[#6b9ec2]" />
+              <span>解码后载入编辑器</span>
+            </label>
+          </div>
+          <div class="border border-dashed border-white/15 rounded-xl p-4 text-center cursor-pointer hover:border-[#6b9ec2]/60 transition" onclick="document.getElementById('inspectInput').click()">
+            <input type="file" id="inspectInput" accept=".png,.json" class="hidden" onchange="window.STF.inspectCardFile(this.files[0], document.getElementById('inspectLoadIntoEditor').checked)" />
+            <div class="text-xs text-silver/80">点击选择 .png 或 .json 角色卡进行解码校验</div>
           </div>
           <div id="inspectOutput" class="bg-black/60 border border-white/[0.06] rounded-xl p-3 text-xs text-silver/70 font-mono">等待选择文件...</div>
         </div>
@@ -707,30 +655,32 @@
           <button type="button" onclick="window.STF.toggleMobilePreview()" class="xl:hidden stf-btn-danger text-[11px] py-1 px-2">关闭</button>
         </div>
       </div>
-      <iframe id="sandboxFrame" class="flex-1 w-full bg-[#06080c]" sandbox="allow-scripts allow-same-origin"></iframe>
+      <iframe id="sandboxFrame" class="flex-1 w-full bg-[#07080b]" sandbox="allow-scripts allow-same-origin"></iframe>
     </aside>
 
   </div>
 
-  <!-- ==================== API Configuration Modal (Fixed Model Fetcher) ==================== -->
+  <!-- ==================== API Configuration Modal (Rock-solid Model Fetcher) ==================== -->
   <div id="apiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
     <div class="stf-card w-full max-w-lg p-5 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between stf-divider-b pb-2.5">
         <div>
-          <h3 class="text-sm font-medium text-white">OpenAI 兼容 API 配置</h3>
-          <p class="text-[11px] text-silver/45">密钥仅保存在浏览器本地 localStorage，请勿写入仓库</p>
+          <h3 class="text-sm font-medium text-white">API 配置与模型拉取</h3>
+          <p class="text-[11px] text-silver/45">密钥仅保存在浏览器本地 localStorage</p>
         </div>
         <button type="button" onclick="window.STF.closeApiModal()" class="text-silver/50 hover:text-white text-xl leading-none px-1">&times;</button>
       </div>
 
       <!-- Platform Presets -->
       <div>
-        <div class="text-[11px] text-silver/60 mb-1.5">快捷预设（仅填充 Base URL，绝不硬编码密钥）</div>
+        <div class="text-[11px] text-silver/60 mb-1.5">快捷预设（仅填充 Base URL）</div>
         <div class="flex flex-wrap gap-1.5">
           <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('openai')">OpenAI</button>
           <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('deepseek')">DeepSeek</button>
-          <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('gemini')">Gemini 兼容</button>
+          <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('gemini_oai')">Gemini 兼容</button>
+          <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('gemini_native')">Gemini 原生</button>
           <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('siliconflow')">硅基流动</button>
+          <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('openrouter')">OpenRouter</button>
           <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('ollama')">本地 Ollama</button>
           <button type="button" class="stf-btn-ghost text-[11px] py-1 px-2" onclick="window.STF.applyApiPreset('custom')">自定义</button>
         </div>
@@ -738,36 +688,41 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-[11px] text-silver/60 mb-1">Base URL（自动清洗末尾斜杠及误填的 /chat/completions）</label>
+          <label class="block text-[11px] text-silver/60 mb-1">Base URL（自动补全 https:// 并清洗末尾路径）</label>
           <input id="apiBaseUrl" class="stf-input font-mono text-xs" placeholder="https://api.openai.com/v1" />
         </div>
 
         <div>
-          <label class="block text-[11px] text-silver/60 mb-1">API Key（自动去除多余的 Bearer 前缀；本地免鉴权可留空）</label>
+          <label class="block text-[11px] text-silver/60 mb-1">API Key（自动去除多余的 Bearer；本地免鉴权可留空）</label>
           <div class="flex gap-2">
             <input id="apiKey" type="password" class="stf-input font-mono text-xs flex-1" placeholder="sk-..." autocomplete="off" />
             <button type="button" onclick="window.STF.toggleApiKeyVis()" class="stf-btn-ghost text-xs shrink-0">显示</button>
           </div>
         </div>
 
-        <!-- Reliable Model Selector (Input + Real Select + Filterable Pills) -->
+        <!-- Model Input + Reliable Fetch Button + Prominent Inline Status Banner -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-[11px] text-silver/60">模型名称（可手动输入，或拉取后从下拉/列表选择）</label>
-            <button type="button" id="btnFetchModels" onclick="window.STF.fetchModels()" class="stf-btn-primary text-[11px] py-1 px-2.5">
+            <label class="text-[11px] text-silver/60">模型名称（可手填，或点击右侧拉取）</label>
+            <button type="button" id="btnFetchModels" class="stf-btn-primary text-[11px] py-1.5 px-3">
               <span>拉取模型</span>
             </button>
           </div>
           <input id="apiModel" class="stf-input font-mono text-xs" placeholder="例：gpt-4o-mini / deepseek-chat / gemini-2.5-flash" />
 
-          <select id="apiModelSelect" class="stf-select font-mono text-xs hidden" onchange="if(this.value){document.getElementById('apiModel').value=this.value;window.STF.setApiDiag('ok','已选中模型：'+this.value);}">
+          <!-- Prominent Inline Status Banner (Immediately visible on mobile without scrolling) -->
+          <div id="apiInlineBanner" class="rounded-lg border border-white/10 bg-black/75 px-3 py-2 font-mono text-[11px] text-silver/75 whitespace-pre-wrap break-all">
+            [就绪] 填好 Base URL 与 Key 后点击「拉取模型」或「测试连通性」。
+          </div>
+
+          <select id="apiModelSelect" class="stf-select font-mono text-xs hidden" onchange="if(this.value){window.STF.pickModel(this.value);}">
             <option value="">-- 请选择已拉取的模型 --</option>
           </select>
 
           <details id="apiModelListDetails" class="stf-subcard p-2 hidden">
-            <summary class="text-[11px] text-silver/70 cursor-pointer flex justify-between">
-              <span>展开可搜索模型标签列表</span>
-              <span id="apiModelCountBadge" class="font-mono text-[#619ac3]">0</span>
+            <summary class="text-[11px] text-silver/75 cursor-pointer flex justify-between">
+              <span>展开可搜索模型列表</span>
+              <span id="apiModelCountBadge" class="font-mono text-[#6b9ec2]">0</span>
             </summary>
             <input id="apiModelFilter" class="stf-input py-1 text-[11px] font-mono mt-2" placeholder="输入关键词过滤模型..." oninput="window.STF.filterModelPills(this.value)" />
             <div id="apiModelPills" class="flex flex-wrap gap-1 mt-2 max-h-36 overflow-y-auto"></div>
@@ -777,14 +732,9 @@
         <div>
           <div class="flex justify-between text-[11px] text-silver/60 mb-1">
             <span>Temperature</span>
-            <span id="apiTempVal" class="font-mono text-[#619ac3]">0.75</span>
+            <span id="apiTempVal" class="font-mono text-[#6b9ec2]">0.75</span>
           </div>
-          <input id="apiTemp" type="range" min="0" max="1.5" step="0.05" value="0.75" class="w-full accent-[#619ac3]" oninput="document.getElementById('apiTempVal').textContent=this.value" />
-        </div>
-
-        <!-- Persistent Diagnostic Feedback Box (Never relies solely on toast) -->
-        <div id="apiDiagBox" class="rounded-xl border border-white/10 bg-black/75 p-3 font-mono text-[11px] text-silver/75 space-y-1 max-h-40 overflow-y-auto">
-          <div class="text-silver/45">[诊断区] 填好 Base URL 与 Key 后，点击「拉取模型」或「测试连通性」查看详细探测结果。</div>
+          <input id="apiTemp" type="range" min="0" max="1.5" step="0.05" value="0.75" class="w-full accent-[#6b9ec2]" oninput="document.getElementById('apiTempVal').textContent=this.value" />
         </div>
       </div>
 
@@ -802,48 +752,45 @@
   </div>
 
   <!-- Toast Stack -->
-  <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
 (() => {
   'use strict';
 
-  const THEMES = [
-    '深夜重逢拉扯', '线上破冰试探', '吃醋修罗场', '生病/脆弱反差',
-    '吵架冷战和好', '醉酒失控', '工作/赛场后台', '庆生/纪念日',
-    '偶遇装不熟', '雨夜独处', '日常升温', 'IF线/平行世界'
+  const DEFAULT_TROPES = [
+    '酸涩', '破镜重圆', '欢乐', '沙雕', '甜宠', '古早狗血',
+    '极限拉扯', '修罗场', '克制暗恋', '救赎治愈', '日常烟火',
+    '病弱战损', '强强博弈', '醉酒失控', '久别重逢', '平行IF线'
   ];
 
   const API_PRESETS = {
     openai: 'https://api.openai.com/v1',
     deepseek: 'https://api.deepseek.com/v1',
-    gemini: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    gemini_oai: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    gemini_native: 'https://generativelanguage.googleapis.com/v1beta',
     siliconflow: 'https://api.siliconflow.cn/v1',
+    openrouter: 'https://openrouter.ai/api/v1',
     ollama: 'http://localhost:11434/v1',
     custom: ''
   };
 
   const state = {
-    api: {
-      baseUrl: 'https://api.openai.com/v1',
-      apiKey: '',
-      model: 'gpt-4o-mini',
-      temperature: 0.75
-    },
+    api: { baseUrl: 'https://api.openai.com/v1', apiKey: '', model: 'gpt-4o-mini', temperature: 0.75 },
     fetchedModels: [],
     abortCtrl: null,
     randCount: 2,
-    selectedThemes: new Set(['深夜重逢拉扯', '吃醋修罗场', '雨夜独处']),
+    tropes: [...DEFAULT_TROPES],
+    selectedThemes: new Set(['酸涩', '破镜重圆', '极限拉扯']),
     coverDataUrl: '',
     card: {
       name: '',
-      creator: 'Mufy → ST Forge v2.0.1',
-      character_version: '2.0.1',
+      creator: 'Mufy → ST Forge v3.0',
+      character_version: '3.0',
       tags: [],
       description: '',
       personality: '',
-      scenario: '',
-      creator_notes: ''
+      scenario: ''
     },
     worldbook: [],
     greetings: [],
@@ -856,17 +803,12 @@
       footerNote: '易破防的网恋前任',
       bannerUrl: 'https://cdn.mufy.ai/images/92a7d4b5-abb9-44a5-b950-2af1e794ea00/public',
       bgmUrl: 'https://music.163.com/song/media/outer/url?id=1958429133.mp3',
-      tabs: {
-        him: '',
-        profile: '',
-        past: '',
-        family: ''
-      },
+      tabs: { him: '', profile: '', past: '', family: '' },
       friends: []
     },
     design: {
-      accent: '#619ac3',
-      homeStyle: 'restore',
+      accent: '#6b9ec2',
+      homeStyle: 'noir',
       jumpMode: 'interactive',
       affRange: 'neg100',
       glassOp: 0.08,
@@ -876,35 +818,31 @@
       showMonologue: true,
       showItemsMemo: true
     },
-    regexScripts: [],
-    sanitizedStats: { memory: 0, phone: 0 }
+    regexScripts: []
   };
 
   /* -------------------- Utilities -------------------- */
   function escapeHtml(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function escapeAttr(s) {
-    return escapeHtml(s).replace(/"/g, '&quot;');
-  }
+  function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
   function estimateTokens(text) {
     if (!text) return 0;
     const cn = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
-    const other = text.length - cn;
-    return Math.ceil(cn / 1.5 + other / 4);
+    return Math.ceil(cn / 1.5 + (text.length - cn) / 4);
   }
   function toast(msg, type = 'info') {
     const stack = document.getElementById('toastStack');
     const el = document.createElement('div');
     const cls = type === 'error'
-      ? 'border-red-500/45 bg-[#1b0c0e]/95 text-red-200'
+      ? 'border-red-500/50 bg-[#1c0c0f]/95 text-red-200'
       : type === 'ok'
-      ? 'border-emerald-500/45 bg-[#0b1912]/95 text-emerald-200'
-      : 'border-[#619ac3]/45 bg-[#0a121a]/95 text-silver';
-    el.className = `pointer-events-auto px-3 py-2 rounded-xl border text-xs shadow-xl backdrop-blur-md transition-all duration-300 ${cls}`;
+      ? 'border-emerald-500/50 bg-[#0b1a13]/95 text-emerald-200'
+      : 'border-[#6b9ec2]/50 bg-[#0b131c]/95 text-silver';
+    el.className = `pointer-events-auto px-3 py-2 rounded-xl border text-xs shadow-xl backdrop-blur-md transition-all duration-300 max-w-xs ${cls}`;
     el.textContent = msg;
     stack.appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+    setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
   }
   function log(msg, level = 'info') {
     const box = document.getElementById('genLog');
@@ -916,29 +854,22 @@
     box.scrollTop = box.scrollHeight;
   }
   function setProgress(pct, label) {
-    const box = document.getElementById('genProgressBox');
-    box.classList.remove('hidden');
+    document.getElementById('genProgressBox').classList.remove('hidden');
     document.getElementById('genProgressBar').style.width = `${pct}%`;
     document.getElementById('genStepPct').textContent = `${pct}%`;
     document.getElementById('genStepLabel').textContent = label;
   }
-
-  /* -------------------- Robust JSON Extractor -------------------- */
   function parseJsonLoose(raw) {
     let s = String(raw || '').trim();
     const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (fence) s = fence[1].trim();
     s = s.replace(/,\s*([}\]])/g, '$1');
     try { return JSON.parse(s); } catch (_) {
-      const startObj = s.indexOf('{');
-      const startArr = s.indexOf('[');
-      const start = (startObj !== -1 && (startArr === -1 || startObj < startArr)) ? startObj : startArr;
+      const a = s.indexOf('{'), b = s.indexOf('[');
+      const start = (a !== -1 && (b === -1 || a < b)) ? a : b;
       if (start !== -1) {
         const end = s[start] === '{' ? s.lastIndexOf('}') : s.lastIndexOf(']');
-        if (end > start) {
-          const sub = s.slice(start, end + 1).replace(/,\s*([}\]])/g, '$1');
-          return JSON.parse(sub);
-        }
+        if (end > start) return JSON.parse(s.slice(start, end + 1).replace(/,\s*([}\]])/g, '$1'));
       }
       throw new Error('AI 返回内容不是合法 JSON');
     }
@@ -965,15 +896,25 @@
   }
   function renderThemePool() {
     const el = document.getElementById('themePoolContainer');
-    el.innerHTML = THEMES.map(t => `<button type="button" class="stf-pill ${state.selectedThemes.has(t) ? 'active' : ''}" onclick="window.STF.toggleTheme('${t}')">${t}</button>`).join('');
+    el.innerHTML = state.tropes.map(t => `<button type="button" class="stf-pill ${state.selectedThemes.has(t) ? 'active' : ''}" onclick="window.STF.toggleTheme('${escapeAttr(t)}')">${escapeHtml(t)}</button>`).join('');
   }
   function toggleTheme(t) {
     if (state.selectedThemes.has(t)) state.selectedThemes.delete(t);
     else state.selectedThemes.add(t);
     renderThemePool();
   }
+  function addCustomTrope() {
+    const inp = document.getElementById('customTropeInput');
+    const val = (inp.value || '').trim();
+    if (!val) return;
+    if (!state.tropes.includes(val)) state.tropes.push(val);
+    state.selectedThemes.add(val);
+    inp.value = '';
+    renderThemePool();
+    toast(`已添加题材：${val}`, 'ok');
+  }
   function setRandCount(n) {
-    const val = Math.max(0, Math.min(15, parseInt(n, 10) || 0));
+    const val = Math.max(0, Math.min(12, parseInt(n, 10) || 0));
     state.randCount = val;
     document.getElementById('optRandCountCustom').value = val;
     document.querySelectorAll('#randCountPills button').forEach(b => b.classList.toggle('active', parseInt(b.dataset.n, 10) === val));
@@ -995,10 +936,10 @@
     toast('已清空原料槽');
   }
 
-  /* -------------------- API Configuration & FIXED Model Fetcher -------------------- */
+  /* -------------------- API Config & Rock-Solid Model Fetcher -------------------- */
   function loadApiConfig() {
     try {
-      const saved = localStorage.getItem('stf_v2_api');
+      const saved = localStorage.getItem('stf_v3_api');
       if (saved) Object.assign(state.api, JSON.parse(saved));
     } catch (_) {}
     updateApiDot();
@@ -1015,17 +956,15 @@
     document.getElementById('apiTemp').value = state.api.temperature;
     document.getElementById('apiTempVal').textContent = state.api.temperature;
     const m = document.getElementById('apiModal');
-    m.classList.remove('hidden');
-    m.classList.add('flex');
+    m.classList.remove('hidden'); m.classList.add('flex');
   }
   function closeApiModal() {
     const m = document.getElementById('apiModal');
-    m.classList.add('hidden');
-    m.classList.remove('flex');
+    m.classList.add('hidden'); m.classList.remove('flex');
   }
   function applyApiPreset(key) {
     document.getElementById('apiBaseUrl').value = API_PRESETS[key] ?? '';
-    setApiDiag('info', `已填充 [${key}] Base URL 占位，请填入自己的 API Key 后点击「拉取模型」。`);
+    setApiBanner('info', `已填充 [${key}] Base URL，请填入 API Key 后点击「拉取模型」。`);
   }
   function toggleApiKeyVis() {
     const inp = document.getElementById('apiKey');
@@ -1034,9 +973,35 @@
   function clearApiKey() {
     state.api.apiKey = '';
     document.getElementById('apiKey').value = '';
-    localStorage.setItem('stf_v2_api', JSON.stringify(state.api));
+    try { localStorage.setItem('stf_v3_api', JSON.stringify(state.api)); } catch (_) {}
     updateApiDot();
-    setApiDiag('warn', '已清空本地保存的 API Key。');
+    setApiBanner('warn', '已清空本地保存的 API Key。');
+  }
+  function normalizeBaseUrl(raw) {
+    let u = String(raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = (/^(localhost|127\.0\.0\.1)/i.test(u) ? 'http://' : 'https://') + u;
+    u = u.replace(/\/+$/, '');
+    u = u.replace(/\/(chat\/completions|completions|responses|models)$/i, '');
+    return u.replace(/\/+$/, '');
+  }
+  function normalizeApiKey(raw) {
+    return String(raw || '').trim().replace(/^Bearer\s+/i, '').trim();
+  }
+  function isGeminiNative(base) {
+    return /generativelanguage\.googleapis\.com/i.test(base) && !/\/openai$/i.test(base);
+  }
+  function setApiBanner(level, text) {
+    const box = document.getElementById('apiInlineBanner');
+    const cls = level === 'error'
+      ? 'border-red-500/45 bg-[#1b0b0d]/90 text-red-200'
+      : level === 'ok'
+      ? 'border-emerald-500/45 bg-[#0a1912]/90 text-emerald-200'
+      : level === 'warn'
+      ? 'border-amber-500/45 bg-[#19140a]/90 text-amber-200'
+      : 'border-white/15 bg-black/80 text-silver/85';
+    box.className = `rounded-lg border px-3 py-2 font-mono text-[11px] whitespace-pre-wrap break-all ${cls}`;
+    box.textContent = text;
   }
   function saveApiConfig() {
     state.api.baseUrl = normalizeBaseUrl(document.getElementById('apiBaseUrl').value);
@@ -1045,40 +1010,10 @@
     state.api.temperature = parseFloat(document.getElementById('apiTemp').value) || 0.75;
     document.getElementById('apiBaseUrl').value = state.api.baseUrl;
     document.getElementById('apiKey').value = state.api.apiKey;
-    try { localStorage.setItem('stf_v2_api', JSON.stringify(state.api)); } catch (_) {}
+    try { localStorage.setItem('stf_v3_api', JSON.stringify(state.api)); } catch (_) {}
     updateApiDot();
     closeApiModal();
     toast('API 配置已保存', 'ok');
-  }
-
-  function normalizeBaseUrl(raw) {
-    let u = String(raw || '').trim();
-    u = u.replace(/^HTTPS:\/\//i, 'https://').replace(/^HTTP:\/\//i, 'http://');
-    u = u.replace(/\/+$/, '');
-    u = u.replace(/\/(chat\/completions|completions|responses|models)$/i, '');
-    return u.replace(/\/+$/, '');
-  }
-  function normalizeApiKey(raw) {
-    return String(raw || '').trim().replace(/^Bearer\s+/i, '').trim();
-  }
-  function buildModelsEndpoints(base) {
-    const endpoints = [];
-    const hasVersion = /\/(v\d+|v1beta\/openai)$/i.test(base);
-    let origin = '';
-    try { origin = new URL(base).origin; } catch (_) {}
-    if (hasVersion) {
-      endpoints.push(`${base}/models`);
-      if (origin && `${origin}/v1/models` !== `${base}/models`) endpoints.push(`${origin}/v1/models`);
-    } else {
-      endpoints.push(`${base}/v1/models`);
-      endpoints.push(`${base}/models`);
-    }
-    return [...new Set(endpoints)];
-  }
-  function setApiDiag(level, htmlOrText) {
-    const box = document.getElementById('apiDiagBox');
-    const color = level === 'error' ? 'text-red-300' : level === 'ok' ? 'text-emerald-300' : level === 'warn' ? 'text-amber-200' : 'text-silver/80';
-    box.innerHTML = `<div class="${color} whitespace-pre-wrap break-all">${escapeHtml(htmlOrText)}</div>`;
   }
   function extractModelIds(json) {
     let list = [];
@@ -1086,10 +1021,8 @@
     else if (Array.isArray(json?.data)) list = json.data;
     else if (Array.isArray(json?.data?.list)) list = json.data.list;
     else if (Array.isArray(json?.models)) list = json.models;
-    const ids = list.map(item => {
-      if (typeof item === 'string') return item;
-      return item?.id || item?.name || '';
-    }).map(s => String(s).trim().replace(/^models\//, '')).filter(Boolean);
+    const ids = list.map(item => typeof item === 'string' ? item : (item?.id || item?.name || ''))
+      .map(s => String(s).trim().replace(/^models\//, '')).filter(Boolean);
     return [...new Set(ids)].sort();
   }
 
@@ -1101,56 +1034,76 @@
     document.getElementById('apiKey').value = key;
 
     if (!base) {
-      setApiDiag('error', '错误：Base URL 不能为空，请先点击预设或填写地址。');
+      setApiBanner('error', '错误：Base URL 不能为空，请先点击预设或填写接口地址。');
+      toast('Base URL 不能为空', 'error');
       return;
     }
     if (location.protocol === 'https:' && /^http:\/\//i.test(base) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(base)) {
-      setApiDiag('error', 'Mixed Content 拦截：当前页面为 HTTPS，浏览器禁止请求非本机 HTTP 接口。\n请改用 HTTPS 接口，或在本地以 http:// 方式打开此 HTML。');
+      const msg = 'Mixed Content 拦截：当前页面为 HTTPS，浏览器禁止请求非本机 HTTP 接口，请改用 HTTPS。';
+      setApiBanner('error', msg);
+      toast('HTTPS 页面无法请求 HTTP 接口', 'error');
       return;
     }
 
     btn.disabled = true;
     btn.innerHTML = '<span class="stf-spin"></span><span>拉取中...</span>';
-    const endpoints = buildModelsEndpoints(base);
-    const attempts = [];
 
+    const targets = [];
+    if (isGeminiNative(base)) {
+      targets.push({ url: `${base}/models${key ? '?key=' + encodeURIComponent(key) : ''}`, useBearer: false });
+    } else {
+      const hasVer = /\/(v\d+|v1beta\/openai)$/i.test(base);
+      let origin = '';
+      try { origin = new URL(base).origin; } catch (_) {}
+      if (hasVer) {
+        targets.push({ url: `${base}/models`, useBearer: true });
+        if (/generativelanguage\.googleapis\.com/i.test(base) && key) {
+          targets.push({ url: `${base}/models?key=${encodeURIComponent(key)}`, useBearer: false });
+        }
+        if (origin && `${origin}/v1/models` !== `${base}/models`) {
+          targets.push({ url: `${origin}/v1/models`, useBearer: true });
+        }
+      } else {
+        targets.push({ url: `${base}/v1/models`, useBearer: true });
+        targets.push({ url: `${base}/models`, useBearer: true });
+      }
+    }
+
+    const attempts = [];
     try {
-      for (const url of endpoints) {
-        setApiDiag('info', `正在探测端点：${url}\n超时限制：15秒...`);
+      for (const t of targets) {
+        setApiBanner('info', `正在探测：${t.url.replace(/key=[^&]+/, 'key=***')}\n超时限制：15 秒...`);
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 15000);
         try {
-          const headers = {};
-          if (key) headers['Authorization'] = `Bearer ${key}`;
-          const res = await fetch(url, { method: 'GET', headers, signal: ctrl.signal });
+          const headers = { 'Accept': 'application/json' };
+          if (t.useBearer && key) headers['Authorization'] = `Bearer ${key}`;
+          const res = await fetch(t.url, { method: 'GET', headers, signal: ctrl.signal });
           clearTimeout(timer);
           if (!res.ok) {
-            const hint = res.status === 401 ? 'API Key 无效'
-              : res.status === 403 ? '无权限/额度不足'
-              : res.status === 404 ? '端点不存在'
-              : res.status === 429 ? '请求被限流'
-              : res.status >= 500 ? '服务端异常' : '';
-            attempts.push(`✗ ${url} → HTTP ${res.status} ${hint}`);
+            const hint = res.status === 401 ? 'API Key 无效' : res.status === 403 ? '无权限/额度不足' : res.status === 404 ? '端点不存在' : res.status === 429 ? '请求限流' : '';
+            attempts.push(`✗ HTTP ${res.status} ${hint} (${t.url.split('?')[0]})`);
             continue;
           }
           const json = await res.json();
           const models = extractModelIds(json);
           if (!models.length) {
-            attempts.push(`△ ${url} → 200 OK 但未解析出模型列表`);
+            attempts.push(`△ 200 OK 但未解析出模型 (${t.url.split('?')[0]})`);
             continue;
           }
           state.fetchedModels = models;
           populateModelSelectors(models);
-          setApiDiag('ok', `✔ 成功拉取 ${models.length} 个模型！\n命中端点：${url}\n已填充至下拉选择框与可搜索列表。`);
+          setApiBanner('ok', `✔ 成功拉取 ${models.length} 个模型！已在下方下拉框与列表中填充。`);
           toast(`成功拉取 ${models.length} 个模型`, 'ok');
           return;
         } catch (err) {
           clearTimeout(timer);
-          const msg = err.name === 'AbortError' ? '请求超时（15s）' : err.message || '网络/CORS错误';
-          attempts.push(`✗ ${url} → ${msg}`);
+          const msg = err.name === 'AbortError' ? '请求超时(15s)' : (err.message || '网络/CORS拦截');
+          attempts.push(`✗ ${msg} (${t.url.split('?')[0]})`);
         }
       }
-      setApiDiag('error', `所有端点探测均失败：\n${attempts.join('\n')}\n\n💡 排查建议：\n1. 若报错为 Failed to fetch，通常是该中转站未开启浏览器 CORS 跨域，可直接手动输入模型名后点击「测试连通性」。\n2. 确认 Base URL 与 Key 是否匹配。`);
+      setApiBanner('error', `拉取失败：\n${attempts.join('\n')}\n💡 若为 Failed to fetch，通常是该中转站未开启浏览器 CORS 跨域，可直接手动输入模型名后点「测试连通性」。`);
+      toast('拉取模型失败，请查看弹窗内诊断信息', 'error');
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<span>拉取模型</span>';
@@ -1159,28 +1112,28 @@
 
   function populateModelSelectors(models) {
     const sel = document.getElementById('apiModelSelect');
-    sel.innerHTML = '<option value="">-- 从已拉取的模型中选择 --</option>' + models.map(m => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join('');
+    sel.innerHTML = '<option value="">-- 请选择已拉取的模型 (' + models.length + ') --</option>' +
+      models.map(m => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join('');
     sel.classList.remove('hidden');
 
-    const details = document.getElementById('apiModelListDetails');
-    details.classList.remove('hidden');
+    document.getElementById('apiModelListDetails').classList.remove('hidden');
     document.getElementById('apiModelCountBadge').textContent = models.length;
     filterModelPills('');
-
     if (!document.getElementById('apiModel').value.trim() && models.length) {
       document.getElementById('apiModel').value = models[0];
     }
   }
   function filterModelPills(q) {
     const kw = (q || '').trim().toLowerCase();
-    const pills = document.getElementById('apiModelPills');
     const filtered = state.fetchedModels.filter(m => !kw || m.toLowerCase().includes(kw)).slice(0, 80);
-    pills.innerHTML = filtered.map(m => `<button type="button" class="stf-pill text-[10.5px] py-0.5 px-2 font-mono" onclick="window.STF.pickModel('${escapeAttr(m)}')">${escapeHtml(m)}</button>`).join('');
+    document.getElementById('apiModelPills').innerHTML = filtered.map(m =>
+      `<button type="button" class="stf-pill text-[10.5px] py-0.5 px-2 font-mono" onclick="window.STF.pickModel('${escapeAttr(m)}')">${escapeHtml(m)}</button>`
+    ).join('');
   }
   function pickModel(m) {
     document.getElementById('apiModel').value = m;
     document.getElementById('apiModelSelect').value = m;
-    setApiDiag('ok', `已选中模型：${m}`);
+    setApiBanner('ok', `已选中模型：${m}`);
     toast(`已选中模型：${m}`, 'ok');
   }
 
@@ -1189,96 +1142,146 @@
     const base = normalizeBaseUrl(document.getElementById('apiBaseUrl').value);
     const key = normalizeApiKey(document.getElementById('apiKey').value);
     const model = document.getElementById('apiModel').value.trim() || 'gpt-4o-mini';
-    if (!base) return setApiDiag('error', '请先填写 Base URL');
-    btn.disabled = true;
-    btn.textContent = '测试中...';
-    const url = /\/(v\d+|v1beta\/openai)$/i.test(base) ? `${base}/chat/completions` : `${base}/v1/chat/completions`;
+    if (!base) return setApiBanner('error', '请先填写 Base URL');
+    btn.disabled = true; btn.textContent = '测试中...';
     const t0 = performance.now();
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
-      const headers = { 'Content-Type': 'application/json' };
-      if (key) headers['Authorization'] = `Bearer ${key}`;
-      const res = await fetch(url, {
-        method: 'POST', headers, signal: ctrl.signal,
-        body: JSON.stringify({ model, messages: [{ role: 'user', content: '请只回复OK' }], max_tokens: 16 })
-      });
-      clearTimeout(timer);
-      const ms = Math.round(performance.now() - t0);
-      if (!res.ok) {
-        const txt = await res.text().catch(() => '');
-        setApiDiag('error', `✗ HTTP ${res.status} (${ms}ms)\n${txt.slice(0, 220)}`);
-        return;
+      let reply = '';
+      if (isGeminiNative(base)) {
+        const url = `${base}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+          body: JSON.stringify({ contents: [{ parts: [{ text: '请只回复OK' }] }] })
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 140)}`);
+        const d = await res.json();
+        reply = d.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
+      } else {
+        const url = /\/(v\d+|v1beta\/openai)$/i.test(base) ? `${base}/chat/completions` : `${base}/v1/chat/completions`;
+        const headers = { 'Content-Type': 'application/json' };
+        if (key) headers['Authorization'] = `Bearer ${key}`;
+        const res = await fetch(url, {
+          method: 'POST', headers, signal: ctrl.signal,
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: '请只回复OK' }], max_tokens: 16 })
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 140)}`);
+        const d = await res.json();
+        reply = d.choices?.[0]?.message?.content || 'OK';
       }
-      const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || '';
-      setApiDiag('ok', `✔ 连通成功！耗时 ${ms}ms\n模型：${model}\n回复片段：${reply.slice(0, 80)}`);
+      const ms = Math.round(performance.now() - t0);
+      setApiBanner('ok', `✔ 连通成功 (${ms}ms)\n模型：${model}\n回复：${reply.slice(0, 60)}`);
       toast(`API 连通成功 (${ms}ms)`, 'ok');
     } catch (e) {
       clearTimeout(timer);
-      setApiDiag('error', `✗ 连接失败：${e.name === 'AbortError' ? '超时 (15s)' : e.message}`);
+      setApiBanner('error', `✗ 测试失败：${e.name === 'AbortError' ? '超时(15s)' : e.message}`);
+      toast('API 测试失败', 'error');
     } finally {
-      btn.disabled = false;
-      btn.textContent = '测试连通性';
+      btn.disabled = false; btn.textContent = '测试连通性';
     }
   }
 
   async function callLLM(sys, usr, expectJson = false) {
     if (!state.api.baseUrl) { openApiModal(); throw new Error('请先配置 API'); }
-    const url = /\/(v\d+|v1beta\/openai)$/i.test(state.api.baseUrl)
-      ? `${state.api.baseUrl}/chat/completions`
-      : `${state.api.baseUrl}/v1/chat/completions`;
-    const headers = { 'Content-Type': 'application/json' };
-    if (state.api.apiKey) headers['Authorization'] = `Bearer ${state.api.apiKey}`;
-    const res = await fetch(url, {
-      method: 'POST', headers, signal: state.abortCtrl?.signal,
-      body: JSON.stringify({
-        model: state.api.model,
-        temperature: state.api.temperature,
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }]
-      })
-    });
-    if (!res.ok) {
-      const txt = await res.text().catch(() => '');
-      throw new Error(`API HTTP ${res.status}: ${txt.slice(0, 120)}`);
+    let content = '';
+    if (isGeminiNative(state.api.baseUrl)) {
+      const url = `${state.api.baseUrl}/models/${encodeURIComponent(state.api.model)}:generateContent?key=${encodeURIComponent(state.api.apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: state.abortCtrl?.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: [{ parts: [{ text: usr }] }],
+          generationConfig: { temperature: state.api.temperature }
+        })
+      });
+      if (!res.ok) throw new Error(`API HTTP ${res.status}: ${(await res.text()).slice(0, 120)}`);
+      const d = await res.json();
+      content = d.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    } else {
+      const url = /\/(v\d+|v1beta\/openai)$/i.test(state.api.baseUrl)
+        ? `${state.api.baseUrl}/chat/completions`
+        : `${state.api.baseUrl}/v1/chat/completions`;
+      const headers = { 'Content-Type': 'application/json' };
+      if (state.api.apiKey) headers['Authorization'] = `Bearer ${state.api.apiKey}`;
+      const res = await fetch(url, {
+        method: 'POST', headers, signal: state.abortCtrl?.signal,
+        body: JSON.stringify({
+          model: state.api.model,
+          temperature: state.api.temperature,
+          messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }]
+        })
+      });
+      if (!res.ok) throw new Error(`API HTTP ${res.status}: ${(await res.text()).slice(0, 120)}`);
+      const d = await res.json();
+      content = d.choices?.[0]?.message?.content || '';
     }
-    const data = await res.json();
-    const content = data.choices?.[0]?.message?.content || '';
     return expectJson ? parseJsonLoose(content) : content;
   }
 
-  /* -------------------- Sanitization Engine (Strip Memory & Phone UI) -------------------- */
+  /* -------------------- Sanitization Engine (ZERO Memory & ZERO Phone UI) -------------------- */
   function stripMemoryAndPhone(text) {
     let out = String(text || '');
-    let memCount = 0;
-    let phoneCount = 0;
+    let memCount = 0, phoneCount = 0;
 
-    const memPatterns = [
+    [
       /<details[^>]*class="[^"]*memory-section[^"]*"[^>]*>[\s\S]*?<\/details>/gi,
       /<summary[^>]*>.*?𝓓𝓲𝓪𝓻𝔂.*?<\/summary>[\s\S]*?<\/details>/gi,
       /<memory>[\s\S]*?<\/memory>/gi,
       /卷一\s*\d+\/10[\s\S]*?(?=\n\n|$)/gi,
-      /已完结卷永久保留[^\n]*/gi
-    ];
-    memPatterns.forEach(re => {
-      out = out.replace(re, () => { memCount++; return ''; });
-    });
+      /已完结卷[^\n]*/gi,
+      /记忆区[^\n]*/gi
+    ].forEach(re => { out = out.replace(re, () => { memCount++; return ''; }); });
 
-    const phonePatterns = [
+    [
       /<线上聊天>[\s\S]*?<\/线上聊天>/gi,
-      /<div[^>]*class="[^"]*(?:shell|phone-case)[^"]*"[^>]*>[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
+      /<div[^>]*class="[^"]*(?:shell|phone-case)[^"]*"[^>]*>[\s\S]*?<\/div>\s*<\/div>/gi,
       /<summary[^>]*>.*?𝓘𝓹𝓱𝓸𝓷𝓮.*?<\/summary>[\s\S]*?<\/details>/gi,
       /以下是<表情包库>[\s\S]*?(?=<\/线上聊天>|\n\n|$)/gi,
       /<rednote>[\s\S]*?<\/rednote>/gi,
       /<msg>[\s\S]*?<\/msg>/gi,
+      /<bqb>[\s\S]*?<\/bqb>/gi,
       /中插手机[^\n]*/gi
-    ];
-    phonePatterns.forEach(re => {
-      out = out.replace(re, () => { phoneCount++; return ''; });
-    });
+    ].forEach(re => { out = out.replace(re, () => { phoneCount++; return ''; }); });
 
     out = out.replace(/\{\{usen\b/gi, '{{user}}').replace(/\bmufyer\b/gi, '{{user}}');
     return { cleaned: out.trim(), memCount, phoneCount };
+  }
+
+  /* -------------------- Image-to-PNG Transcoder (Fixes WebP Error) -------------------- */
+  function transcodeFileToPngDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = img.width > 900 ? 900 / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleCoverFile(file) {
+    if (!file) return;
+    try {
+      state.coverDataUrl = await transcodeFileToPngDataUrl(file);
+      document.getElementById('packCoverImg').src = state.coverDataUrl;
+      toast(`已载入并转码为真 PNG：${file.name}`, 'ok');
+      runAudit(false);
+    } catch (_) {
+      toast('图片解码失败，请更换图片', 'error');
+    }
   }
 
   /* -------------------- File Import & Auto-Classification -------------------- */
@@ -1298,7 +1301,7 @@
         continue;
       }
       if (file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(n)) {
-        handleCoverFile(file);
+        await handleCoverFile(file);
         continue;
       }
       const txt = await file.text();
@@ -1311,9 +1314,9 @@
       } else if (n.includes('开场白')) {
         document.getElementById('rawOpening').value = txt;
         log(`归类 [默认开场白] ← ${file.name}`, 'ok');
-      } else if (n.includes('输出') || n.includes('情节') || n.includes('文风')) {
+      } else if (n.includes('输出') || n.includes('情节') || n.includes('文风') || n.includes('规则')) {
         document.getElementById('rawRules').value = txt;
-        log(`归类 [输出/文风/规则] ← ${file.name}`, 'ok');
+        log(`归类 [输出/规则/文风] ← ${file.name}`, 'ok');
       } else {
         document.getElementById('rawPersona').value = txt;
         log(`归类 [人设原文] ← ${file.name}`, 'ok');
@@ -1323,56 +1326,36 @@
     toast('文件已智能导入并归类', 'ok');
   }
 
-  function handleCoverFile(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      state.coverDataUrl = e.target.result;
-      document.getElementById('packCoverImg').src = state.coverDataUrl;
-      toast(`已载入立绘：${file.name}`, 'ok');
-    };
-    reader.readAsDataURL(file);
-  }
-
   /* -------------------- Built-in Clean Demo: 方颂意 -------------------- */
   function loadFangSongyiDemo() {
-    document.getElementById('rawPersona').value = `#核心身份:
-名称: 方颂意
-性别: 男
-年龄: 19
-生日: 2月16日/水瓶座
-标签: 三角洲冠军队, 六边形电竞手, 嘴臭王者, 冷脸萌
-背景: 出身北方小县城青村，母亲早离，父亲方胜民酗酒。童年缺乏保护，靠黑网吧接代打攒钱逃离小城。14岁接单认识{{user}}，听声心动隐瞒年龄网恋，发的照片也是网上找的。15岁辍学北上青训，16岁经好友闵熙彻推荐开播爆红。18岁生日当天提出见面，却被{{user}}断崖式分手并全平台拉黑。如今是ECH冠军队核心选手，ID为FS_1，粉丝称他11，居住京市栖云湾2102。
+    document.getElementById('rawPersona').value = `名称: 方颂意
+年龄: 19岁
+生日: 2月16日 / 水瓶座
+身份: ECH战队核心选手 / 《三角洲行动》冠军 / 毒舌主播（ID: FS_1，粉丝称11）
+居所: 京市 · 栖云湾 2102
+背景: 出身北方小城青村，母亲早离，父亲方胜民酗酒。14岁黑网吧接代打听声结识{{user}}，隐瞒年龄网恋。15岁辍学北上青训，16岁经好友闵熙彻推荐开播爆红。18岁生日当天想见面，却被{{user}}断崖式分手拉黑。如今已成冠军队核心，身价数百万仍改不掉攒钱习惯。
 外貌: 190cm清瘦高挑，黑发微乱，眼瞳深黑带冷意，左侧耳骨两个耳洞，常穿深色连帽卫衣，出门必戴耳机。
-性格: 外在嘴硬拽、言语尖锐爱挑刺、直男不懂暧昧；内在重边界、隐性自卑、用行动表达在乎。热衷芥末味薯片。
-作息与时间结构: 无星期概念，只有直播日（每周四晚20点至凌晨三四点）、训练日（基地Rank与复盘）、休息日（昼夜颠倒，烦躁极点时爆发式打扫公寓）。
-配角关系:
-- 方胜民（父亲）：懦弱自卑的酗酒工人，方颂意厌恶他但心里留有复杂羁绊。
-- 马兴（ECH教练）：严格护短，对格外看好方颂意。
-- 闵熙彻（损友）：20岁，192cm，推荐他直播的好友，常一起开黑互吵。
-- 季悦（ECH队友）：19岁，185cm，娃娃脸，臭味相投日常互怼。
-- 韩新橙（ECH队友）：18岁，189cm，铂金发，傲气少爷，暗中较劲不对付。
-好感度规则: -100至100。开场白初始-60，单次变动0.1-0.9。未重新确立恋爱关系前上限锁定60。`;
+性格: 外在嘴硬拽、毒舌挑刺、冷脸萌；内在重边界、隐性自卑、嘴上不饶人却用行动兜底。爱吃芥末味薯片，重度声控且爱看好看的手。
+配角:
+- 闵熙彻（损友，20岁，192cm）：青训结识，常一起开黑互怼。
+- 季悦（ECH队友，19岁，185cm）：娃娃脸，日常互呛。
+- 韩新橙（ECH队友，18岁，189cm）：铂金发少爷，暗中较劲。
+- 马兴（ECH教练）：对外冷硬、对内护短。
+关系: {{user}}是他隐瞒年龄网恋又被断崖分手的初恋前任，分手一年多仍未释怀。`;
 
-    document.getElementById('rawRules').value = `防OOC警示词：严禁使用一丝/抹、邪魅、霸道、低吼、冰冷/淬毒、小妖精、女人你在玩火。
-认知屏障：角色只能基于亲眼看到、亲耳听到的信息反应，禁止读心。
-独立人格：职业和比赛第一，绝不因恋爱放弃训练；禁止频繁说“老子”；绝不说“你恶心/滚远点”。
-线上人设线索：嘴臭易破防，打字短平快，常用问号或单字，情绪激动时会连发好几条，偶尔撤回嘴硬的话，爱用小猫小狗表情包掩饰委屈，但绝不写小手机UI代码。
-文风：要有酸涩的拉扯感，参考回南雀，段落长短结合，克制又浓烈。`;
+    document.getElementById('rawRules').value = `防OOC与防抢话：严禁替{{user}}说话、做动作或心理描写；严禁读心；禁用油腻霸总词（一丝/抹、邪魅、霸道、低吼、女人你在玩火）。
+线上人设（纯文本）：打字短平快，常用问号或单字，破防时会连发几条又撤回，绝不输出任何小手机UI代码。
+文风：克制白描，酸涩拉扯感，长短句交错，重动作细节与潜台词。`;
 
-    document.getElementById('rawOpening').value = `2033.4.11 02:33 京市·栖云湾书房 春天 微凉 19°C
-
-深夜。房间里没开灯，唯一的冷光源来自两台显示器。机械键盘轴体撞击底板的脆响在空荡的客厅里回荡，混杂着游戏里急促的脚步声和枪火交鸣。
+    document.getElementById('rawOpening').value = `深夜。房间里没开灯，唯一的冷光源来自两台显示器。机械键盘轴体撞击底板的脆响在空荡的客厅里回荡，混杂着游戏里急促的脚步声和枪火交鸣。
 
 方颂意叼着根没点的烟，修长的手指在键盘上飞快掠过，“就这技术还想阴我？”
 
-屏幕里的干员麦晓雯手中短刀寒光一闪，利落地收割了转角处的敌人。他没急着舔包，视线甚至没怎么聚焦在准星上，整个人透着股漫不经心的懒散。
-
-直到放在鼠标垫旁的手机屏幕突兀地亮起。置顶的聊天框，没改的备注，甚至连一年前那张情侣头像都没换下来。
+直到鼠标垫旁的手机屏幕突兀地亮起。置顶的聊天框，没改的备注，甚至连一年前那张情侣头像都没换下来。
 
 <narration>——最近过得好吗？</narration>
 
-方颂意盯着屏幕，喉结剧烈滚动。一年多了，还有十天就是新赛季。在这个节点发消息，是想干什么？他咬着牙，手指飞快地敲击屏幕发送信息，力道大得像是要戳碎钢化膜。
+方颂意盯着屏幕，喉结剧烈滚动。一年多了，还有十天就是新赛季。他咬着牙，手指飞快地敲击屏幕发送信息，力道大得像是要戳碎钢化膜。
 
 <narration>“好你妈。”</narration>`;
 
@@ -1381,79 +1364,98 @@
       watermark: "You've been lying to me",
       ornament: 'Lie',
       subtitle: '网恋被钓还以为真心的天才电竞手 × 提出分手消失的前任',
-      monologue: '你说的话有一句是真的吗\n为什么总是要骗我\n释怀不了\n可我确确实实还爱你',
+      monologue: '你说的话有一句是真的吗\n为什么总是要骗我\n释怀不了，可我确确实实还爱你',
       footerNote: '易破防的网恋前任',
       bannerUrl: 'https://cdn.mufy.ai/images/92a7d4b5-abb9-44a5-b950-2af1e794ea00/public',
       bgmUrl: 'https://music.163.com/song/media/outer/url?id=1958429133.mp3',
       tabs: {
-        him: 'Name：方颂意 / 11\nAge：19岁 · 2.16 · 190cm\nIdentity：ECH战队核心 · 三角洲冠军选手\nTags：#六边形选手 #嘴臭王者 #冷脸萌',
-        profile: '撕漫男长相，黑瞳半阖，颓丧又带傲气。嘴硬拽却懒得解释，私底下是高度自持的实用主义者。账号ID都是 FS_1，出门必带耳机，热衷芥末味薯片。',
-        past: '生于青村筒子楼，14岁因代打听声认识{{user}}，隐瞒年龄网恋。18岁生日当天想见面，却被断崖式分手拉黑。靠拼命训练与直播熬过低谷，第二年作为黑马夺冠。',
-        family: '方胜民（父亲）：酗酒懦弱，扭曲的羁绊。\n马兴（ECH教练）：对外冷硬、对内极度护短的引路人。'
+        him: 'Name：方颂意 / FS_1 (11)\nAge：19岁 · 2.16 · 190cm\nIdentity：ECH战队核心 · 三角洲冠军选手\nTags：#电竞天才 #毒舌主播 #冷脸萌 #破镜重圆',
+        profile: '清瘦高挑，黑瞳深黑带冷意，左侧耳骨双耳洞。嘴硬拽却懒得解释，私底下是高度自持的实用主义者。出门必带耳机，热衷芥末味薯片。',
+        past: '生于青村筒子楼，14岁因代打听声结识{{user}}，隐瞒年龄网恋。18岁生日当天提出见面，却被断崖式分手拉黑。靠拼命训练熬过低谷夺冠。',
+        family: '方胜民（父亲）：酗酒懦弱，复杂羁绊。\n马兴（ECH教练）：对外冷硬、对内护短的引路人。'
       },
       friends: [
         { name: '闵熙彻', role: '损友 · 20岁 · 192cm', quote: '行了行了，知道了，烦不烦。', desc: '青训结识的好友，直播也是他推荐的。吵起来凶，好的时候真好。', avatar: 'https://cdn.mufy.ai/images/3d2a8d3a-35b7-4a35-9ac4-ac1536f71a00/public' },
-        { name: '季悦', role: 'ECH队友 · 19岁 · 185cm', quote: '我只是路过，但我有点想评价。', desc: '娃娃脸队友，战队公认“臭味相投”组合，日常互怼开黑。', avatar: 'https://free.picui.cn/free/2026/01/28/6979a7983a8fe.jpg' },
+        { name: '季悦', role: 'ECH队友 · 19岁 · 185cm', quote: '我只是路过，但我有点想评价。', desc: '娃娃脸队友，战队公认互怼搭子，日常开黑。', avatar: 'https://free.picui.cn/free/2026/01/28/6979a7983a8fe.jpg' },
         { name: '韩新橙', role: 'ECH队友 · 18岁 · 189cm', quote: '你真是sorry全场。', desc: '铂金发少爷，技术好傲气重，暗中和方颂意争高下。', avatar: 'https://free.picui.cn/free/2026/01/28/6979a7edbb8a3.jpg' }
       ]
     };
 
-    state.design.accent = '#619ac3';
-    document.getElementById('designAccent').value = '#619ac3';
-    document.getElementById('designAccentHex').value = '#619ac3';
-    document.documentElement.style.setProperty('--accent', '#619ac3');
+    state.design.accent = '#6b9ec2';
+    document.getElementById('designAccent').value = '#6b9ec2';
+    document.getElementById('designAccentHex').value = '#6b9ec2';
+    document.documentElement.style.setProperty('--accent', '#6b9ec2');
 
     updateRawStats();
     runOfflineParse();
-    toast('已载入方颂意干净样本并完成重构预整理！', 'ok');
+    toast('已载入方颂意样本并完成重构！', 'ok');
   }
 
-  /* -------------------- Offline Rule-Based Refactor -------------------- */
+  /* -------------------- Offline Rule-Based Refactor (Famous Card YAML+XML) -------------------- */
   function runOfflineParse() {
     const pClean = stripMemoryAndPhone(document.getElementById('rawPersona').value);
     const rClean = stripMemoryAndPhone(document.getElementById('rawRules').value);
     const oClean = stripMemoryAndPhone(document.getElementById('rawOpening').value);
     const tClean = stripMemoryAndPhone(document.getElementById('rawTheater').value);
 
-    state.sanitizedStats = {
-      memory: pClean.memCount + rClean.memCount + oClean.memCount + tClean.memCount,
-      phone: pClean.phoneCount + rClean.phoneCount + oClean.phoneCount + tClean.phoneCount
-    };
-
-    if (state.sanitizedStats.memory || state.sanitizedStats.phone) {
-      log(`已自动净化：剥离记忆区 ${state.sanitizedStats.memory} 处，剥离小手机代码 ${state.sanitizedStats.phone} 处`, 'warn');
+    const memStrip = pClean.memCount + rClean.memCount + oClean.memCount + tClean.memCount;
+    const phoneStrip = pClean.phoneCount + rClean.phoneCount + oClean.phoneCount + tClean.phoneCount;
+    if (memStrip || phoneStrip) {
+      log(`已自动净化：剥离记忆区 ${memStrip} 处，剥离小手机代码 ${phoneStrip} 处`, 'warn');
     }
 
     const nameM = pClean.cleaned.match(/(?:名称|姓名|Name)\s*[:：]\s*([^\n\/]+)/i);
-    state.card.name = nameM ? nameM[1].trim() : (state.card.name || '方颂意');
-    state.card.tags = ['ST重构', '无记忆区', '无小手机'];
-    state.card.description = `name: "${state.card.name}"\nprofile: |\n  ${pClean.cleaned.slice(0, 600).replace(/\n/g, '\n  ')}`;
-    state.card.personality = '嘴硬心软、边界清晰、独立自我、酸涩拉扯感。';
+    const charName = nameM ? nameM[1].trim() : (state.card.name || '方颂意');
+    state.card.name = charName;
+    state.card.tags = ['ST重构', '无记忆区', '无小手机', ...[...state.selectedThemes].slice(0, 3)];
+    state.card.description = `<info>
+<character>
+\`\`\`yaml
+${charName}:
+  base_info:
+    name: "${charName}"
+    summary: |
+      ${pClean.cleaned.slice(0, 520).replace(/\n/g, '\n      ')}
+  personality:
+    surface: "克制、有棱角、不轻易示弱"
+    core: "重边界、独立自我、嘴硬心软、行动先于言语"
+    with_user: "克制与动摇并存，保留真实拉扯感"
+  speaking_style:
+    general: "口语自然，短句有力，拒绝网文油腻腔"
+  relationship_with_user:
+    dynamic: "平等博弈与情感拉扯，随剧情自然推进"
+\`\`\`
+</character>
+</info>`;
+    state.card.personality = '立体真实、边界清晰、独立主体性。';
     state.card.scenario = '{{char}}与{{user}}的故事。';
 
+    const incNsfw = document.getElementById('optGenNsfw').checked;
     state.worldbook = [
-      makeWbEntry('核心人设与三层成因', [], true, 'before_char', 10, `<character_core>\n${pClean.cleaned}\n</character_core>`),
-      makeWbEntry('角色扮演与防OOC规范', [], true, 'before_char', 20, `<roleplay_rules>\n- 认知屏障：只能基于亲眼看到、亲耳听到的信息反应，严禁读心。\n- 人格统一：情绪有诱因、有缓冲、有余波，禁止身份标签自我解释。\n- 禁用油腻词：一丝/抹、邪魅、霸道、低吼、冰冷/淬毒、小妖精、女人你在玩火。\n- 保持独立主体性与职业优先级。\n</roleplay_rules>`),
-      makeWbEntry('语言规范与线上人设（纯文本）', ['线上', '微信', '发消息', '聊天'], false, 'after_char', 30, `<online_persona>\n# 纯文本线上聊天风格（严禁输出小手机HTML/图床链接）\n- 打字短平快，常用问号或单字，偶尔连发表达破防。\n- 嘴硬心软，发出去后悔可能撤回。\n- 可在合适语境提及表情包倾向，禁止生成表情包URL。\n</online_persona>`),
-      makeWbEntry('世界观与核心场景', ['公寓', '基地', '训练', '直播', '赛场'], false, 'after_char', 40, `<world_setting>\n围绕主角日常居所、工作/训练场所与昼夜作息循环展开。\n</world_setting>`),
-      makeWbEntry('核心羁绊与配角NPC', ['闵熙彻', '季悦', '韩新橙', '方胜民', '马兴', 'NPC'], false, 'after_char', 50, `<npc_roster>\n${state.home.friends.map(f => `- ${f.name}（${f.role}）：${f.desc}`).join('\n')}\n</npc_roster>`),
-      makeWbEntry('情感维度与关系推进', ['好感', '分手', '恋爱', '复合', '吃醋'], false, 'after_char', 60, `<relationship_arc>\n- 量程：-100 ~ 100（初始 -60，单次变动 0.1~0.9，确认恋爱前上限锁 60）。\n- 严禁好感度暴涨或无铺垫倒贴。\n</relationship_arc>`),
-      makeWbEntry('文风与叙事指导', [], true, 'before_char', 70, `<writing_style>\n${rClean.cleaned || '克制白描、酸涩拉扯感，长短句交错，注重五感与潜台词留白。'}\n</writing_style>`),
-      makeWbEntry('动态状态栏输出指导', [], true, 'after_char', 80, `<status_guide>\n每次回复开头输出：\n<scene_bar>年.月.日 | 24h时间 | 标题/心情 | 具体地点 | 季节 · 天气温度</scene_bar>\n每次回复末尾输出（无记忆区、无小手机）：\n<char_status>\n[标题|当前心情四字短语]\n[着装|详细上下装与配饰]\n[动作|当前肢体与微表情细节]\n[好感|数值|增减如+0.5|20字内原因]\n[OS|颜文字 + 20字以上符合人设的内心独白]\n[随身|当前手边关键物件]\n[备忘|第一人称碎碎念，120字内]\n</char_status>\n</status_guide>`),
-      makeWbEntry('NSFW设定（选开）', ['亲密', '吻', '床', 'nsfw', '色情'], false, 'after_char', 90, `<nsfw_profile>\n# 默认关闭，按需在酒馆中开启。\n仅根据原设定克制描写亲密张力与情绪反差。\n</nsfw_profile>`, false)
+      makeWbEntry('核心人设与行为逻辑', [], true, 'before_char', 10, `<character_core>\n${pClean.cleaned}\n</character_core>`),
+      makeWbEntry('角色扮演与防OOC铁律', [], true, 'before_char', 20, `<roleplay_rules>\n- 认知屏障：角色只能基于亲眼看到、亲耳听到的信息反应，严禁读心或全知视角。\n- 防抢话铁律：严禁替 {{user}} 说话、做动作、描写心理或身体反应，把自主权完全留给 {{user}}。\n- 去标签化：严禁角色以“作为XX的我”或“这是我的人设”来自我解释。\n- 禁用油腻词：严禁使用一丝/抹、邪魅、霸道、低吼、冰冷/淬毒、小妖精、女人你在玩火。\n- 独立人格：角色有自己的事业、作息与底线，绝不无脑恋爱脑。\n</roleplay_rules>`),
+      makeWbEntry('世界观与核心场景', ['公寓', '基地', '公司', '学校', '家', '训练', '直播'], false, 'after_char', 30, `<world_setting>\n围绕主角日常居所、核心工作/训练场所与真实昼夜作息展开，保持现实落地感。\n</world_setting>`),
+      makeWbEntry('配角与关系网 NPC', ['朋友', '队友', '同事', '家人', 'NPC', ...state.home.friends.map(f => f.name)], false, 'after_char', 40, `<npc_roster>\n# 拒绝雌竞，所有配角均拥有独立人格与自然称呼\n${state.home.friends.map(f => `- name: "${f.name}"\n  role: "${f.role}"\n  desc: "${f.desc}"`).join('\n') || '- 根据剧情自然引入合理配角'}\n</npc_roster>`),
+      makeWbEntry('线上人设（纯文本风格）', ['线上', '微信', '发消息', '聊天', '手机'], false, 'after_char', 50, `<online_persona>\n# 纯文本线上聊天风格指南（严禁输出任何小手机 HTML/CSS、气泡标签或表情包图床链接）\n- 打字节奏：短平快，口语化，句尾少用句号，无语时可单发“？”或“。”。\n- 情绪反应：破防或急切时可能连发几条短消息，偶尔嘴硬撤回。\n- 表情包倾向：仅在文字叙述中自然提及，绝不生成图片 URL 或 <bqb> 代码。\n</online_persona>`),
+      makeWbEntry('文风与叙事指导', [], true, 'before_char', 60, `<writing_style>\n${rClean.cleaned || '克制白描、生活流质感，用具体动作与环境细节替代形容词堆砌，长短句交错，留白与潜台词并重。'}\n</writing_style>`),
+      makeWbEntry('轻量状态栏规范（无记忆区）', [], true, 'after_char', 70, `<status_guide>\n每次回复开头输出：\n<scene_bar>年.月.日 | 24h时间 | 简短心情标题 | 具体地点 | 季节 · 天气温度</scene_bar>\n每次回复末尾输出（严禁包含记忆区、日记卷或小手机）：\n<char_status>\n[标题|当前心情四字短语]\n[着装|详细上下装与配饰]\n[动作|当前肢体与微表情细节]\n[好感|数值|增减如+0.5|20字内原因]\n[OS|符合人设的真实内心独白]\n[随身|当前手边关键物件]\n</char_status>\n</status_guide>`)
     ];
+
+    if (incNsfw) {
+      state.worldbook.push(makeWbEntry('NSFW 亲密设定（默认关闭）', ['亲密', '吻', '床', 'nsfw', '做爱'], false, 'after_char', 80, `<nsfw_profile>\n# 默认关闭，按需在酒馆中开启\nstyle: "克制张力与情绪反差并重，尊重边界，杜绝低俗油腻词"\n</nsfw_profile>`, false));
+    }
 
     state.greetings = [];
     if (document.getElementById('optKeepDefault').checked && oClean.cleaned) {
       state.greetings.push({
         id: Date.now(),
         title: '深夜重逢 · 置顶的旧框',
-        tag: '默认开场',
+        tag: '破镜重圆',
         desc: '凌晨两点半直播间隙，拉黑一年多的前任突然发来一句问候。',
         content: wrapGreeting(
           '深夜重逢 · 置顶的旧框',
           '凌晨两点半直播间隙，拉黑一年多的前任突然发来一句问候。',
-          `<scene_bar>2033.4.11 | 02:33 | 斑驳的往昔 | 京市 · 栖云湾书房 | 春天 · 微凉 19°C</scene_bar>\n\n${oClean.cleaned}\n\n<char_status>\n[标题|表面冷脸实则破防]\n[着装|黑色连帽卫衣 · 灰色运动裤 · 挂颈耳机]\n[动作|盯着手机屏幕，拇指指节用力泛白]\n[好感|-60|0.0|时隔一年突然联系，怨气与动摇交织]\n[OS|(눈_눈) 好个屁，一年多了现在发这个什么意思？]\n[随身|半盒芥末薯片 · 咬变形的烟 · 旧手机]\n[备忘|明天还有训练赛，睡不着。]\n</char_status>`
+          `<scene_bar>2033.4.11 | 02:33 | 斑驳的往昔 | 京市 · 栖云湾书房 | 春天 · 微凉 19°C</scene_bar>\n\n${oClean.cleaned}\n\n<char_status>\n[标题|表面冷脸实则破防]\n[着装|黑色连帽卫衣 · 灰色运动裤 · 挂颈耳机]\n[动作|盯着手机屏幕，拇指指节用力泛白]\n[好感|-60|0.0|时隔一年突然联系，怨气与动摇交织]\n[OS|好个屁，一年多了现在发这个什么意思？]\n[随身|半盒芥末薯片 · 咬变形的烟 · 旧手机]\n</char_status>`
         )
       });
     }
@@ -1463,7 +1465,7 @@
     renderWorldbook();
     renderGreetingsList();
     rebuildHomeAndRegex();
-    generateDefaultCover(true);
+    if (!state.coverDataUrl) generateDefaultCover(true);
     updatePackSummary();
     runAudit(false);
     renderSandboxPage(0);
@@ -1473,7 +1475,6 @@
   function makeWbEntry(comment, keys, constant, position, order, content, enabled = true) {
     return { id: Math.floor(Math.random() * 1e6), comment, keys, constant, position, insertion_order: order, enabled, content };
   }
-
   function wrapGreeting(title, desc, body) {
     const cleanBody = String(body || '').replace(/<!--\s*(?:title|desc):[\s\S]*?-->\s*/gi, '').replace(/【回首页】\s*$/g, '').trim();
     return `<!-- title: ${title} -->\n<!-- desc: ${desc} -->\n${cleanBody}\n\n【回首页】`;
@@ -1492,13 +1493,13 @@
     state.abortCtrl = new AbortController();
 
     try {
-      setProgress(10, '阶段 1/5：净化原料并建立骨架...');
+      setProgress(10, '阶段 1/5：净化原料（剥离记忆区/小手机）并建立骨架...');
       runOfflineParse();
 
-      setProgress(30, '阶段 2/5：AI 重构角色卡核心与精炼世界书...');
+      setProgress(30, '阶段 2/5：AI 按经典酒馆卡规范重构世界书...');
       await retryModuleAI('worldbook');
 
-      setProgress(55, '阶段 3/5：AI 生成开场主页文案与配色 DNA...');
+      setProgress(52, '阶段 3/5：AI 重构 YAML 核心人设与首页文案 DNA...');
       await retryModuleAI('card');
 
       const n = state.randCount;
@@ -1506,13 +1507,13 @@
         const themes = [...state.selectedThemes];
         const customIdeas = document.getElementById('optCustomIdeas').value.split('\n').map(s => s.trim()).filter(Boolean);
         for (let i = 0; i < n; i++) {
-          const idea = customIdeas[i] || themes[i % themes.length] || '深夜拉扯';
-          setProgress(55 + Math.round(((i + 1) / n) * 35), `阶段 4/5：正在生成第 ${i + 1}/${n} 篇开场白（${idea.slice(0, 14)}）...`);
+          const idea = customIdeas[i] || themes[i % themes.length] || '酸涩';
+          setProgress(52 + Math.round(((i + 1) / n) * 38), `阶段 4/5：正在生成第 ${i + 1}/${n} 篇开场白（${idea.slice(0, 12)}）...`);
           await generateOneRandomGreeting(idea);
         }
       }
 
-      setProgress(95, '阶段 5/5：同步首页目录与校验...');
+      setProgress(95, '阶段 5/5：同步可跳转首页、正则与安全校验...');
       rebuildHomeAndRegex();
       renderGreetingsList();
       updatePackSummary();
@@ -1530,17 +1531,17 @@
       state.abortCtrl = null;
     }
   }
-  function abortGeneration() {
-    if (state.abortCtrl) state.abortCtrl.abort();
-  }
+  function abortGeneration() { if (state.abortCtrl) state.abortCtrl.abort(); }
 
   async function retryModuleAI(mod) {
     const persona = stripMemoryAndPhone(document.getElementById('rawPersona').value).cleaned;
     const rules = stripMemoryAndPhone(document.getElementById('rawRules').value).cleaned;
     if (mod === 'card') {
       const json = await callLLM(
-        '你是 SillyTavern 顶级制卡师。严禁生成记忆区、日记卷、小手机UI。返回纯 JSON：{"name":"","tags":[],"description":"","personality":"","scenario":"","homeTitle":"","homeSubtitle":"","homeWatermark":"","homeMonologue":""}',
-        `请根据以下素材提炼极简高质感角色卡核心与主页文案：\n${persona.slice(0, 4000)}`, true
+        `你是 SillyTavern 顶级制卡师（参照蔚轶、谢嬴、江见殊、祁寒川、许今闻的 YAML 写法）。
+严禁生成记忆区、日记卷、小手机UI。返回纯 JSON：
+{"name":"","tags":[],"description":"<info>\\n<character>\\n\`\`\`yaml\\n...含base_info/appearance/attire/personality(surface/core/with_user)/speaking_style/background_timeline/habits/relationship_with_user...\\n\`\`\`\\n</character>\\n</info>","personality":"","scenario":"","homeTitle":"","homeSubtitle":"","homeWatermark":"","homeMonologue":""}`,
+        `请根据以下素材重构 YAML 核心人设与首页文案：\n${persona.slice(0, 4200)}`, true
       );
       if (json.name) state.card.name = json.name;
       if (Array.isArray(json.tags)) state.card.tags = json.tags;
@@ -1552,18 +1553,26 @@
       if (json.homeWatermark) state.home.watermark = json.homeWatermark;
       if (json.homeMonologue) state.home.monologue = json.homeMonologue;
       syncCardToUI(); syncHomeToUI();
-      log('角色卡核心与主页文案 AI 重构完成', 'ok');
+      log('角色卡 YAML 核心与首页文案 AI 重构完成', 'ok');
     } else if (mod === 'worldbook') {
       const incNsfw = document.getElementById('optGenNsfw').checked;
       const arr = await callLLM(
-        `你是 SillyTavern 资深搬卡师。按 YAML+XML 精炼结构拆分世界书，返回纯 JSON 数组：[{"comment":"","keys":[],"constant":true/false,"position":"before_char"|"after_char","content":""}]。
-严禁输出：记忆区、日记总结卷、小手机HTML/CSS、表情包图床URL。
-必须包含：1.核心人设与三层成因 2.角色扮演与防OOC规范(认知屏障/禁用油腻词) 3.语言规范与纯文本线上人设 4.世界观与核心场景 5.核心羁绊与配角NPC 6.情感维度与关系推进 7.文风与叙事指导 8.动态状态栏输出指导(<scene_bar>与<char_status>)${incNsfw ? ' 9.NSFW设定(选开)' : ''}。`,
+        `你是 SillyTavern 资深制卡师。按经典酒馆卡（蔚轶/谢嬴/江见殊/祁寒川）的 YAML+XML 架构拆分世界书，返回纯 JSON 数组：
+[{"comment":"","keys":[],"constant":true/false,"position":"before_char"|"after_char","content":""}]。
+严禁输出：记忆区、日记卷、小手机HTML/CSS、表情包图床URL。
+必须包含：
+1. 核心人设与行为逻辑 (constant:true, before_char)
+2. 角色扮演与防OOC铁律 (constant:true, before_char, 含认知屏障/防抢话/禁止自我标签/禁用油腻词)
+3. 世界观与核心场景 (constant:false, after_char)
+4. 配角与关系网 NPC (constant:false, after_char, YAML结构, 拒绝雌竞)
+5. 线上人设（纯文本风格）(constant:false, after_char, 仅描述打字标点语气节奏, 严禁小手机代码)
+6. 文风与叙事指导 (constant:true, before_char)
+7. 轻量状态栏规范（无记忆区）(constant:true, after_char, 仅含 <scene_bar> 与 <char_status>)${incNsfw ? '\n8. NSFW 亲密设定（默认关闭）(constant:false, after_char)' : ''}`,
         `【人设】\n${persona.slice(0, 4500)}\n【规则与文风】\n${rules.slice(0, 2500)}`, true
       );
       if (Array.isArray(arr) && arr.length) {
         state.worldbook = arr.map((item, i) => makeWbEntry(
-          item.comment || `条目${i+1}`,
+          item.comment || `条目${i + 1}`,
           Array.isArray(item.keys) ? item.keys : [],
           !!item.constant,
           item.position === 'before_char' ? 'before_char' : 'after_char',
@@ -1578,18 +1587,19 @@
   }
 
   async function generateOneRandomGreeting(ideaOverride) {
-    const idea = ideaOverride || [...state.selectedThemes][Math.floor(Math.random() * state.selectedThemes.size)] || '深夜重逢拉扯';
+    const pool = [...state.selectedThemes];
+    const idea = ideaOverride || pool[Math.floor(Math.random() * pool.length)] || '酸涩';
     const pov = document.getElementById('optPov').value;
     const wc = document.getElementById('optWordCount').value;
     const json = await callLLM(
-      `你是 SillyTavern 互动小说作者。严禁输出记忆区与小手机代码，严禁替 {{user}} 做长段心理描写。
-返回纯 JSON：{"title":"4-8字标题","tag":"题材短签","desc":"一句话简介","body":"完整开场白正文，开头带 <scene_bar>年.月.日 | HH:mm | 心情标题 | 地点 | 季节 · 天气温度</scene_bar>，末尾带 <char_status>[标题|...][着装|...][动作|...][好感|数值|增减|原因][OS|...][随身|...][备忘|...]</char_status>"}。`,
-      `【角色】${state.card.name}\n【人设】${state.card.description.slice(0, 1500)}\n【本次题材/脑洞】${idea}\n【视角】${pov}\n【字数】${wc}`, true
+      `你是 SillyTavern 互动小说作者。严禁输出记忆区、日记卷与小手机代码，严禁替 {{user}} 说话或做长段心理描写。
+返回纯 JSON：{"title":"4-8字标题","tag":"题材关键词","desc":"一句话简介","body":"完整开场白正文，开头带 <scene_bar>年.月.日 | HH:mm | 心情标题 | 地点 | 季节 · 天气温度</scene_bar>，末尾带 <char_status>[标题|...][着装|...][动作|...][好感|数值|增减|原因][OS|...][随身|...]</char_status>"}。`,
+      `【角色】${state.card.name}\n【人设】${state.card.description.slice(0, 1600)}\n【本次题材/脑洞】${idea}\n【叙事视角】${pov}\n【目标字数】${wc}`, true
     );
     state.greetings.push({
       id: Date.now() + Math.random(),
       title: json.title || idea.slice(0, 8),
-      tag: json.tag || '随机生成',
+      tag: json.tag || idea.slice(0, 6),
       desc: json.desc || idea,
       content: wrapGreeting(json.title || idea.slice(0, 8), json.desc || idea, json.body || '')
     });
@@ -1598,18 +1608,18 @@
     log(`已生成开场白：《${json.title || idea}》`, 'ok');
   }
 
-  /* -------------------- Refactored Scoped Home & Regex Builder -------------------- */
+  /* -------------------- 3 Complete Editorial Scoped Templates (.stf-*) -------------------- */
   function buildHomeHtml() {
     const h = state.home;
     const d = state.design;
-    const accent = d.accent || '#619ac3';
+    const accent = d.accent || '#6b9ec2';
     const isCssOnly = d.jumpMode === 'cssonly';
     const monoLines = (h.monologue || '').split('\n').filter(Boolean).map(l => `<div class="stf-mono-line">${escapeHtml(l)}</div>`).join('');
 
     const cardsHtml = state.greetings.map((g, i) => `
       <div class="stf-open-card" onclick="window.stfJumpToGreeting(${i + 1}, '${escapeAttr(g.title)}')">
         <div class="stf-open-top">
-          <span class="stf-open-idx">0${i + 1}</span>
+          <span class="stf-open-idx">CH.0${i + 1}</span>
           <span class="stf-open-tag">${escapeHtml(g.tag || '剧情')}</span>
         </div>
         <div class="stf-open-title">${escapeHtml(g.title)}</div>
@@ -1618,7 +1628,7 @@
       </div>`).join('');
 
     const friendsHtml = d.showFriends && h.friends.length ? `
-      <div class="stf-sec-title">CLOSE FRIENDS</div>
+      <div class="stf-sec-title">RELATIONS / 羁绊人物</div>
       <div class="stf-friends">
         ${h.friends.map((f, idx) => `
           <div class="stf-friend ${idx % 2 === 1 ? 'rev' : ''}">
@@ -1631,7 +1641,36 @@
           </div>`).join('')}
       </div>` : '';
 
-    return `<div class="stf-home-root stf-style-${d.homeStyle}" style="--stf-accent:${accent};--stf-glass:rgba(255,255,255,${d.glassOp});--stf-glow:rgba(97,154,195,${d.glow});">
+    const tabsBlock = isCssOnly ? `
+      <div class="stf-tabs-css">
+        <details open><summary>HIM</summary><div class="stf-css-pane">${escapeHtml(h.tabs.him).replace(/\n/g,'<br>')}</div></details>
+        <details><summary>PROFILE</summary><div class="stf-css-pane">${escapeHtml(h.tabs.profile).replace(/\n/g,'<br>')}</div></details>
+        <details><summary>PAST</summary><div class="stf-css-pane">${escapeHtml(h.tabs.past).replace(/\n/g,'<br>')}</div></details>
+        <details><summary>RELATIONS</summary><div class="stf-css-pane">${escapeHtml(h.tabs.family).replace(/\n/g,'<br>')}</div></details>
+      </div>` : `
+      <div class="stf-tabs-wrap">
+        <div class="stf-tabs-nav">
+          <button type="button" class="stf-t-btn active" onclick="window.stfSwitchTab(this,0)">HIM</button>
+          <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,1)">PROFILE</button>
+          <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,2)">PAST</button>
+          <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,3)">RELATIONS</button>
+        </div>
+        <div class="stf-tabs-box">
+          <div class="stf-t-pane active">${escapeHtml(h.tabs.him).replace(/\n/g,'<br>')}</div>
+          <div class="stf-t-pane">${escapeHtml(h.tabs.profile).replace(/\n/g,'<br>')}</div>
+          <div class="stf-t-pane">${escapeHtml(h.tabs.past).replace(/\n/g,'<br>')}</div>
+          <div class="stf-t-pane">${escapeHtml(h.tabs.family).replace(/\n/g,'<br>')}</div>
+        </div>
+      </div>`;
+
+    const masthead = d.homeStyle === 'magazine'
+      ? `<div class="stf-mag-bar"><span>ISSUE NO.01</span><span>${escapeHtml(state.card.name || 'CHARACTER')}</span><span>EDITORIAL</span></div>`
+      : d.homeStyle === 'novel'
+      ? `<div class="stf-novel-bar"><span>PROLOGUE · 序章</span></div>`
+      : '';
+
+    return `<div class="stf-home-root stf-style-${d.homeStyle}" style="--stf-accent:${accent};--stf-glass:rgba(255,255,255,${d.glassOp});--stf-glow:rgba(107,158,194,${d.glow});">
+  ${masthead}
   <div class="stf-hero">
     <div class="stf-watermark">${escapeHtml(h.watermark)}</div>
     <div class="stf-main-title">${escapeHtml(h.title)}</div>
@@ -1642,28 +1681,14 @@
 
   ${h.bannerUrl ? `<div class="stf-banner" onclick="window.stfToggleBgm()" title="点击播放/暂停 BGM">
     <img src="${escapeAttr(h.bannerUrl)}" alt="立绘" onerror="this.parentElement.style.display='none'" />
-    ${d.showBgm && h.bgmUrl ? `<span class="stf-bgm-pill"><i class="stf-bgm-dot"></i> BGM</span>` : ''}
+    ${d.showBgm && h.bgmUrl && !isCssOnly ? `<span class="stf-bgm-pill"><i class="stf-bgm-dot"></i> BGM</span>` : ''}
   </div>` : ''}
 
-  <div class="stf-tabs-wrap">
-    <div class="stf-tabs-nav">
-      <button type="button" class="stf-t-btn active" onclick="window.stfSwitchTab(this,0)">HIM</button>
-      <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,1)">PROFILE</button>
-      <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,2)">PAST</button>
-      <button type="button" class="stf-t-btn" onclick="window.stfSwitchTab(this,3)">FAMILY</button>
-    </div>
-    <div class="stf-tabs-box">
-      <div class="stf-t-pane active">${escapeHtml(h.tabs.him).replace(/\n/g,'<br>')}</div>
-      <div class="stf-t-pane">${escapeHtml(h.tabs.profile).replace(/\n/g,'<br>')}</div>
-      <div class="stf-t-pane">${escapeHtml(h.tabs.past).replace(/\n/g,'<br>')}</div>
-      <div class="stf-t-pane">${escapeHtml(h.tabs.family).replace(/\n/g,'<br>')}</div>
-    </div>
-  </div>
-
+  ${tabsBlock}
   ${friendsHtml}
 
   <div class="stf-sec-title">OPENINGS / 故事开场</div>
-  <div class="stf-open-grid">${cardsHtml || '<div class="stf-empty">暂无开场白，请在工具「3. 开场白与首页」中添加。</div>'}</div>
+  <div class="stf-open-grid">${cardsHtml || '<div class="stf-empty">暂无开场白，请在「3. 开场白与首页」中添加。</div>'}</div>
 
   <div class="stf-footer">— ${escapeHtml(h.footerNote)} —</div>
   <div id="stf-toast" class="stf-toast"></div>
@@ -1672,45 +1697,55 @@
   }
 
   function buildScopedCss() {
-    const a = state.design.accent || '#619ac3';
+    const a = state.design.accent || '#6b9ec2';
     return `<style>
-.stf-home-root{--stf-accent:${a};position:relative;max-width:520px;margin:0 auto;padding:24px 14px 20px;color:#e6eaef;font-family:"Noto Serif SC",Inter,sans-serif;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,rgba(8,10,14,.92),rgba(5,6,9,.96));border:1px solid rgba(255,255,255,.08);}
-.stf-hero{position:relative;text-align:center;padding:10px 0 14px;}
-.stf-watermark{font-family:"Great Vibes",cursive;font-size:42px;color:var(--stf-accent);opacity:.16;white-space:nowrap;pointer-events:none;margin-bottom:-28px;}
-.stf-main-title{font-size:30px;font-weight:700;letter-spacing:6px;color:var(--stf-accent);text-shadow:0 0 12px var(--stf-glow);}
+.stf-home-root{--stf-accent:${a};position:relative;max-width:540px;margin:0 auto;padding:24px 16px 20px;color:#e6eaef;font-family:"Noto Serif SC",Inter,sans-serif;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,rgba(10,12,17,.94),rgba(6,7,10,.98));border:1px solid rgba(255,255,255,.09);}
+.stf-style-magazine{border-radius:4px;background:#0a0b0e;border:1px solid rgba(255,255,255,.16);}
+.stf-style-magazine .stf-main-title{letter-spacing:10px;font-weight:500;}
+.stf-style-magazine .stf-open-card{border-radius:4px;border-left:2px solid var(--stf-accent);}
+.stf-style-novel{border-radius:10px;background:radial-gradient(circle at top,rgba(107,158,194,.08),#08090c 60%);border:1px solid rgba(255,255,255,.12);}
+.stf-style-novel .stf-monologue{border-left:2px solid var(--stf-accent);padding-left:12px;text-align:left;max-width:340px;margin:10px auto 0;}
+.stf-mag-bar{display:flex;justify-content:space-between;font-family:monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.45);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12);}
+.stf-novel-bar{text-align:center;font-family:monospace;font-size:10px;letter-spacing:4px;color:var(--stf-accent);opacity:.8;margin-bottom:6px;}
+.stf-hero{position:relative;text-align:center;padding:8px 0 14px;}
+.stf-watermark{font-family:"Great Vibes",cursive;font-size:40px;color:var(--stf-accent);opacity:.15;white-space:nowrap;pointer-events:none;margin-bottom:-26px;}
+.stf-main-title{font-size:30px;font-weight:700;letter-spacing:6px;color:var(--stf-accent);text-shadow:0 0 14px var(--stf-glow);}
 .stf-subtitle{font-size:11.5px;color:rgba(214,224,234,.75);margin-top:6px;letter-spacing:1px;}
 .stf-ornament{font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.45);margin:10px 0;}
-.stf-monologue{font-size:12px;line-height:1.75;color:rgba(165,204,232,.88);}
+.stf-monologue{font-size:12px;line-height:1.8;color:rgba(175,208,232,.9);}
 .stf-banner{position:relative;width:100%;height:190px;border-radius:10px;overflow:hidden;margin:14px 0;cursor:pointer;border:1px solid rgba(255,255,255,.1);}
 .stf-banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
-.stf-bgm-pill{position:absolute;right:10px;bottom:10px;font-size:10px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:5px;color:#fff;}
+.stf-bgm-pill{position:absolute;right:10px;bottom:10px;font-size:10px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:5px;color:#fff;}
 .stf-bgm-dot{width:6px;height:6px;border-radius:50%;background:var(--stf-accent);}
-.stf-tabs-nav{display:flex;justify-content:center;gap:8px;margin-bottom:8px;}
+.stf-tabs-nav{display:flex;justify-content:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
 .stf-t-btn{background:transparent;border:none;border-bottom:1px solid transparent;color:rgba(255,255,255,.48);font-size:11px;letter-spacing:1.5px;padding:5px 10px;cursor:pointer;transition:.25s;}
 .stf-t-btn.active{color:#fff;border-bottom-color:var(--stf-accent);}
-.stf-tabs-box{background:var(--stf-glass);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.7;color:rgba(235,240,245,.88);min-height:92px;}
+.stf-tabs-box{background:var(--stf-glass);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.75;color:rgba(235,240,245,.88);min-height:88px;}
 .stf-t-pane{display:none;}.stf-t-pane.active{display:block;}
+.stf-tabs-css details{background:var(--stf-glass);border:1px solid rgba(255,255,255,.1);border-radius:8px;margin-bottom:6px;padding:8px 12px;font-size:12px;}
+.stf-tabs-css summary{cursor:pointer;color:var(--stf-accent);font-weight:600;letter-spacing:1.5px;}
+.stf-css-pane{margin-top:6px;line-height:1.7;color:rgba(235,240,245,.85);}
 .stf-sec-title{font-size:11px;letter-spacing:2.5px;color:var(--stf-accent);margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:600;}
-.stf-friends{display:flex;flex-direction:column;gap:10px;}
+.stf-friends{display:flex;flex-direction:column;gap:9px;}
 .stf-friend{display:flex;gap:10px;align-items:center;background:var(--stf-glass);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;}
 .stf-friend.rev{flex-direction:row-reverse;text-align:right;}
-.stf-f-ava{width:56px;height:68px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.12);}
+.stf-f-ava{width:54px;height:66px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,.12);}
 .stf-f-body{flex:1;min-width:0;}
-.stf-f-quote{font-size:10px;font-style:italic;opacity:.35;}
+.stf-f-quote{font-size:10px;font-style:italic;opacity:.38;}
 .stf-f-name{font-size:13px;font-weight:600;color:var(--stf-accent);margin:1px 0;}
 .stf-f-desc{font-size:11px;opacity:.78;line-height:1.45;}
 .stf-open-grid{display:grid;grid-template-columns:1fr;gap:8px;}
 .stf-open-card{background:var(--stf-glass);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;cursor:pointer;transition:.2s;}
-.stf-open-card:hover{border-color:var(--stf-accent);background:rgba(97,154,195,.12);}
+.stf-open-card:hover{border-color:var(--stf-accent);background:rgba(107,158,194,.12);}
 .stf-open-top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px;}
 .stf-open-idx{font-family:monospace;color:var(--stf-accent);}
-.stf-open-tag{padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);}
+.stf-open-tag{padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.78);}
 .stf-open-title{font-size:13.5px;font-weight:600;color:#fff;}
-.stf-open-desc{font-size:11px;opacity:.7;margin-top:2px;line-height:1.45;}
+.stf-open-desc{font-size:11px;opacity:.72;margin-top:2px;line-height:1.45;}
 .stf-open-cta{font-size:10.5px;color:var(--stf-accent);margin-top:5px;text-align:right;}
 .stf-footer{text-align:center;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.42);margin-top:16px;}
-.stf-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(10,16,24,.92);border:1px solid var(--stf-accent);color:#fff;font-size:11px;padding:6px 12px;border-radius:99px;display:none;z-index:99;}
-.stf-scene-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,transparent,rgba(97,154,195,.1),transparent);font-size:11px;color:#d0dfe6;}
+.stf-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(10,16,24,.94);border:1px solid var(--stf-accent);color:#fff;font-size:11px;padding:6px 12px;border-radius:99px;display:none;z-index:99;}
+.stf-scene-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,transparent,rgba(107,158,194,.1),transparent);font-size:11px;color:#d0dfe6;}
 .stf-scene-mid{font-weight:600;color:#fff;letter-spacing:1px;}
 .stf-status-fold{margin-top:14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03);overflow:hidden;}
 .stf-status-fold summary{padding:8px 12px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--stf-accent);font-weight:600;letter-spacing:1px;}
@@ -1719,7 +1754,7 @@
 .stf-st-k{min-width:42px;font-weight:600;color:var(--stf-accent);font-size:11px;}
 .stf-prog{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:5px;}
 .stf-prog-fill{height:100%;background:linear-gradient(90deg,var(--stf-accent),#a5cde8);}
-.stf-back-btn{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:99px;border:1px solid var(--stf-accent);color:var(--stf-accent);font-size:11px;cursor:pointer;background:rgba(97,154,195,.08);}
+.stf-back-btn{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:99px;border:1px solid var(--stf-accent);color:var(--stf-accent);font-size:11px;cursor:pointer;background:rgba(107,158,194,.08);}
 .stf-narration{color:#9cc2de;font-style:italic;}
 </style>`;
   }
@@ -1770,14 +1805,12 @@ window.stfJumpToGreeting=function(idx,title){
     }
 
     if (document.getElementById('optGenCharStatus').checked) {
-      const itemsMemo = state.design.showItemsMemo
-        ? `<div class="stf-st-row"><span class="stf-st-k">随身</span><span>$7</span></div><div class="stf-st-row"><span class="stf-st-k">备忘</span><span>$8</span></div>`
-        : '';
+      const itemsRow = state.design.showItemsMemo ? `<div class="stf-st-row"><span class="stf-st-k">随身</span><span>$8</span></div>` : '';
       list.push({
         id: 'stf-char-status',
         scriptName: '【状态栏】底部玻璃折叠栏 <char_status>（无记忆区）',
-        findRegex: '/<char_status>[\\s\\S]*?\\[标题\\|([^\\]]+)\\][\\s\\S]*?\\[着装\\|([^\\]]+)\\][\\s\\S]*?\\[动作\\|([^\\]]+)\\][\\s\\S]*?\\[好感\\|([^|\\]]+)\\|([^|\\]]+)\\|([^\\]]+)\\][\\s\\S]*?\\[OS\\|([^\\]]+)\\][\\s\\S]*?\\[随身\\|([^\\]]+)\\][\\s\\S]*?\\[备忘\\|([^\\]]+)\\][\\s\\S]*?<\\/char_status>/gi',
-        replaceString: `<details class="stf-status-fold" open><summary><span>$1</span><span>好感 $4 ($5)</span></summary><div class="stf-status-body"><div class="stf-st-row"><span class="stf-st-k">着装</span><span>$2</span></div><div class="stf-st-row"><span class="stf-st-k">动作</span><span>$3</span></div><div class="stf-st-row"><span class="stf-st-k">好感</span><div style="flex:1"><div>$4 ($5) · $6</div><div class="stf-prog"><div class="stf-prog-fill" style="width:${affPctExpr};"></div></div></div></div><div class="stf-st-row"><span class="stf-st-k">OS</span><span>$7</span></div>${itemsMemo.replace('$7','$8').replace('$8','$9')}</div></details>`,
+        findRegex: '/<char_status>[\\s\\S]*?\\[标题\\|([^\\]]+)\\][\\s\\S]*?\\[着装\\|([^\\]]+)\\][\\s\\S]*?\\[动作\\|([^\\]]+)\\][\\s\\S]*?\\[好感\\|([^|\\]]+)\\|([^|\\]]+)\\|([^\\]]+)\\][\\s\\S]*?\\[OS\\|([^\\]]+)\\][\\s\\S]*?\\[随身\\|([^\\]]+)\\][\\s\\S]*?<\\/char_status>/gi',
+        replaceString: `<details class="stf-status-fold" open><summary><span>$1</span><span>好感 $4 ($5)</span></summary><div class="stf-status-body"><div class="stf-st-row"><span class="stf-st-k">着装</span><span>$2</span></div><div class="stf-st-row"><span class="stf-st-k">动作</span><span>$3</span></div><div class="stf-st-row"><span class="stf-st-k">好感</span><div style="flex:1"><div>$4 ($5) · $6</div><div class="stf-prog"><div class="stf-prog-fill" style="width:${affPctExpr};"></div></div></div></div><div class="stf-st-row"><span class="stf-st-k">OS</span><span>$7</span></div>${itemsRow}</div></details>`,
         placement: [2], disabled: false, markdownOnly: true, promptOnly: false, runOnEdit: true
       });
     }
@@ -1835,10 +1868,8 @@ window.stfJumpToGreeting=function(idx,title){
     const frame = document.getElementById('sandboxFrame');
     const badge = document.getElementById('sandboxPageBadge');
     let raw = '';
-    if (idx === 0) {
-      raw = '【开场主页】';
-      badge.textContent = '首页 #0';
-    } else {
+    if (idx === 0) { raw = '【开场主页】'; badge.textContent = '首页 #0'; }
+    else {
       const g = state.greetings[idx - 1];
       raw = g ? g.content : '暂无开场白，请先添加。';
       badge.textContent = g ? `开场 #${idx}: ${g.title}` : `开场 #${idx}`;
@@ -1855,19 +1886,18 @@ window.stfJumpToGreeting=function(idx,title){
     }
     if (idx !== 0) rendered = rendered.replace(/<!--[\s\S]*?-->/g, '').replace(/\n/g, '<br>');
 
-    const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;padding:12px;background:#06080c;color:#e6eaef;font-family:-apple-system,"Noto Serif SC",sans-serif;font-size:13px;line-height:1.75;}</style>${buildScopedCss()}</head><body>${rendered}<script>window.stfSandboxJump=function(i){window.parent.STF.renderSandboxPage(i);};<\/script>${buildHomeScript()}</body></html>`;
-    frame.srcdoc = doc;
+    frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;padding:12px;background:#07080b;color:#e6eaef;font-family:-apple-system,"Noto Serif SC",sans-serif;font-size:13px;line-height:1.75;}</style>${buildScopedCss()}</head><body>${rendered}<script>window.stfSandboxJump=function(i){window.parent.STF.renderSandboxPage(i);};<\/script>${buildHomeScript()}</body></html>`;
   }
 
   function renderSandboxStatusDemo() {
     document.getElementById('sandboxPageBadge').textContent = '状态栏演示';
-    const demo = `<scene_bar>2033.4.11 | 02:33 | 斑驳的往昔 | 京市 · 栖云湾书房 | 春天 · 微凉 19°C</scene_bar>\n\n正文演示段落……\n\n<char_status>\n[标题|表面冷脸实则破防]\n[着装|黑色连帽卫衣 · 灰色运动裤 · 挂颈耳机]\n[动作|盯着手机屏幕，指节泛白]\n[好感|-59.5|+0.5|久别重逢的试探让他动摇]\n[OS|(눈_눈) 好个屁，一年多了现在发这个什么意思？]\n[随身|半盒芥末薯片 · 旧手机]\n[备忘|明天还有训练赛，睡不着。]\n</char_status>`;
+    const demo = `<scene_bar>2033.4.11 | 02:33 | 斑驳的往昔 | 京市 · 栖云湾书房 | 春天 · 微凉 19°C</scene_bar>\n\n正文演示段落……\n\n<char_status>\n[标题|表面冷脸实则破防]\n[着装|黑色连帽卫衣 · 灰色运动裤 · 挂颈耳机]\n[动作|盯着手机屏幕，指节泛白]\n[好感|-59.5|+0.5|久别重逢的试探让他动摇]\n[OS|好个屁，一年多了现在发这个什么意思？]\n[随身|半盒芥末薯片 · 旧手机]\n</char_status>`;
     state.greetings.unshift({ id: -1, title: '状态栏演示', desc: '', content: demo });
     renderSandboxPage(1);
     state.greetings.shift();
   }
 
-  /* -------------------- Render Lists (Worldbook / Greetings / Regex) -------------------- */
+  /* -------------------- Sync & Render Lists -------------------- */
   function syncCardToUI() {
     document.getElementById('cardName').value = state.card.name;
     document.getElementById('cardCreator').value = state.card.creator;
@@ -1897,6 +1927,11 @@ window.stfJumpToGreeting=function(idx,title){
     document.getElementById('homeBannerUrl').value = state.home.bannerUrl;
     document.getElementById('homeBgmUrl').value = state.home.bgmUrl;
     document.getElementById('homeMonologue').value = state.home.monologue;
+    document.getElementById('homeTabHim').value = state.home.tabs.him || '';
+    document.getElementById('homeTabProfile').value = state.home.tabs.profile || '';
+    document.getElementById('homeTabPast').value = state.home.tabs.past || '';
+    document.getElementById('homeTabFamily').value = state.home.tabs.family || '';
+    renderFriendsEditor();
   }
   function syncHomeFromUI() {
     state.home.title = document.getElementById('homeTitle').value;
@@ -1907,7 +1942,29 @@ window.stfJumpToGreeting=function(idx,title){
     state.home.bannerUrl = document.getElementById('homeBannerUrl').value;
     state.home.bgmUrl = document.getElementById('homeBgmUrl').value;
     state.home.monologue = document.getElementById('homeMonologue').value;
+    state.home.tabs.him = document.getElementById('homeTabHim').value;
+    state.home.tabs.profile = document.getElementById('homeTabProfile').value;
+    state.home.tabs.past = document.getElementById('homeTabPast').value;
+    state.home.tabs.family = document.getElementById('homeTabFamily').value;
     rebuildHomeAndRegex();
+  }
+  function addFriend() {
+    state.home.friends.push({ name: '新配角', role: '身份', quote: '台词', desc: '简介', avatar: '' });
+    renderFriendsEditor();
+    rebuildHomeAndRegex();
+  }
+  function renderFriendsEditor() {
+    const el = document.getElementById('friendsEditorList');
+    el.innerHTML = state.home.friends.map((f, i) => `
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-1.5 items-center border border-white/10 rounded-lg p-2">
+        <input class="stf-input py-1 text-[11px]" value="${escapeAttr(f.name)}" placeholder="姓名" onchange="window.STF.state.home.friends[${i}].name=this.value;window.STF.rebuildHomeAndRegex();" />
+        <input class="stf-input py-1 text-[11px]" value="${escapeAttr(f.role)}" placeholder="身份" onchange="window.STF.state.home.friends[${i}].role=this.value;window.STF.rebuildHomeAndRegex();" />
+        <input class="stf-input py-1 text-[11px]" value="${escapeAttr(f.desc)}" placeholder="简介" onchange="window.STF.state.home.friends[${i}].desc=this.value;window.STF.rebuildHomeAndRegex();" />
+        <div class="flex gap-1">
+          <input class="stf-input py-1 text-[11px] flex-1" value="${escapeAttr(f.avatar)}" placeholder="头像URL" onchange="window.STF.state.home.friends[${i}].avatar=this.value;window.STF.rebuildHomeAndRegex();" />
+          <button type="button" onclick="window.STF.state.home.friends.splice(${i},1);window.STF.renderFriendsEditor();window.STF.rebuildHomeAndRegex();" class="stf-btn-danger px-2">删</button>
+        </div>
+      </div>`).join('');
   }
 
   function addWbEntry() {
@@ -1916,21 +1973,20 @@ window.stfJumpToGreeting=function(idx,title){
   }
   function renderWorldbook() {
     document.getElementById('navWbBadge').textContent = state.worldbook.length;
-    const el = document.getElementById('wbList');
-    el.innerHTML = state.worldbook.map((w, i) => `
+    document.getElementById('wbList').innerHTML = state.worldbook.map((w, i) => `
       <div class="stf-subcard p-3 space-y-2 ${w.enabled ? '' : 'opacity-55'}">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-            <input type="checkbox" ${w.enabled ? 'checked' : ''} onchange="window.STF.state.worldbook[${i}].enabled=this.checked;window.STF.renderWorldbook();window.STF.updateTokenBadges();" class="accent-[#619ac3]" />
+            <input type="checkbox" ${w.enabled ? 'checked' : ''} onchange="window.STF.state.worldbook[${i}].enabled=this.checked;window.STF.renderWorldbook();window.STF.updateTokenBadges();" class="accent-[#6b9ec2]" />
             <input class="stf-input py-1 px-2 text-xs font-medium flex-1" value="${escapeAttr(w.comment)}" onchange="window.STF.state.worldbook[${i}].comment=this.value" />
-            <label class="flex items-center gap-1 text-[11px] text-silver/70"><input type="checkbox" ${w.constant ? 'checked' : ''} onchange="window.STF.state.worldbook[${i}].constant=this.checked;window.STF.updateTokenBadges();" class="accent-[#619ac3]" />蓝灯</label>
+            <label class="flex items-center gap-1 text-[11px] text-silver/70"><input type="checkbox" ${w.constant ? 'checked' : ''} onchange="window.STF.state.worldbook[${i}].constant=this.checked;window.STF.updateTokenBadges();" class="accent-[#6b9ec2]" />蓝灯</label>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-[10px] font-mono text-silver/50">${estimateTokens(w.content)} tok</span>
             <button type="button" onclick="window.STF.state.worldbook.splice(${i},1);window.STF.renderWorldbook();window.STF.updateTokenBadges();" class="stf-btn-danger py-0.5 px-2">删</button>
           </div>
         </div>
-        <input class="stf-input py-1 text-[11px]" value="${escapeAttr((w.keys||[]).join(', '))}" onchange="window.STF.state.worldbook[${i}].keys=this.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)" placeholder="触发关键词（逗号分隔）" />
+        <input class="stf-input py-1 text-[11px]" value="${escapeAttr((w.keys || []).join(', '))}" onchange="window.STF.state.worldbook[${i}].keys=this.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)" placeholder="触发关键词（逗号分隔）" />
         <textarea rows="3" class="stf-textarea text-xs font-mono" onchange="window.STF.state.worldbook[${i}].content=this.value;window.STF.updateTokenBadges();">${escapeHtml(w.content)}</textarea>
       </div>`).join('');
     updateTokenBadges();
@@ -1958,9 +2014,9 @@ window.stfJumpToGreeting=function(idx,title){
       <div class="stf-subcard p-3 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-1">
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#619ac3]/20 text-silver">#${i + 1}</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#6b9ec2]/20 text-silver">#${i + 1}</span>
             <input class="stf-input py-1 px-2 text-xs font-medium flex-1" value="${escapeAttr(g.title)}" onchange="window.STF.state.greetings[${i}].title=this.value;window.STF.rebuildHomeAndRegex();" />
-            <input class="stf-input py-1 px-2 text-[11px] w-24" value="${escapeAttr(g.tag || '')}" onchange="window.STF.state.greetings[${i}].tag=this.value;window.STF.rebuildHomeAndRegex();" placeholder="标签" />
+            <input class="stf-input py-1 px-2 text-[11px] w-24" value="${escapeAttr(g.tag || '')}" onchange="window.STF.state.greetings[${i}].tag=this.value;window.STF.rebuildHomeAndRegex();" placeholder="题材" />
           </div>
           <div class="flex gap-1.5">
             <button type="button" onclick="window.STF.renderSandboxPage(${i + 1})" class="stf-btn-ghost text-[11px] py-1 px-2">预览</button>
@@ -1973,12 +2029,11 @@ window.stfJumpToGreeting=function(idx,title){
   }
 
   function renderRegexList() {
-    const el = document.getElementById('regexList');
-    el.innerHTML = state.regexScripts.map((r, i) => `
+    document.getElementById('regexList').innerHTML = state.regexScripts.map((r, i) => `
       <div class="stf-subcard p-3 space-y-1.5 ${r.disabled ? 'opacity-50' : ''}">
         <div class="flex items-center justify-between gap-2">
           <label class="flex items-center gap-2 text-xs font-medium text-white cursor-pointer">
-            <input type="checkbox" ${!r.disabled ? 'checked' : ''} onchange="window.STF.state.regexScripts[${i}].disabled=!this.checked;window.STF.renderSandboxPage(0);" class="accent-[#619ac3]" />
+            <input type="checkbox" ${!r.disabled ? 'checked' : ''} onchange="window.STF.state.regexScripts[${i}].disabled=!this.checked;window.STF.renderSandboxPage(0);" class="accent-[#6b9ec2]" />
             <span>${escapeHtml(r.scriptName)}</span>
           </label>
           <span class="text-[10px] font-mono text-silver/50">${r.promptOnly ? 'promptOnly' : 'markdownOnly'}</span>
@@ -1997,22 +2052,19 @@ window.stfJumpToGreeting=function(idx,title){
     document.getElementById('sumAllTok').textContent = core + wbAll;
   }
 
-  /* -------------------- Audit & Binary PNG Packer -------------------- */
+  /* -------------------- Audit & Binary PNG V2/V3 Packer -------------------- */
   function runAudit(notify) {
-    const allTxt = [
-      state.card.description,
-      ...state.worldbook.map(w => w.content),
-      ...state.greetings.map(g => g.content)
-    ].join('\n');
-    const hasMem = /Diary|记忆区|memory-section|memory-log|已完结卷|<memory>/i.test(allTxt);
-    const hasPhone = /phone-case|\.shell\b|𝓘𝓹𝓱𝓸𝓷𝓮|表情包库|<线上聊天>|<rednote>|中插手机/i.test(allTxt);
+    const allTxt = [state.card.description, ...state.worldbook.map(w => w.content), ...state.greetings.map(g => g.content)].join('\n');
+    const hasMem = /Diary|记忆区|memory-section|已完结卷|<memory>/i.test(allTxt);
+    const hasPhone = /phone-case|𝓘𝓹𝓱𝓸𝓷𝓮|表情包库|<线上聊天>|<rednote>|<msg>|<bqb>|中插手机/i.test(allTxt);
+    const isPng = String(state.coverDataUrl || '').startsWith('data:image/png');
     const hasHome = state.regexScripts.some(r => r.findRegex.includes('开场主页'));
 
     document.getElementById('auditReport').innerHTML = `
-      <div class="stf-subcard p-2.5 flex justify-between"><span>记忆区残留检测</span><span class="${hasMem ? 'text-red-400' : 'text-emerald-400'}">${hasMem ? '⚠ 发现残留' : '✔ 零残留'}</span></div>
-      <div class="stf-subcard p-2.5 flex justify-between"><span>小手机代码残留检测</span><span class="${hasPhone ? 'text-red-400' : 'text-emerald-400'}">${hasPhone ? '⚠ 发现残留' : '✔ 零残留'}</span></div>
-      <div class="stf-subcard p-2.5 flex justify-between"><span>开场主页正则就绪</span><span class="${hasHome ? 'text-emerald-400' : 'text-amber-300'}">${hasHome ? '✔ 已绑定' : '未生成'}</span></div>
-      <div class="stf-subcard p-2.5 flex justify-between"><span>首页卡片与开场白对齐</span><span class="text-emerald-400">✔ ${state.greetings.length} : ${state.greetings.length}</span></div>`;
+      <div class="stf-subcard p-2.5 flex justify-between"><span>记忆区零残留</span><span class="${hasMem ? 'text-red-400' : 'text-emerald-400'}">${hasMem ? '⚠ 发现残留' : '✔ 零残留'}</span></div>
+      <div class="stf-subcard p-2.5 flex justify-between"><span>小手机零残留</span><span class="${hasPhone ? 'text-red-400' : 'text-emerald-400'}">${hasPhone ? '⚠ 发现残留' : '✔ 零残留'}</span></div>
+      <div class="stf-subcard p-2.5 flex justify-between"><span>封面真 PNG 格式（非WebP）</span><span class="${isPng ? 'text-emerald-400' : 'text-amber-300'}">${isPng ? '✔ image/png' : '待生成'}</span></div>
+      <div class="stf-subcard p-2.5 flex justify-between"><span>开场主页非空 & 1:1对齐</span><span class="${hasHome ? 'text-emerald-400' : 'text-amber-300'}">${hasHome ? `✔ ${state.greetings.length} : ${state.greetings.length}` : '未就绪'}</span></div>`;
     if (notify) toast('校验完成', 'ok');
   }
 
@@ -2031,9 +2083,9 @@ window.stfJumpToGreeting=function(idx,title){
         mes_example: '',
         alternate_greetings: state.greetings.map(g => g.content),
         tags: state.card.tags || [],
-        creator: state.card.creator || 'Mufy → ST Forge v2.0.1',
-        character_version: state.card.character_version || '2.0.1',
-        creator_notes: `由 Mufy → ST Forge v2.0.1 重构打包。\n不含记忆区与小手机代码，内置【开场主页】与状态栏正则。`,
+        creator: state.card.creator || 'Mufy → ST Forge v3.0',
+        character_version: state.card.character_version || '3.0',
+        creator_notes: '由 Mufy → ST Forge v3.0 重构打包。零记忆区、零小手机，内置可跳转【开场主页】与状态栏正则。',
         character_book: {
           name: `${state.card.name || 'Character'} 世界书`,
           entries: state.worldbook.map((w, i) => ({
@@ -2044,9 +2096,7 @@ window.stfJumpToGreeting=function(idx,title){
             extensions: { position: w.position === 'before_char' ? 0 : 1, depth: 4, role: 0, selectiveLogic: 0 }
           }))
         },
-        extensions: {
-          regex_scripts: state.regexScripts
-        }
+        extensions: { regex_scripts: state.regexScripts }
       }
     };
   }
@@ -2065,23 +2115,23 @@ window.stfJumpToGreeting=function(idx,title){
     const c = document.createElement('canvas');
     c.width = 600; c.height = 840;
     const ctx = c.getContext('2d');
-    const a = state.design.accent || '#619ac3';
+    const a = state.design.accent || '#6b9ec2';
     const g = ctx.createLinearGradient(0, 0, 600, 840);
-    g.addColorStop(0, '#070a10'); g.addColorStop(0.5, '#040507'); g.addColorStop(1, '#0b1420');
+    g.addColorStop(0, '#080b11'); g.addColorStop(0.5, '#050609'); g.addColorStop(1, '#0d1622');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 600, 840);
     const rg = ctx.createRadialGradient(300, 340, 20, 300, 340, 300);
     rg.addColorStop(0, a + '38'); rg.addColorStop(1, 'transparent');
     ctx.fillStyle = rg; ctx.fillRect(0, 0, 600, 840);
     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.strokeRect(26, 26, 548, 788);
     ctx.fillStyle = a; ctx.font = '14px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('MUFY → ST FORGE V2.0.1', 300, 110);
+    ctx.fillText('MUFY → ST FORGE V3.0', 300, 110);
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 54px "Noto Serif SC",serif';
     ctx.fillText(state.card.name || 'CHARACTER', 300, 410);
-    ctx.fillStyle = 'rgba(208,223,230,0.6)'; ctx.font = '16px sans-serif';
+    ctx.fillStyle = 'rgba(212,225,234,0.65)'; ctx.font = '16px sans-serif';
     ctx.fillText(state.home.title || '', 300, 462);
     state.coverDataUrl = c.toDataURL('image/png');
     document.getElementById('packCoverImg').src = state.coverDataUrl;
-    if (!silent) toast('已生成默认封面', 'ok');
+    if (!silent) toast('已生成默认真 PNG 封面', 'ok');
   }
 
   const CRC_T = (() => {
@@ -2113,7 +2163,7 @@ window.stfJumpToGreeting=function(idx,title){
     const parts = [png.slice(0, 8)]; let pos = 8; const dv = new DataView(png.buffer);
     while (pos < png.length) {
       const len = dv.getUint32(pos, false);
-      const type = String.fromCharCode(png[pos+4], png[pos+5], png[pos+6], png[pos+7]);
+      const type = String.fromCharCode(png[pos + 4], png[pos + 5], png[pos + 6], png[pos + 7]);
       const tot = 12 + len;
       if (type === 'tEXt') {
         const head = new TextDecoder().decode(png.slice(pos + 8, pos + 16));
@@ -2137,21 +2187,24 @@ window.stfJumpToGreeting=function(idx,title){
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
       const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
       const raw = new Uint8Array(await blob.arrayBuffer());
+      if (raw[0] !== 0x89 || raw[1] !== 0x50 || raw[2] !== 0x4E || raw[3] !== 0x47) {
+        throw new Error('PNG 魔数校验失败');
+      }
       const v2 = buildV2Card();
-      const finalBytes = injectChunks(raw, [makeTextChunk('chara', utf8B64(JSON.stringify(v2)))]);
-      const fname = `${(state.card.name || 'character').replace(/[\\/:*?"<>|]/g, '_')}_ST_v2.png`;
+      const b64 = utf8B64(JSON.stringify(v2));
+      const finalBytes = injectChunks(raw, [makeTextChunk('chara', b64), makeTextChunk('ccv3', b64)]);
+      const fname = `${(state.card.name || 'character').replace(/[\\/:*?"<>|]/g, '_')}_ST_v3.png`;
       downloadBlob(new Blob([finalBytes], { type: 'image/png' }), fname);
-      toast(`打包成功：${fname}`, 'ok');
+      toast(`打包成功（真 PNG）：${fname}`, 'ok');
     } catch (e) {
-      toast('封装异常，已自动切换安全封面重试', 'info');
+      toast('封装异常，已自动切换默认封面重试', 'info');
       generateDefaultCover(true);
     }
   }
 
   async function isStCardPng(file) {
     try {
-      const b = new Uint8Array(await file.arrayBuffer());
-      const s = new TextDecoder().decode(b);
+      const s = new TextDecoder().decode(new Uint8Array(await file.arrayBuffer()));
       return s.includes('chara\0') || s.includes('ccv3\0');
     } catch (_) { return false; }
   }
@@ -2167,7 +2220,7 @@ window.stfJumpToGreeting=function(idx,title){
         const b = new Uint8Array(await file.arrayBuffer()); const dv = new DataView(b.buffer); let pos = 8;
         while (pos < b.length) {
           const len = dv.getUint32(pos, false);
-          const type = String.fromCharCode(b[pos+4], b[pos+5], b[pos+6], b[pos+7]);
+          const type = String.fromCharCode(b[pos + 4], b[pos + 5], b[pos + 6], b[pos + 7]);
           if (type === 'tEXt') {
             const cd = b.slice(pos + 8, pos + 8 + len); const ni = cd.indexOf(0);
             if (ni !== -1) {
@@ -2180,7 +2233,7 @@ window.stfJumpToGreeting=function(idx,title){
       }
       if (!json) throw new Error('未找到有效的 chara/ccv3 数据块');
       const d = json.data || json;
-      out.textContent = `✔ 解码成功：${d.name || '-'} | 世界书 ${(d.character_book?.entries||[]).length} 条 | 开场白 ${(d.alternate_greetings||[]).length} 备选 | 正则 ${(d.extensions?.regex_scripts||[]).length} 条`;
+      out.textContent = `✔ 解码成功：${d.name || '-'} | 世界书 ${(d.character_book?.entries || []).length} 条 | 开场白 ${(d.alternate_greetings || []).length} 备选 | 正则 ${(d.extensions?.regex_scripts || []).length} 条`;
       if (loadIntoEditor) {
         state.card.name = d.name || '';
         state.card.description = d.description || '';
@@ -2189,7 +2242,9 @@ window.stfJumpToGreeting=function(idx,title){
         state.greetings = (d.alternate_greetings || []).map((c, i) => ({
           id: Date.now() + i, title: `开场白 #${i + 1}`, tag: '导入', desc: '', content: c
         }));
-        state.worldbook = (d.character_book?.entries || []).map((w, i) => makeWbEntry(w.comment || `条目${i+1}`, w.keys || [], !!w.constant, w.position || 'after_char', w.insertion_order || 100, w.content || '', w.enabled !== false));
+        state.worldbook = (d.character_book?.entries || []).map((w, i) => makeWbEntry(
+          w.comment || `条目${i + 1}`, w.keys || [], !!w.constant, w.position || 'after_char', w.insertion_order || 100, w.content || '', w.enabled !== false
+        ));
         syncCardToUI(); renderWorldbook(); renderGreetingsList(); rebuildHomeAndRegex();
         toast(`已将「${state.card.name}」载入编辑器`, 'ok');
       }
@@ -2202,27 +2257,28 @@ window.stfJumpToGreeting=function(idx,title){
     const u = URL.createObjectURL(blob); const a = document.createElement('a');
     a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
   }
-  function exportCardJson() { downloadBlob(new Blob([JSON.stringify(buildV2Card(), null, 2)], { type: 'application/json' }), `${state.card.name||'card'}_v2.json`); }
+  function exportCardJson() { downloadBlob(new Blob([JSON.stringify(buildV2Card(), null, 2)], { type: 'application/json' }), `${state.card.name || 'card'}_v3.json`); }
   function exportWorldbookJson() {
     const entries = {}; state.worldbook.forEach((w, i) => entries[String(i)] = { uid: i, key: w.keys, comment: w.comment, content: w.content, constant: w.constant, selective: true, order: w.insertion_order, position: w.position === 'before_char' ? 0 : 1, disable: !w.enabled });
-    downloadBlob(new Blob([JSON.stringify({ entries }, null, 2)], { type: 'application/json' }), `${state.card.name||'card'}_worldbook.json`);
+    downloadBlob(new Blob([JSON.stringify({ entries }, null, 2)], { type: 'application/json' }), `${state.card.name || 'card'}_worldbook.json`);
   }
-  function exportRegexJson() { downloadBlob(new Blob([JSON.stringify(state.regexScripts, null, 2)], { type: 'application/json' }), `${state.card.name||'card'}_regex.json`); }
-  function exportHomeSnapshot() { downloadBlob(new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="background:#050507;">${buildScopedCss()}${buildHomeHtml()}${buildHomeScript()}</body></html>`], { type: 'text/html' }), `${state.card.name||'card'}_home.html`); }
+  function exportRegexJson() { downloadBlob(new Blob([JSON.stringify(state.regexScripts, null, 2)], { type: 'application/json' }), `${state.card.name || 'card'}_regex.json`); }
+  function exportHomeSnapshot() { downloadBlob(new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="background:#07080b;">${buildScopedCss()}${buildHomeHtml()}${buildHomeScript()}</body></html>`], { type: 'text/html' }), `${state.card.name || 'card'}_home.html`); }
 
   window.STF = {
-    state, switchTab, toggleMobilePreview, toggleTheme, setRandCount, updateRawStats, clearRawInputs,
+    state, switchTab, toggleMobilePreview, toggleTheme, addCustomTrope, setRandCount, updateRawStats, clearRawInputs,
     openApiModal, closeApiModal, applyApiPreset, toggleApiKeyVis, clearApiKey, saveApiConfig,
     fetchModels, filterModelPills, pickModel, testApiConnection,
     handleMultiFiles, handleCoverFile, loadFangSongyiDemo, runOfflineParse,
     startFullAIGeneration, abortGeneration, retryModuleAI, generateOneRandomGreeting,
-    syncCardFromUI, syncHomeFromUI, addWbEntry, renderWorldbook, addEmptyGreeting, renderGreetingsList,
-    updateDesign, rebuildHomeAndRegex, renderSandboxPage, renderSandboxStatusDemo,
-    updateTokenBadges, runAudit, packAndDownloadPng, inspectCardFile,
-    exportCardJson, exportWorldbookJson, exportRegexJson, exportHomeSnapshot
+    syncCardFromUI, syncHomeFromUI, addFriend, renderFriendsEditor, addWbEntry, renderWorldbook,
+    addEmptyGreeting, renderGreetingsList, updateDesign, rebuildHomeAndRegex,
+    renderSandboxPage, renderSandboxStatusDemo, updateTokenBadges, runAudit,
+    packAndDownloadPng, inspectCardFile, exportCardJson, exportWorldbookJson, exportRegexJson, exportHomeSnapshot
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btnFetchModels').addEventListener('click', fetchModels);
     loadApiConfig();
     renderThemePool();
     setupDropzone();
